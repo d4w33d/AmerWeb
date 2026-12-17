@@ -32,6 +32,11 @@ route('/privacy', function(): void
     render('pages/privacy', [ '_view' => 'privacy' ]);
 });
 
+route('/terms', function(): void
+{
+    render('pages/terms', [ '_view' => 'terms' ]);
+});
+
 route([
     '/account/delete',
     '/privacy/delete',
