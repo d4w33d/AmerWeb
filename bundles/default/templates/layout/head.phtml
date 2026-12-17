@@ -24,7 +24,42 @@
 
   </head>
 
-  <body class="<?php _esc($_body_class ?? 'layout-landing'); ?>">
+  <body class="layout-<?php _esc($_layout); ?>">
 
     <div id="wrap">
       <div id="wrapper">
+
+        <?php if ($_layout === 'landing'): ?>
+          <header>
+            <?php foreach ([
+              [
+                [ url('/'),                                                    "Home",     $_view === 'home' ],
+                [ url('/features'),                                            "Features", $_view === 'features' ],
+                [ url('/get'),                                                 "Get",      $_view === 'get' ],
+                [ url('/m'),                                                   "Map",      $_view === 'map' ],
+              ],
+              [
+                [ url('/privacy'),                                             "Privacy",  $_view === 'privacy' ],
+                [ url('https://pointless.barbichette.net/apps/amer/feedback'), "Feedback", $_view === 'feedback' ],
+                [ url('/contact'),                                             "Contact",  $_view === 'contact' ],
+              ],
+            ] as $nav_items): ?>
+              <ul>
+                <?php foreach ($nav_items as list($nav_item_url, $nav_item_label, $nav_item_active)): ?>
+                  <li
+                    <?php if ($nav_item_active): ?> class="active" <?php endif; ?>
+                    >
+                    <a
+                      href="<?php _esc($nav_item_url); ?>"
+                      <?php if (str_contains($nav_item_url, '://')): ?> target="_blank" <?php endif; ?>
+                      >
+                      <span><?php _esc($nav_item_label); ?></span>
+                    </a>
+                  </li>
+                <?php endforeach; ?>
+              </ul>
+            <?php endforeach; ?>
+          </header>
+
+          <main>
+        <?php endif; ?>

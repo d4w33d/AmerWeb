@@ -1,0 +1,184 @@
+<?php layout('layout/head'); ?>
+
+<section id="section-page">
+  <div class="scrollable">
+    <div class="page">
+      <div>
+
+        <header>
+          <h1>Privacy Policy for Amer</h1>
+          <p class="meta"><strong>Last updated:</strong> December 15, 2026 &bull; <strong>Developer:</strong> Pointless by Barbichette</p>
+        </header>
+
+        <section>
+          <h2>1. Overview</h2>
+          <p>
+            This Privacy Policy explains how <strong>Amer</strong> ("we", "our", or "us"), developed by
+            <strong>Pointless</strong>, handles information when you use the Amer mobile application (the "App")
+            and associated web links (<code>amernav.com</code>).
+          </p>
+          <p>
+            Amer is a marine charting, navigation, track recording, logbook, and anchoring assistance application.
+            You can use core features of the App without creating a user account.
+          </p>
+        </section>
+
+        <section>
+          <h2>2. Information We Process and Why</h2>
+          <h3>A. Location Information</h3>
+          <p class="meta">
+            Permissions: <code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>, <code>FOREGROUND_SERVICE_LOCATION</code>
+          </p>
+          <ul>
+            <li>
+              <strong>Purpose:</strong> Your GPS/network location is used to display your position on nautical and
+              geographic maps, calculate bearing, speed, and distance to targets or waypoints, record tracks, and
+              monitor anchor position for the anchor drag alert.
+            </li>
+            <li>
+              <strong>Optional yet core:</strong> Location permissions are technically optional—you can still browse
+              maps or plan routes manually—but they are largely essential for active navigation, track recording,
+              and anchor monitoring.
+            </li>
+            <li>
+              <strong>Foreground service operation:</strong> When you start navigation, track recording, or an
+              anchor alert, Amer runs a foreground location service (<code>MarineForegroundService</code>) so that
+              position updates continue reliably while the screen is off or you switch to another app.
+            </li>
+          </ul>
+
+          <h3>B. Notifications and Vibration</h3>
+          <p class="meta">
+            Permissions: <code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code>, <code>VIBRATE</code>
+          </p>
+          <ul>
+            <li>
+              <strong>Purpose:</strong> Notification permissions are used solely to display ongoing foreground
+              service status notifications and urgent alerts (such as anchor drag alerts or navigation status)
+              during active navigation, anchor monitoring, or track recording, and to allow quick actions
+              (such as stopping an active session) from the notification shade.
+            </li>
+            <li>
+              <strong>Vibration:</strong> Vibration is used for alert feedback such as anchor alarms.
+            </li>
+          </ul>
+
+          <h3>C. Network Access and Map / Public Map Synchronization</h3>
+          <p class="meta">
+            Permissions: <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>
+          </p>
+          <ul>
+            <li>
+              <strong>Purpose:</strong> The App connects to the internet to check network availability, download
+              or render map tiles and offline map regions, fetch weather/marine data when used, and synchronize
+              public maps.
+            </li>
+            <li>
+              <strong>Public map requests:</strong> When fetching or synchronizing a public map, the App
+              communicates over the network to retrieve the requested public map data.
+            </li>
+          </ul>
+
+          <h3>D. Authenticated Sync (Upcoming / When Identified)</h3>
+          <ul>
+            <li>
+              While full user accounts are not currently required for basic use, when you are identified/signed in,
+              Amer may communicate with a <strong>server hosted in France</strong> to synchronize your App data
+              (such as maps, boats, tracks, or logbook entries) in accordance with your sync settings and actions.
+            </li>
+            <li>
+              Data transmitted to or from our servers is protected in transit using standard encryption (such as HTTPS/TLS).
+            </li>
+          </ul>
+
+          <h3>E. Local Storage, Backups, and Shared Files</h3>
+          <ul>
+            <li>
+              Your maps, boats, tracks, logbook entries, and preferences are stored locally on your device.
+            </li>
+            <li>
+              Depending on your Android device and system settings, Android may back up app data according to your
+              device backup configuration.
+            </li>
+            <li>
+              If you open or share <code>.amer</code> files or export data (such as GPX, KML, or Amer archives),
+              those files are shared only when you explicitly initiate the action.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. Data Sharing and Third Parties</h2>
+          <ul>
+            <li>We do not sell your personal data or location history to advertisers or data brokers.</li>
+            <li>
+              Map tiles, public map resources, or optional online services may involve requests to map or data
+              providers necessary to deliver the requested content.
+            </li>
+            <li>
+              If required by applicable law or to protect rights, safety, and security, information may be
+              disclosed in accordance with legal obligations.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>4. Data Retention and Your Choices</h2>
+          <ul>
+            <li>
+              <strong>Permissions:</strong> You can grant, deny, or revoke location or notification permissions at
+              any time in your Android device settings. Denying location or notifications may limit or interrupt
+              active navigation, background tracking, or anchor alerts.
+            </li>
+            <li>
+              <strong>Local and synced data:</strong> You can delete maps, boats, tracks, and logbook entries
+              within the App or clear App data in Android settings. Where authenticated synchronization on our
+              France-hosted server is active, you may also manage or request deletion of your synced account data
+              through the App or by contacting us.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>5. International Transfers and Hosting</h2>
+          <p>
+            Where App data synchronization is performed for identified users, data is hosted on servers located in
+            <strong>France</strong> (within the European Union / European Economic Area), subject to applicable data
+            protection laws including the GDPR.
+          </p>
+        </section>
+
+        <section>
+          <h2>6. Children's Privacy</h2>
+          <p>
+            Amer is not directed to children under the age required by applicable law to consent to data processing
+            without parental authorization, and we do not knowingly collect personal information from children.
+          </p>
+        </section>
+
+        <section>
+          <h2>7. Changes to This Privacy Policy</h2>
+          <p>
+            We may update this Privacy Policy from time to time as features evolve (including when authenticated
+            synchronization is rolled out). The "Last updated" date at the top indicates when this policy was last revised.
+          </p>
+        </section>
+
+        <section>
+          <h2>8. Contact</h2>
+          <p>
+            If you have questions about this Privacy Policy or how Amer handles your data, please contact
+            <strong>Pointless</strong> at: <strong>contact@amernav.com</strong>.
+          </p>
+        </section>
+
+        <footer>
+          <p>&copy; 2026 Pointless &mdash; Amer &mdash; <a href="#">amernav.com</a></p>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<?php layout('layout/foot'); ?>

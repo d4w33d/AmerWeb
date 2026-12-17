@@ -1,0 +1,37 @@
+<?php layout('layout/head'); ?>
+
+<section id="section-contact">
+  <div class="scrollable">
+    <div>
+      <div>
+
+        <a href="mailto:contact@amernav.com">
+          <span class="material-symbols-outlined">mail</span>
+          <strong>contact@amernav.com</strong>
+        </a>
+
+        <?php if (false): ?>
+          <div class="form">
+            <div class="field">
+              <label for="email"><span>Email</span></label>
+              <input type="text" placeholder="joe.doe@domain.tld">
+            </div>
+            <div class="field">
+              <label for="message"><span>Message</span></label>
+              <textarea cols="" rows="" placeholder="Hey! I have a few questions."></textarea>
+            </div>
+            <div class="buttons">
+              <button type="submit">
+                <span class="material-symbols-outlined">send</span>
+                <span>Send</span>
+              </button>
+            </div>
+          </div>
+        <?php endif; ?>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<?php layout('layout/foot'); ?>

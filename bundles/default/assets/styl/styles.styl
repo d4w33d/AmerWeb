@@ -1,11 +1,24 @@
 
-c = #0077cc
+c = #077cf0 //#0077cc
 c_dark = #032b4f
+c_content_bg = #1d1c1b
 c_landing_bg = #d3cbc2
 c_map_bg = #e9f7ff
 
+c_premium = #ffc700
+c_premium_alt = #ffe600
+
 f_main = "Exo", sans-serif
 f_mono = "Lilex", monospace
+
+map_boxes_width = 700px
+
+adapt-sm(properties...)
+  @media screen and (max-width: 750px)
+    for i in range(0, length(properties), 2)
+      prop_name = properties[i]
+      prop_value = properties[i + 1]
+      {prop_name} prop_value
 
 ::selection
   background c
@@ -80,6 +93,9 @@ bt-primary()
 .off
   display none !important
 
+.material-symbols-outlined
+  font-size 1.25em
+
 *
   box-sizing border-box
 
@@ -97,60 +113,483 @@ body
   height 100%
 
 body
-  background-color c_landing_bg
-  background-image url("../img/bg.jpg")
-  background-repeat no-repeat
-  background-position center bottom
-  background-size cover
   color #222
   user-select none
-
-  &.layout-map
-    background black
 
 body, td, th, input, select, textarea, button
   font-family f_main
   font-size 1rem
 
-#wrap
-  position relative
-  flex 1
-  #wrapper
-    display flex
-    flex-direction column
-    position absolute
-    overflow-x hidden
-    overflow-y auto
-    left 0
-    right 0
-    top 0
-    bottom 0
-
-#title
-  display flex
-  margin auto 5vw
+ul, ol, li
+  margin 0
   padding 0
-  > a
-    display block
-    margin 0
-    color #222
-    text-decoration none
-    > strong
-    > em
-      display block
-      font-style normal
-    > strong
-      font-weight 800
-      font-size 4rem
-    > em
-      font-weight 300
-      font-size 1.75rem
-      opacity .5
+  list-style none
+
+body.layout-landing
+  background url("../img/bg-pages.jpg") no-repeat center center
+  background-size cover
+
+  &:has(#section-home)
+    background-image url("../img/bg-home.jpg")
+
+  #wrap
+    display flex
+    flex 1
+    #wrapper
+      display flex
+      flex-direction column
+      flex 1
+      > header
+        display flex
+        justify-content space-between
+        &:hover
+          > ul
+            > li
+              &:before
+              > a
+                opacity .5
+        > ul
+          display flex
+          > li
+            display flex
+            position relative
+            &:not(:first-child)
+              &:before
+                display block
+                position absolute
+                left 0
+                top 0
+                width 4px
+                height calc(40px + 2.5rem + 3px)
+                background c
+                border-radius 0 0 10rem 10rem
+                content ""
+                transition opacity .125s
+            > a
+              display block
+              padding 40px
+              color c
+              text-decoration none
+              font-size 2.5rem
+              font-weight 900
+              transition opacity .125s
+              > span
+                position relative
+                &:before
+                  display block
+                  position absolute
+                  left 0
+                  right 0
+                  bottom 0
+                  height 4px
+                  background c
+                  border-radius 10rem
+                  content ""
+                  opacity 0
+                  transition opacity .125s, bottom .125s, height .125s
+              &:hover
+                opacity 1
+                > span
+                  &:before
+                    opacity 1
+                &:active
+                  > span
+                    &:before
+                      bottom -4px
+                      height 8px
+            &.active
+              > a
+                > span
+                  &:before
+                    opacity 1
+
+      > main
+        display flex
+        flex 1
+        > section
+          display flex
+          position relative
+          flex-direction column
+          align-items center
+          justify-content center
+          flex 1
+          > .scrollable
+            display flex
+            flex-direction column
+            position absolute
+            overflow-x hidden
+            overflow-y auto
+            inset 0
+            > .page
+              position relative
+              margin 2.5rem auto 100px auto
+              max-width 750px
+              &:before
+                position absolute
+                inset 0
+                background alpha(white, .75)
+                border-radius 15px
+                box-shadow .5rem 1rem 3rem 1rem alpha(white, .5)
+                backdrop-filter blur(10px)
+                content ""
+                z-index 1
+              > div
+                position relative
+                padding 4rem
+                line-height 1.35
+                z-index 2
+                h1
+                  margin 3rem 0 2rem 0
+                  padding 0
+                  font-size 2.5rem
+                  font-weight 800
+                  text-decoration underline .5rem c
+                h2
+                  margin 3rem 0 2rem 0
+                  padding 0
+                  font-size 1.75rem
+                  font-weight 800
+                p
+                  margin 0 0 2rem 0
+                  padding 0
+                h1, h2, h3, h4, h5, h6, p
+                  &:first-child
+                    margin-top 0
+                  &:last-child
+                    margin-bottom 0
+                a
+                  color c
+                  font-weight bold
+                  text-decoration underline 3px
+                  &:hover
+                    color black
+                    &:active
+                      background c
+                      color white
+                header
+                  margin 0 0 4rem 0
+                  text-align center
+                footer
+                  text-align center
+                section
+                  margin 0 0 2rem 0
+                  padding 3rem
+                  background alpha(c, .1)
+                  border-radius 10px
+                code
+                  padding 0 .25rem
+                  background alpha(c, .25)
+                  border-radius 5px
+
+          &#section-home
+            > #logo
+              display flex
+              flex-direction column
+              align-items center
+              &:before
+                display block
+                margin 0 0 2vw 0
+                aspect-ratio 334.08697 / 141.49519
+                width 15vw
+                background url("../img/logo-shape-bw.svg") no-repeat
+                background-size 100%
+                mix-blend-mode screen
+                content ""
+              > strong
+                display flex
+                flex-direction column
+                align-items center
+                > em
+                > span
+                  display block
+                  color white
+                  text-align center
+                  line-height 1
+                > em
+                  font-size 12rem
+                  font-weight 900
+                  font-style normal
+                > span
+                  font-size 5rem
+                  font-weight 300
+
+          &#section-features
+            > .scrollable
+              > div
+                position relative
+                flex 1
+                > div
+                  display flex
+                  flex-direction column
+                  margin 0
+                  > div
+                    margin 5vw auto 5vw auto
+                    padding 3rem
+                    max-width 650px
+                    background alpha(white, .75)
+                    border-radius 15px
+                    > p
+                      margin 0 0 2rem 0
+                      padding 0
+                      text-align center
+                      font-size 2rem
+                      font-weight bold
+                      &:last-child
+                        margin-bottom 0
+                      strong
+                        font-weight 900
+                  > ul
+                    display flex
+                    flex-wrap wrap
+                    justify-content center
+                    margin 0
+                    padding 0 5vw 5vw 5vw
+                    > li
+                      display flex
+                      position relative
+                      aspect-ratio 2 / 1
+                      margin 10px
+                      width 35rem
+                      transform rotate(-1.5deg)
+                      transition transform .25s, opacity .5s
+                      &:hover
+                        transform rotate(1.5deg)
+                      > span.material-symbols-outlined
+                        position absolute
+                        left -.5rem
+                        top 1rem
+                        padding 12px 10px 8px 10px
+                        background linear-gradient(45deg, c_premium, c_premium_alt)
+                        border-radius 10rem
+                        color black
+                        text-shadow 0 0 .25rem white, 0 0 .25rem white
+                        font-size 3rem
+                        z-index 5
+                      > div
+                        display flex
+                        flex-direction column
+                        align-items center
+                        justify-content center
+                        flex 1
+                        background white
+                        border-radius 15px
+                        > span.material-symbols-outlined
+                          color c
+                          font-size 4rem
+                        > strong
+                          margin 2rem 2rem 0 2rem
+                          color c
+                          text-align center
+                          font-size 1.5rem
+                          font-weight 900
+                      > p
+                        display flex
+                        justify-content center
+                        align-items center
+                        flex 1
+                        margin 0
+                        padding 0
+                        aspect-ratio 1
+                        background c
+                        border-radius 15px
+                        color white
+                        line-height 1
+                        text-align center
+                        font-size 1.35rem
+                        font-weight 900
+                        > span
+                          padding 20px
+                    &:has(> li:hover)
+                      > li
+                        opacity .65
+                        &:hover
+                          opacity 1
+
+          &#section-page
+            //
+
+          &#section-get
+            > .scrollable
+              > div
+                display flex
+                position relative
+                flex 1
+                > div
+                  display flex
+                  flex-direction column
+                  align-items center
+                  justify-content center
+                  flex 1
+                  margin 0
+
+                  > a.google-play
+                    display block
+                    padding 3rem
+                    transform rotate(-2deg)
+                    background alpha(c, .75)
+                    border-radius 20px
+                    box-shadow .5rem 1rem 6rem 2rem alpha(white, 1)
+                    text-decoration none
+                    transition transform .25s, background .25s
+                    &:before
+                      display block
+                      aspect-ratio 1 / 1
+                      margin 0 auto
+                      width 12rem
+                      background url("../img/google-play.svg") no-repeat
+                      background-size 100%
+                      filter: invert(1);
+                      content ""
+                    > span
+                      color white
+                      text-align center
+                      font-size 3rem
+                      > strong
+                        display block
+                        font-weight 900
+                      > em
+                        display block
+                        font-style normal
+                        font-weight 900
+                        font-size .75em
+                    &:hover
+                      transform rotate(2deg) scale(1.25)
+                      background c
+                      &:active
+                        transform rotate(2deg) scale(1.3)
+                        background black
+
+          &#section-error
+            color black
+            > span.material-symbols-outlined
+              font-size 6rem
+            > strong
+              margin 2rem 0 0 0
+              font-size 3rem
+              font-weight 900
+              transform rotate(-5deg)
+          &#section-contact
+            > .scrollable
+              > div
+                display flex
+                position relative
+                flex 1
+                > div
+                  display flex
+                  flex-direction column
+                  align-items center
+                  justify-content center
+                  flex 1
+                  margin 0
+
+                  > a
+                    display flex
+                    flex-direction column
+                    align-items center
+                    padding 3rem
+                    transform rotate(2deg)
+                    background alpha(c, .75)
+                    border-radius 20px
+                    box-shadow .5rem 1rem 6rem 2rem alpha(white, 1)
+                    color white
+                    text-decoration none
+                    transition transform .25s, background .25s
+                    > span.material-symbols-outlined
+                      font-size 5rem
+                    > strong
+                      text-align center
+                      font-size 3rem
+                      > strong
+                        display block
+                        font-weight 900
+                      > em
+                        display block
+                        font-style normal
+                        font-weight 900
+                        font-size .75em
+                    &:hover
+                      transform rotate(-2deg) scale(1.25)
+                      background c
+                      &:active
+                        transform rotate(-2deg) scale(1.3)
+                        background black
+
+                  .form
+                    padding 4rem 4rem 4rem 5rem
+                    transform rotate(-3deg)
+                    background alpha(white, .75)
+                    border-radius 15px
+                    .field
+                      display flex
+                      margin 0 0 .5rem 0
+                      width 40rem
+                      > label
+                        display block
+                        position relative
+                        > span
+                          position absolute
+                          left -1.5rem
+                          top 50%
+                          transform translate(-50%, -50%) rotate(-90deg)
+                          font-weight 900
+                          font-size 1.75rem
+                      > input[type="text"]
+                      > textarea
+                        padding 1rem
+                        width 100%
+                        background none
+                        border 4px solid c
+                        border-radius 15px
+                        outline none
+                        font-size 1.5rem
+                        font-weight 900
+                        &:hover
+                          background alpha(c, .075)
+                        &:focus
+                          background alpha(c, .125)
+                      > input[type="text"]
+                        border-radius 15px 15px 0 0
+                      > textarea
+                        resize none
+                        height 12rem
+                        border-radius 0 0 0 15px
+                    .buttons
+                      display flex
+                      justify-content end
+                      > button
+                        display flex
+                        align-items center
+                        padding 1rem
+                        background c
+                        border 4px solid c
+                        border-radius 0 0 15px 15px
+                        color white
+                        font-size 1.5rem
+                        font-weight 900
+                        cursor pointer
+                        > span.material-symbols-outlined
+                          margin-right .5rem
+                        &:hover
+                          background black
+                          border-color black
+                          color white
 
 body.layout-map
+  background black
 
-  .material-symbols-outlined
-    font-size 1.25em
+  #wrap
+    position relative
+    flex 1
+    #wrapper
+      display flex
+      flex-direction column
+      position absolute
+      overflow-x hidden
+      overflow-y auto
+      left 0
+      right 0
+      top 0
+      bottom 0
 
   #loading
     display flex
@@ -175,14 +614,13 @@ body.layout-map
       bottom -20px
       background url("../img/bg-sm.jpg") no-repeat center center c_landing_bg
       background-size cover
-      filter: blur(10px);
       z-index 1
     &:after
       left 0
       right 0
       top 0
       bottom 0
-      background alpha(black, .8)
+      background alpha(c, .6)
       z-index 2
     > div
       position relative
@@ -201,12 +639,14 @@ body.layout-map
     display flex
     position absolute
     align-items center
-    left 0
-    right 0
     top 0
+    left 50%
+    transform translateX(-50%)
     background black
+    border-radius 0 0 10rem 10rem
     box-shadow 0 0 20px alpha(black, .5)
     z-index 2
+
     > a#logo
       display block
       padding 10px
@@ -260,10 +700,16 @@ body.layout-map
     #boxes
       display flex
       flex-direction column
+      position absolute
+      bottom 0
       padding 15px
+      width map_boxes_width
+      left "calc(50% - %s)" % (@width / 2)
       background black
       box-shadow 0 0 20px alpha(black, .5)
+      border-radius 10px 10px 0 0
       z-index 2
+      adapt-sm(position, relative, left, auto, bottom, auto, width, auto, border-radius, 0)
 
   .box
     display flex

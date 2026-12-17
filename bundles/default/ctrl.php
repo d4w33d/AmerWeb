@@ -16,3 +16,23 @@ route('/', function(): void
 
     render('home', [ '_view' => 'home' ]);
 });
+
+route('/features', function(): void
+{
+    render('pages/features', [ '_view' => 'features' ]);
+});
+
+route('/get', function(): void
+{
+    render('pages/get', [ '_view' => 'get' ]);
+});
+
+route('/privacy', function(): void
+{
+    render('pages/privacy', [ '_view' => 'privacy' ]);
+});
+
+route('/contact', function(): void
+{
+    render('pages/contact', [ '_view' => 'contact' ]);
+});

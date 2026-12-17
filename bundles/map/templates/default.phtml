@@ -1,6 +1,6 @@
 <?php require_asset('maplibre'); ?>
 <?php require_asset('mapjs'); ?>
-<?php layout('layout/head', [ '_body_class' => 'layout-map' ]); ?>
+<?php layout('layout/head', [ '_layout' => 'map' ]); ?>
 
 <div id="map-flow">
 
@@ -80,15 +80,17 @@
   <a href="<?php _url('/'); ?>" id="logo">
     <span class="sr"><?php _h_cfg('name'); ?></span>
   </a>
-  <div>
-    <form action="<?php _url('/m'); ?>" method="get">
-      <input type="text" name="q" placeholder="Search map or location">
-      <button type="submit">
-        <span class="material-symbols-outlined">search</span>
-        <span class="sr"><?php _t("Search"); ?></span>
-      </button>
-    </form>
-  </div>
+  <?php if (false): ?>
+    <div>
+      <form action="<?php _url('/m'); ?>" method="get">
+        <input type="text" name="q" placeholder="Search map or location">
+        <button type="submit">
+          <span class="material-symbols-outlined">search</span>
+          <span class="sr"><?php _t("Search"); ?></span>
+        </button>
+      </form>
+    </div>
+  <?php endif; ?>
 </header>
 
 <div id="loading">
