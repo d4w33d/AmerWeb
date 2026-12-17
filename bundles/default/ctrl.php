@@ -32,6 +32,11 @@ route('/privacy', function(): void
     render('pages/privacy', [ '_view' => 'privacy' ]);
 });
 
+route('/privacy/delete', function(): void
+{
+    redirect('/contact');
+});
+
 route('/contact', function(): void
 {
     render('pages/contact', [ '_view' => 'contact' ]);
