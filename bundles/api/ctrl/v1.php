@@ -1,6 +1,37 @@
 <?php declare(strict_types=1);
 
 api_route(
+    path: 'feedback',
+    method: 'POST',
+    skipAppCheck: true,
+    callback: function(): void
+    {
+        $data = get_nullable_str(
+            'app_id',
+            'topic',
+            'text',
+            'contact',
+        );
+
+        if (!$data->topic && !$data->text && !$data->contact) {
+            api_error('invalid_data');
+        }
+
+        $appInstance = $data->app_id ? get_app_instance_by_uuid($data->app_id) : null;
+
+        (new Feedback())
+            ->setIdUser(null)
+            ->setIdAppInstance($appInstance?->getId())
+            ->setTopic($data->topic)
+            ->setDescription($data->text)
+            ->setContact($data->contact)
+            ->save();
+
+        api_success();
+    }
+);
+
+api_route(
     path: 'apps/register',
     method: 'POST',
     skipAppCheck: true,

@@ -13,6 +13,13 @@ f_mono = "Lilex", monospace
 
 map_boxes_width = 700px
 
+adapt(size, properties...)
+  @media screen and (max-width: size)
+    for i in range(0, length(properties), 2)
+      prop_name = properties[i]
+      prop_value = properties[i + 1]
+      {prop_name} prop_value
+
 adapt-sm(properties...)
   @media screen and (max-width: 750px)
     for i in range(0, length(properties), 2)
@@ -173,6 +180,7 @@ body.layout-landing
               font-size 2.5rem
               font-weight 900
               transition opacity .125s
+              adapt(1650px, font-size, 2rem)
               > span
                 position relative
                 &:before
@@ -286,6 +294,8 @@ body.layout-landing
               display flex
               flex-direction column
               align-items center
+              mix-blend-mode screen
+              transition transform .5s
               &:before
                 display block
                 margin 0 0 2vw 0
@@ -293,7 +303,6 @@ body.layout-landing
                 width 15vw
                 background url("../img/logo-shape-bw.svg") no-repeat
                 background-size 100%
-                mix-blend-mode screen
                 content ""
               > strong
                 display flex
@@ -312,6 +321,8 @@ body.layout-landing
                 > span
                   font-size 5rem
                   font-weight 300
+              &:hover
+                transform rotate(-2deg) scale(1.15)
 
           &#section-features
             > .scrollable
