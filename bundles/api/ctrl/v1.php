@@ -4,8 +4,11 @@ api_route(
     path: 'feedback',
     method: 'POST',
     skipAppCheck: true,
-    callback: function(): void
+    callback: function(?AppInstance $appInstance, array $postedData): void
     {
+
+        var_dump($postedData);
+
         $data = get_nullable_str([
             'app_id',
             'topic',
@@ -35,7 +38,7 @@ api_route(
     path: 'apps/register',
     method: 'POST',
     skipAppCheck: true,
-    callback: function(): void
+    callback: function(?AppInstance $appInstance, array $postedData): void
     {
         if (!($uuid = get_app_instance_uuid_from_api_request())) json_error('missing_app_id', "Missing App ID");
         if (!is_uuid($uuid)) json_error('invalid_app_id_format', "Invalid App ID Format");
