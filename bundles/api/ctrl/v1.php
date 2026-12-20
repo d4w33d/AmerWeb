@@ -12,7 +12,7 @@ api_route(
             'text',
             'contact',
         ]);
-
+var_dump($data);
         if (!$data->topic && !$data->text && !$data->contact) {
             api_error('invalid_data');
         }
