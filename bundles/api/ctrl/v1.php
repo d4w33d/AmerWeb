@@ -6,12 +6,12 @@ api_route(
     skipAppCheck: true,
     callback: function(): void
     {
-        $data = get_nullable_str(
+        $data = get_nullable_str([
             'app_id',
             'topic',
             'text',
             'contact',
-        );
+        ]);
 
         if (!$data->topic && !$data->text && !$data->contact) {
             api_error('invalid_data');
