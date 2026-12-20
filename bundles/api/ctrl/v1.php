@@ -6,28 +6,23 @@ api_route(
     skipAppCheck: true,
     callback: function(?AppInstance $appInstance, array $postedData): void
     {
+        if (!is_string($appUuid = $postedData['app_id']  ?? null) || !($appUuid = trim($appUuid))) $appUuid = null;
+        if (!is_string($topic   = $postedData['topic']   ?? null) || !($topic   = trim($topic)))   $topic   = null;
+        if (!is_string($text    = $postedData['text']    ?? null) || !($text    = trim($text)))    $text    = null;
+        if (!is_string($contact = $postedData['contact'] ?? null) || !($contact = trim($contact))) $contact = null;
 
-        var_dump($postedData);
-
-        $data = get_nullable_str([
-            'app_id',
-            'topic',
-            'text',
-            'contact',
-        ]);
-var_dump($data);
-        if (!$data->topic && !$data->text && !$data->contact) {
+        if (!$topic && !$text && !$contact) {
             api_error('invalid_data');
         }
 
-        $appInstance = $data->app_id ? get_app_instance_by_uuid($data->app_id) : null;
+        $appInstance = $appUuid ? get_app_instance_by_uuid($appUuid) : null;
 
         (new Feedback())
             ->setIdUser(null)
             ->setIdAppInstance($appInstance?->getId())
-            ->setTopic($data->topic)
-            ->setDescription($data->text)
-            ->setContact($data->contact)
+            ->setTopic($topic)
+            ->setDescription($text)
+            ->setContact($contact)
             ->save();
 
         api_success();
