@@ -76,13 +76,21 @@ function get_grant_requests(
     });
 }
 
-function count_grant_requests(?string $licenseKey = null, ?string $resultCode = null): int
+function count_grant_requests(
+    ?string $licenseKey              = null,
+    ?string $resultCode              = null,
+    bool    $deduplicateAppInstances = false,
+): int
 {
-    return GrantRequest::countAll(function(Microbe_Query_Builder $qb) use ($licenseKey, $resultCode): void
-    {
-        if ($licenseKey) $qb->where($qb->isEqual('license_key', $licenseKey));
-        if ($resultCode) $qb->where($qb->isEqual('result_code', $resultCode));
-    });
+    $qb = GrantRequest::query();
+
+    if ($licenseKey) $qb->where($qb->isEqual('license_key', $licenseKey));
+    if ($resultCode) $qb->where($qb->isEqual('result_code', $resultCode));
+
+    if ($deduplicateAppInstances) $qb->select('COUNT(DISTINCT local_uuid)');
+    else $qb->select('COUNT(*)');
+
+    return (int) $qb->value();
 }
 
 function delete_grant_requests(string $licenseKey): void

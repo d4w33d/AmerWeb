@@ -32,7 +32,7 @@
 <?php endif; ?>
 
 <?php if ($grant_requests): ?>
-  <div class="section-title"><?php _t("Grant Requests"); ?></div>
+  <div class="section-title"><?php _t("Grant Requests ({nb})", [ 'nb' => $grant_requests_nb ]); ?></div>
   <div class="table">
     <table>
       <thead>
