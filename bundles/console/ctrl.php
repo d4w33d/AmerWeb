@@ -76,11 +76,12 @@ route([
 
     if (!is_post()) {
         render('@console/license-keys/edit', [
-            '_view'             => 'license-keys',
-            'license_key'       => $licenseKey,
-            'grant_requests_nb' => $licenseKey ? $licenseKey->countGrantRequests() : 0,
-            'grant_requests'    => $licenseKey ? $licenseKey->getGrantRequests() : [],
-            'form'              => $form,
+            '_view'                   => 'license-keys',
+            'license_key'             => $licenseKey,
+            'grant_requests_nb'       => $licenseKey ? $licenseKey->countGrantRequests() : 0,
+            'grant_requests_nb_dedup' => $licenseKey ? $licenseKey->countGrantRequests(deduplicateAppInstances: true) : 0,
+            'grant_requests'          => $licenseKey ? $licenseKey->getGrantRequests() : [],
+            'form'                    => $form,
         ], close: true);
     }
 

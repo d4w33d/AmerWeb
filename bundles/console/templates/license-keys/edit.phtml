@@ -32,7 +32,13 @@
 <?php endif; ?>
 
 <?php if ($grant_requests): ?>
-  <div class="section-title"><?php _t("Grant Requests ({nb})", [ 'nb' => $grant_requests_nb ]); ?></div>
+  <div class="section-title"><?php _t("Grant Requests"); ?></div>
+
+  <div class="stats-cards">
+    <div class="stats-card"><strong><?php _t("Total requests"); ?></strong> <div><?php _esc($grant_requests_nb); ?></div></div>
+    <div class="stats-card"><strong><?php _t("Unique app instances"); ?></strong> <div><?php _esc($grant_requests_nb_dedup); ?></div></div>
+  </div>
+
   <div class="table">
     <table>
       <thead>
