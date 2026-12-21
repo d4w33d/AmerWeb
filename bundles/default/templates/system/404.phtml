@@ -1,8 +1,9 @@
-<?php layout('layout/head'); ?>
+<?php layout('layout/head', [ '_nav' => false ]); ?>
 
 <section id="section-error">
   <span class="material-symbols-outlined">satellite_alt</span>
   <strong>404 Not Found</strong>
+  <a href="<?php _esc(get_http_scheme() . cfg('@domains.landing')); ?>">Back</a>
 </section>
 
-<?php layout('layout/foot'); ?>
+<?php layout('layout/foot', [ '_nav' => false ]); ?>

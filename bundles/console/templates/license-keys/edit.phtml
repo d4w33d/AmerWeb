@@ -1,0 +1,60 @@
+<?php layout('layout/head', [ '_layout' => 'console' ]); ?>
+
+<div class="buttons"><a href="<?php _url('/license-keys'); ?>" class="bt">Back</a></div>
+
+<div class="section-title">
+  <?php echo $license_key
+      ? t("Editing license key &laquo; {license_key} &raquo;", [ 'license_key' => esc($license_key->getLicenseKeyShortified()) ])
+      : t("New license key"); ?>
+</div>
+
+<?php if ($license_key): ?>
+  <div class="lead-selectable" tabindex="-1"><?php _esc($license_key->getLicenseKey()); ?></div>
+<?php endif; ?>
+
+<?php echo $form; ?>
+
+<?php if ($license_key): ?>
+  <hr>
+  <div class="buttons">
+    <?php if ($grant_requests_nb): ?>
+      <a href="<?php _url('/license-keys/' . urlencode($license_key->getLicenseKey()) . '/reset'); ?>" class="bt bt-negative">
+        <?php _t("Clear grant requests"); ?>
+        <em>(<?php _esc($grant_requests_nb); ?>)</em>
+      </a>
+    <?php endif; ?>
+    <a href="<?php _url('/license-keys/' . $license_key->getLicenseKey() . '/simulate-grant'); ?>" class="bt">
+      <?php _t("Simulate grant"); ?>
+    </a>
+    <div class="spacer"></div>
+    <a href="<?php _url('/license-keys/' . urlencode($license_key->getLicenseKey()) . '/delete'); ?>" class="bt bt-negative"><?php _t("Delete this key"); ?></a>
+  </div>
+<?php endif; ?>
+
+<?php if ($grant_requests): ?>
+  <div class="section-title"><?php _t("Grant Requests"); ?></div>
+  <div class="table">
+    <table>
+      <thead>
+        <tr>
+          <th>@</th>
+          <th>IP</th>
+          <th>App ID</th>
+          <th>Result Code</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach ($grant_requests as $grant_request): ?>
+          <tr>
+            <td class="td-fit"><?php _esc($grant_request->getCreatedAt()); ?></td>
+            <td class=""><span class="selectable"><?php _esc($grant_request->getIpAddress()); ?></span></td>
+            <td class="td-fit"><span class="selectable"><?php _esc($grant_request->getLocalUuid()); ?></span></td>
+            <td class="td-fit"><?php _esc($grant_request->getResultCode()); ?></td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+<?php endif; ?>
+
+<?php layout('layout/foot', [ '_layout' => 'console' ]); ?>

@@ -1,0 +1,4 @@
+
+DROP TABLE IF EXISTS pings;
+DROP TABLE IF EXISTS grant_requests;
+DROP TABLE IF EXISTS license_keys;

@@ -4,6 +4,12 @@
         "version": "1.0.0",
         "domain_name": "amernav.com"
     },
+    "domains": {
+        "landing": "amernav.com",
+        "console": "console.amernav.com",
+        "api": "api.amernav.com",
+        "native_app": "app.amernav.com"
+    },
     "api": {
         "domain_name": "api.amernav.com"
     },

@@ -13,18 +13,43 @@ function get_app_instance_from_api_request(): ?AppInstance {
     return get_app_instance_by_uuid($uuid);
 }
 
+function api_url(string $url, int $version = 1): string
+{
+    return get_http_scheme() . cfg('@domains.api')
+        . '/' . $version
+        . '/' . ltrim($url, '/');
+}
+
+function call_api(string $url, string $method, array $data = [], array $headers = []): mixed
+{
+    if ($method === 'post') {
+        $headers[] = 'Content-Type: application/json';
+        $headers[] = 'Accept: application/json';
+    }
+
+    $data = curl(
+        url:     api_url($url),
+        method:  $method,
+        data:    $data ? json_encode($data) : null,
+        headers: $headers,
+    );
+
+    if (($parsed = json_decode($data)) !== null) return $parsed;
+    return $data;
+}
+
 function api_route(
     string | array $path,
     ?string        $method         = null,
     bool           $assertApp      = false,
     bool           $assertAppOwner = false,
-    bool           $skipAppCheck = false,
+    bool           $skipAppCheck   = false,
     ?int           $version        = 1,
     ?Closure       $callback       = null,
 ): void
 {
     clear_route_filters();
-    register_domain_route_filter(is_env('dev') ? 'api.amernav.local' : cfg('@api.domain_name'));
+    register_domain_route_filter(cfg('@domains.api'));
 
     if ($method !== null && !is_http_method($method)) return;
     $path = rtrim(rtrim('/' . ($version ?: ''), '/') . '/' . trim($path, '/'), '/');

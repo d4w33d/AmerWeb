@@ -1,0 +1,58 @@
+<?php layout('layout/head', [ '_layout' => 'console' ]); ?>
+
+<div class="buttons">
+  <a href="<?php _url('/license-keys/new'); ?>" class="bt">New license key</a>
+</div>
+
+<?php if ($license_keys): ?>
+  <div class="table">
+    <table>
+      <thead>
+        <tr>
+          <th>@</th>
+          <th>Key</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach ($license_keys as $license_key): ?>
+          <tr>
+            <td><?php _esc($license_key->getCreatedAt()); ?></td>
+            <td><?php _esc($license_key->getLicenseKey()); ?></td>
+            <td><a href="<?php _url('/license-keys/' . $license_key->getLicenseKey()); ?>"><?php _t("View"); ?></a></td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+<?php endif; ?>
+
+<?php if ($invalid_grant_requests): ?>
+  <div class="section-title"><?php _t("Invalid grant requests"); ?></div>
+  <div class="table">
+    <table>
+      <thead>
+        <tr>
+          <th>@</th>
+          <th>IP</th>
+          <th>App ID</th>
+          <th>Key</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach ($invalid_grant_requests as $grant_request): ?>
+          <tr>
+            <td><?php _esc($grant_request->getCreatedAt()); ?></td>
+            <td><?php _esc($grant_request->getIpAddress()); ?></td>
+            <td><?php _esc($grant_request->getLocalUuid()); ?></td>
+            <td><?php _esc($grant_request->getLicenseKey()); ?></td>
+            <td><?php _esc($grant_request->getResultCode()); ?></td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+<?php endif; ?>
+
+<?php layout('layout/foot', [ '_layout' => 'console' ]); ?>

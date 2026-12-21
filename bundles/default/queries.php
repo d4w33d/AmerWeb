@@ -1,5 +1,113 @@
 <?php declare(strict_types=1);
 
+// ---{ License keys and grand requests }---
+
+function create_license_key(
+    ?string $prefix    = null,
+    ?string $suffix    = null,
+    int     $columns   = 8,
+    string  $separator = '-',
+): ?LicenseKey
+{
+    return (new LicenseKey())
+        ->setAutoLicenseKey(
+            prefix:    $prefix,
+            suffix:    $suffix,
+            columns:   $columns,
+            separator: $separator,
+        )
+        ->save(method: 'insert');
+}
+
+function get_license_keys(): array
+{
+    return LicenseKey::fetchAll(function(Microbe_Query_Builder $qb): void
+    {
+        $qb
+            ->clearOrder()
+            ->order('created_at', 'DESC')
+            ->order('expires_at', 'DESC')
+            ->order('license_key', 'ASC');
+    });
+}
+
+function get_license_key(string $licenseKey): ?LicenseKey { return LicenseKey::fetchOneByLicenseKey($licenseKey); }
+
+function add_grant_request(
+    ?string $localUuid = null,
+    ?string $licenseKey = null,
+    ?string $resultCode = null,
+): GrantRequest
+{
+    return (new GrantRequest())
+        ->setIpAddress(get_remote_ip())
+        ->setLocalUuid($localUuid)
+        ->setLicenseKey($licenseKey)
+        ->setResultCode($resultCode)
+        ->save();
+}
+
+function get_grant_requests(
+    ?string $licenseKey        = null,
+    ?bool   $invalidLicenseKey = null,
+    ?string $resultCode        = null,
+    int     $offset            = 0,
+    ?int    $limit             = null,
+): array
+{
+    return GrantRequest::fetchAll(function(Microbe_Query_Builder $qb) use ($licenseKey, $invalidLicenseKey, $resultCode, $offset, $limit): void
+    {
+        $qb->clearSelect()->select('_t.*');
+
+        if ($licenseKey) $qb->where($qb->isEqual('_t.license_key', $licenseKey));
+        if ($resultCode) $qb->where($qb->isEqual('_t.result_code', $resultCode));
+        if ($limit) $qb->offset($offset)->limit($limit);
+
+        if ($invalidLicenseKey === true) {
+            $qb
+                ->leftJoin('license_keys', 'lk', 'lk.license_key = _t.license_key')
+                ->where($qb->isNull('lk.license_key'));
+        }
+
+        $qb
+            ->clearOrder()
+            ->order('_t.created_at', 'DESC')
+            ->order('_t.id', 'DESC');
+    });
+}
+
+function count_grant_requests(?string $licenseKey = null, ?string $resultCode = null): int
+{
+    return GrantRequest::countAll(function(Microbe_Query_Builder $qb) use ($licenseKey, $resultCode): void
+    {
+        if ($licenseKey) $qb->where($qb->isEqual('license_key', $licenseKey));
+        if ($resultCode) $qb->where($qb->isEqual('result_code', $resultCode));
+    });
+}
+
+function delete_grant_requests(string $licenseKey): void
+{
+    ($qb = GrantRequest::query())
+        ->where($qb->isEqual('license_key', $licenseKey))
+        ->delete();
+}
+
+// ---{ Pings }---
+
+function add_ping(
+    ?string $localUuid = null,
+    ?string $eventName = null,
+    ?string $extraData = null,
+): Ping
+{
+    return (new Ping())
+        ->setIpAddress(get_remote_ip())
+        ->setLocalUuid($localUuid)
+        ->setEventName($eventName)
+        ->setEventData($extraData)
+        ->save();
+}
+
 // ---{ App Instance }---
 
 function get_app_instance(object | int | string $appInstance): ?AppInstance { return AppInstance::fetchOneMixed($appInstance); }
@@ -112,4 +220,49 @@ function add_map_element(
         'created_time' => $createdTime->format('Y-m-d H:i:s.v'),
         'data'         => json_encode($data),
     ]);
+}
+
+// ---{ Feedbacks }---
+
+function get_feedbacks(
+    ?AppInstance $appInstance = null,
+    ?User        $user        = null,
+    ?bool        $isRead      = null,
+    ?bool        $isAnswered  = null,
+    int          $offset      = 0,
+    ?int         $limit       = null,
+    bool         $countOnly   = false,
+): array | int
+{
+    $modifier = function(Microbe_Query_Builder $qb) use ($appInstance, $user, $isRead, $isAnswered, $offset, $limit): void
+    {
+        if ($appInstance) $qb->where($qb->isEqual('id_app_instance', $appInstance->getId()));
+        if ($user) $qb->where($qb->isEqual('id_user', $user->getId()));
+        if ($isRead !== null) $qb->where($qb->isTrueOrFalse('is_read', $isRead));
+        if ($isAnswered !== null) $qb->where($qb->isTrueOrFalse('is_answered', $isAnswered));
+        if ($limit) $qb->offset($offset)->limit($limit);
+        $qb
+            ->clearOrder()
+            ->order('updated_at', 'DESC')
+            ->order('created_at', 'DESC')
+            ->order('id', 'DESC');
+    };
+
+    return $countOnly ? Feedback::countAll($modifier) : Feedback::fetchAll($modifier);
+}
+
+function count_feedbacks(
+    ?AppInstance $appInstance = null,
+    ?User        $user        = null,
+    ?bool        $isRead      = null,
+    ?bool        $isAnswered  = null,
+): int
+{
+    return get_feedbacks(
+        appInstance: $appInstance,
+        user:        $user,
+        isRead:      $isRead,
+        isAnswered:  $isAnswered,
+        countOnly:   true,
+    );
 }

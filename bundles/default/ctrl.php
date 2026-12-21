@@ -1,5 +1,7 @@
 <?php declare(strict_types=1);
 
+register_domain_route_filter(cfg('@domains.landing'));
+
 route('/', function(): void
 {
     if ($m = get_nullable_str('m')) redirect('/m/' . $m);
@@ -49,3 +51,5 @@ route('/contact', function(): void
 {
     render('pages/contact', [ '_view' => 'contact' ]);
 });
+
+clear_route_filters();

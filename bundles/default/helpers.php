@@ -2,7 +2,7 @@
 
 function get_public_url(string $url): string
 {
-    return rtrim('https://' . cfg('domain_name') . '/' . ltrim($url, '/'), '/');
+    return rtrim('https://' . cfg('@domains.landing') . '/' . ltrim($url, '/'), '/');
 }
 
 function get_or_create_app_instance(string $uuid): AppInstance

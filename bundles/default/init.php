@@ -14,6 +14,7 @@ listen('before_first_render', function(): void
 {
     set_template_vars([
         '_view'   => null,
+        '_nav'    => true,
         '_layout' => 'landing'
     ]);
 });

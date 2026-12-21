@@ -30,37 +30,67 @@
       <div id="wrapper">
 
         <?php if ($_layout === 'landing'): ?>
-          <header>
-            <?php foreach ([
-              [
-                [ url('/'),                                                    "Home",     $_view === 'home' ],
-                [ url('/features'),                                            "Features", $_view === 'features' ],
-                [ url('/get'),                                                 "Get",      $_view === 'get' ],
-                [ url('/m'),                                                   "Map",      $_view === 'map' ],
-              ],
-              [
-                [ url('/privacy'),                                             "Privacy",  $_view === 'privacy' ],
-                [ url('/terms'),                                               "Terms",    $_view === 'terms' ],
-                [ url('https://pointless.barbichette.net/apps/amer/feedback'), "Feedback", $_view === 'feedback' ],
-                [ url('/contact'),                                             "Contact",  $_view === 'contact' ],
-              ],
-            ] as $nav_items): ?>
-              <ul>
-                <?php foreach ($nav_items as list($nav_item_url, $nav_item_label, $nav_item_active)): ?>
-                  <li
-                    <?php if ($nav_item_active): ?> class="active" <?php endif; ?>
-                    >
-                    <a
-                      href="<?php _esc($nav_item_url); ?>"
-                      <?php if (str_contains($nav_item_url, '://')): ?> target="_blank" <?php endif; ?>
+
+          <?php if ($_nav): ?>
+            <header>
+              <?php foreach ([
+                [
+                  [ url('/'),                                                    t("Home"),     $_view === 'home' ],
+                  [ url('/features'),                                            t("Features"), $_view === 'features' ],
+                  [ url('/get'),                                                 t("Get"),      $_view === 'get' ],
+                  [ url('/m'),                                                   t("Map"),      $_view === 'map' ],
+                ],
+                [
+                  [ url('/privacy'),                                             t("Privacy"),  $_view === 'privacy' ],
+                  [ url('/terms'),                                               t("Terms"),    $_view === 'terms' ],
+                  [ url('https://pointless.barbichette.net/apps/amer/feedback'), t("Feedback"), $_view === 'feedback' ],
+                  [ url('/contact'),                                             t("Contact"),  $_view === 'contact' ],
+                ],
+              ] as $nav_items): ?>
+                <ul>
+                  <?php foreach ($nav_items as list($nav_item_url, $nav_item_label, $nav_item_active)): ?>
+                    <li
+                      <?php if ($nav_item_active): ?> class="active" <?php endif; ?>
                       >
-                      <span><?php _esc($nav_item_label); ?></span>
-                    </a>
-                  </li>
-                <?php endforeach; ?>
-              </ul>
-            <?php endforeach; ?>
-          </header>
+                      <a
+                        href="<?php _esc($nav_item_url); ?>"
+                        <?php if (str_contains($nav_item_url, '://')): ?> target="_blank" <?php endif; ?>
+                        >
+                        <span><?php _esc($nav_item_label); ?></span>
+                      </a>
+                    </li>
+                  <?php endforeach; ?>
+                </ul>
+              <?php endforeach; ?>
+            </header>
+          <?php endif; ?>
 
           <main>
+
+        <?php elseif ($_layout === 'console'): ?>
+
+          <header>
+            <ul>
+              <?php foreach ([
+                [ url('/'),              t("Dashboard"),     $_view === 'dashboard'     ],
+                [ url('/feedbacks'),     t("Feedbacks"),     $_view === 'feedbacks'     ],
+                [ url('/contacts'),      t("Contacts"),      $_view === 'contacts'      ],
+                [ url('/license-keys'),  t("License keys"),  $_view === 'license-keys'  ],
+                [ url('/users'),         t("Users"),         $_view === 'users'         ],
+                [ url('/app-instances'), t("App instances"), $_view === 'app-instances' ],
+                [ url('/maps'),          t("Maps"),          $_view === 'maps'          ],
+              ] as list($nav_item_url, $nav_item_label, $nav_item_active)): ?>
+                <li
+                  <?php if ($nav_item_active): ?> class="active" <?php endif; ?>
+                  >
+                  <a href="<?php _esc($nav_item_url); ?>">
+                    <?php _esc($nav_item_label); ?>
+                  </a>
+                </li>
+              <?php endforeach; ?>
+            </ul>
+          </header>
+          <main>
+            <div>
+
         <?php endif; ?>

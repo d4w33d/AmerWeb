@@ -1,0 +1,8 @@
+{
+    "domains": {
+        "landing": "amernav.local",
+        "console": "console.amernav.local",
+        "api": "api.amernav.local",
+        "native_app": "app.amernav.local"
+    }
+}

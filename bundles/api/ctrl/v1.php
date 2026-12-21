@@ -1,33 +1,72 @@
 <?php declare(strict_types=1);
 
+// ---{ License keys }---
+
 api_route(
-    path: 'feedback',
+    path: 'license/verify',
     method: 'POST',
     skipAppCheck: true,
     callback: function(?AppInstance $appInstance, array $postedData): void
     {
-        if (!is_string($appUuid = $postedData['app_id']  ?? null) || !($appUuid = trim($appUuid))) $appUuid = null;
-        if (!is_string($topic   = $postedData['topic']   ?? null) || !($topic   = trim($topic)))   $topic   = null;
-        if (!is_string($text    = $postedData['text']    ?? null) || !($text    = trim($text)))    $text    = null;
-        if (!is_string($contact = $postedData['contact'] ?? null) || !($contact = trim($contact))) $contact = null;
+        if (!is_string($localUuid = ($postedData['app_id'] ?? null)) || !($localUuid = trim($localUuid))) $localUuid = null;
 
-        if (!$topic && !$text && !$contact) {
-            api_error('invalid_data');
+        if (!is_string($licenseKey = ($postedData['key']    ?? null))) $licenseKey = '';
+        $licenseKey = strtolower(preg_replace('/\s/', '', $licenseKey)) ?: null;
+
+        $err = GrantRequest::RESULT_CODE_SUCCESS;
+
+        if (!$localUuid) {
+            $err = GrantRequest::RESULT_CODE_MISSING_APP;
+        } else if (!($appInstance = get_app_instance_by_uuid($localUuid))) {
+            $err = GrantRequest::RESULT_CODE_INVALID_APP;
+        } else if (!$licenseKey) {
+            $err = GrantRequest::RESULT_CODE_MISSING_KEY;
+        } else if (!($licenseKeyInstance = get_license_key($licenseKey))) {
+            $err = GrantRequest::RESULT_CODE_INVALID_KEY;
+        } else if ($licenseKeyInstance->isExpired()) {
+            $err = GrantRequest::RESULT_CODE_EXPIRED_KEY;
+        } else if ($licenseKeyInstance->isOverUsageLimit()) {
+            $err = GrantRequest::RESULT_CODE_LIMIT_REACHED;
         }
 
-        $appInstance = $appUuid ? get_app_instance_by_uuid($appUuid) : null;
+        add_grant_request(
+            localUuid:  $localUuid,
+            licenseKey: $licenseKey,
+            resultCode: $err,
+        );
 
-        (new Feedback())
-            ->setIdUser(null)
-            ->setIdAppInstance($appInstance?->getId())
-            ->setTopic($topic)
-            ->setDescription($text)
-            ->setContact($contact)
-            ->save();
+        if ($err !== GrantRequest::RESULT_CODE_SUCCESS) api_error($err);
+        api_success();
+    }
+);
+
+// ---{ Ping }---
+
+api_route(
+    path: 'ping',
+    method: 'POST',
+    skipAppCheck: true,
+    callback: function(?AppInstance $appInstance, array $postedData): void
+    {
+        if (!is_string($localUuid = ($postedData['app_id'] ?? null)) || !($localUuid = trim($localUuid))) $localUuid = null;
+        if (!is_string($eventName = ($postedData['event_name'] ?? null)) || !($eventName = trim($eventName))) $eventName = null;
+        if (!is_string($extraData = ($postedData['extra_data'] ?? null)) || !($extraData = trim($extraData))) $extraData = null;
+
+        if (!$appName) api_error('missing_app');
+        if (!$eventName) api_error('missing_event');
+        if (!preg_match('/^[a-z0-9_]{1,64}$/', $eventName)) api_error('invalid_event_format');
+
+        add_ping(
+            localUuid: $localUuid,
+            eventName: $eventName,
+            extraData: $extraData,
+        );
 
         api_success();
     }
 );
+
+// ---{ App registration / auth }---
 
 api_route(
     path: 'apps/register',
@@ -63,6 +102,8 @@ api_route(
     }
 );
 
+// ---{ Maps }---
+
 api_route(
     path: 'maps',
     method: 'POST',
@@ -91,6 +132,39 @@ api_route(
         api_success($map->toPublic(target: 'api'));
     }
 );
+
+// ---{ Feedback }---
+
+api_route(
+    path: 'feedback',
+    method: 'POST',
+    skipAppCheck: true,
+    callback: function(?AppInstance $appInstance, array $postedData): void
+    {
+        if (!is_string($appUuid = ($postedData['app_id']  ?? null)) || !($appUuid = trim($appUuid))) $appUuid = null;
+        if (!is_string($topic   = ($postedData['topic']   ?? null)) || !($topic   = trim($topic)))   $topic   = null;
+        if (!is_string($text    = ($postedData['text']    ?? null)) || !($text    = trim($text)))    $text    = null;
+        if (!is_string($contact = ($postedData['contact'] ?? null)) || !($contact = trim($contact))) $contact = null;
+
+        if (!$topic && !$text && !$contact) {
+            api_error('invalid_data');
+        }
+
+        $appInstance = $appUuid ? get_app_instance_by_uuid($appUuid) : null;
+
+        (new Feedback())
+            ->setIdUser(null)
+            ->setIdAppInstance($appInstance?->getId())
+            ->setTopic($topic)
+            ->setDescription($text)
+            ->setContact($contact)
+            ->save();
+
+        api_success();
+    }
+);
+
+// ---{ Root / Unhandled }---
 
 api_route(path: '/', callback: function(): void { json_success([ 'version' => 1 ]); });
 api_route(path: '/<anything*>', callback: function(): void { json_error('not_found', code: 404); });

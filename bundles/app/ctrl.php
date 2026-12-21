@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-register_domain_route_filter(cfg('@native_app.domain_name'));
+register_domain_route_filter(cfg('@domains.native_app'));
 
 route('/.well-known/assetlinks.json', function(): void
 {
