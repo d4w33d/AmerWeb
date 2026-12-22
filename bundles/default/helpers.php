@@ -139,14 +139,18 @@ function sanitize_map_element_points(mixed $points): array
     return array_values(array_filter(array_map('sanitize_map_element_point', $points)));
 }
 
+function get_marker_icons(): array
+{
+    return stored('marker_icons', function(): array
+    {
+        $dir = join_path(get_bundle()->dir, 'assets', 'img', 'map', 'markers');
+        return array_map(fn(Microbe_File $f) => $f->getName(removeExtension: true), get_files($dir, '/\.svg$/'));
+    });
+}
+
 function sanitize_map_element_marker_icon(mixed $icon): ?string
 {
-    return is_string($icon) && in_array($icon, [
-        'a_00_default',
-        'b_00_boat_ferry',
-        'b_01_boat_sailing',
-        'z_00_mob',
-    ]) ? $icon : null;
+    return is_string($icon) && in_array($icon, get_marker_icons()) ? $icon : null;
 }
 
 function sanitize_map_element_color(mixed $color): ?string

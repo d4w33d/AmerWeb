@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+
+<svg
+   fill="#000000"
+   width="800px"
+   height="800px"
+   viewBox="0 0 24 24"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="buoy-svgrepo-com.svg"
+   inkscape:version="1.4.2 (ebf0e940d0, 2025-05-08)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="1.50125"
+     inkscape:cx="400"
+     inkscape:cy="400"
+     inkscape:window-width="2560"
+     inkscape:window-height="1387"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1" />
+  <path
+     d="M 12,0 C 5.3832,0 0,5.3832 0,12 0,18.6168 5.3832,24 12,24 18.6168,24 24,18.6168 24,12 24,5.3832 18.6168,0 12,0 Z m 9.2832,9.6 h -3.792 C 16.884221,8.2188803 15.78112,7.1157786 14.4,6.5088 V 2.7156 C 17.772118,3.5940466 20.405341,6.2277286 21.2832,9.6 Z M 12,15.6 c -1.9848,0 -3.6,-1.6152 -3.6,-3.6 0,-1.9848 1.6152,-3.6 3.6,-3.6 1.9848,0 3.6,1.6152 3.6,3.6 0,1.9848 -1.6152,3.6 -3.6,3.6 z M 9.6,2.7156 V 6.5088 C 8.2188803,7.1157786 7.1157786,8.2188803 6.5088,9.6 H 2.7168 C 3.5946588,6.2277286 6.2278817,3.5940466 9.6,2.7156 Z M 2.7168,14.4 h 3.792 c 0.6069786,1.38112 1.7100803,2.484221 3.0912,3.0912 v 3.7932 C 6.2278817,20.405953 3.5946588,17.772271 2.7168,14.4 Z M 14.4,21.2844 v -3.7932 c 1.38112,-0.606979 2.484221,-1.71008 3.0912,-3.0912 h 3.792 c -0.877859,3.372271 -3.511082,6.005953 -6.8832,6.8844 z"
+     id="path1"
+     style="stroke-width:1.2"
+     sodipodi:nodetypes="ssssscccccsssssccccccccccccccc" />
+</svg>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+
+<svg
+   width="800px"
+   height="800px"
+   viewBox="0 0 512 512"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="fishing-boat.svg"
+   inkscape:version="1.4.2 (ebf0e940d0, 2025-05-08)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="1.50125"
+     inkscape:cx="400"
+     inkscape:cy="400"
+     inkscape:window-width="2560"
+     inkscape:window-height="1387"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1" />
+  <path
+     fill="#000000"
+     d="m 230.10035,64.289575 -18.40355,6.133079 28.07188,84.210226 h 20.44646 z M 56.344157,106.90757 40.655889,118.31389 56.04246,139.47042 v 100.28425 h 19.394837 v -73.61634 l 77.831483,107.01856 h 23.98279 z m 216.273983,11.09061 v 19.39484 h 42.02215 v 17.23986 h 19.39484 v -17.23986 h 42.02215 v -19.39484 z m -24.78228,56.02953 V 309.79158 H 365.22095 L 359.7139,260.227 h -79.55332 v -86.19928 z m 51.71955,0 v 66.80445 h 58.00566 l -7.42284,-66.80445 z M 75.437297,292.55173 v 17.23985 H 193.96131 V 292.55173 Z M 0,329.18643 44.444347,447.71043 H 388.89666 L 512,329.18643 H 131.0229 c 17.70749,5.76457 30.61367,22.46568 30.61367,42.02214 0,24.28341 -19.89371,44.17712 -44.17713,44.17712 -24.28341,0 -44.177125,-19.89371 -44.177125,-44.17712 0,-19.55647 12.906186,-36.25757 30.613675,-42.02214 z m 117.45944,17.23984 c -13.80265,0 -24.782291,10.97964 -24.782291,24.7823 0,13.80266 10.979641,24.78229 24.782291,24.78229 13.80267,0 24.7823,-10.97963 24.7823,-24.78229 0,-13.80266 -10.97963,-24.7823 -24.7823,-24.7823 z m 224.11812,0 h 86.19929 v 19.39485 h -86.19929 z"
+     id="path1"
+     sodipodi:nodetypes="cccccccccccccccccccccccccccccccccccccccccccccsssccsssssccccc"
+     style="stroke-width:1.07749" />
+</svg>

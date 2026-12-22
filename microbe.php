@@ -28,10 +28,10 @@
 // |                                                                           |
 // | ------------------------------------------------------------------------- |
 // |                                                                           |
-// |                         -{# 1277bdec590d1555 #}-                          |
-// | -{# 519ab222ea94126ad96ffb653f159cc13b0128869ffa1e03c0d5eb2aa18a60ac #}-  |
-// |                               -{# 2746 #}-                                |
-// |                     -{# 2026-11-11T11:28:52+00:00 #}-                     |
+// |                         -{# ca38a1ec6b4df815 #}-                          |
+// | -{# c5661a638f23422024ac9939290b1dc41625613acf46db4ab520fc52845a889e #}-  |
+// |                               -{# 2747 #}-                                |
+// |                     -{# 2026-12-22T21:16:50+00:00 #}-                     |
 // |                                                                           |
 // +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //     +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -8115,11 +8115,20 @@ function update_config_values(array $values, string $level = 'user'): void
  * @param  mixed  $value To set the value, specify anything different than the
  *                       default value. It should be any JSON stringifyable
  *                       value.
+ *                       If $value is a Closure, the stored data will be
+ *                       checked and returns if not null. If null, $value
+ *                       will be executed, stored and returned.
  * @return mixed         Configuration entry's value.
  */
 function stored(?string $var = null, mixed $value = '<@__undefined__@>'): mixed
 {
-    return cfg('~@stored.' . $var, $value);
+    $k = '@stored.' . $var;
+    if (!($value instanceof Closure)) return cfg('~' . $k, $value);
+
+    if (($v = cfg('~' . $k)) !== null) return $v;
+    $result = $value();
+    cfg($k, $result);
+    return $result;
 }
 
 /**
