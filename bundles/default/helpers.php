@@ -160,8 +160,8 @@ function sanitize_map_element_color(mixed $color): ?string
 
 function sanitize_map_element_stroke_width(mixed $strokeWidth, bool $noneAllowed = true): ?string
 {
-    $widths = [ 'thin', 'medium', 'thick' ];
-    if ($noneAllowed) $widths[] = 'none';
+    $widths = [ 'THIN', 'MEDIUM', 'THICK' ];
+    if ($noneAllowed) $widths[] = 'NONE';
     return is_string($strokeWidth) && in_array($strokeWidth, $widths) ? $strokeWidth : null;
 }
 

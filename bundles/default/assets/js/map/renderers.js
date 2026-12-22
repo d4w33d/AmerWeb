@@ -160,7 +160,7 @@ export const MapElementRenderer = {
             const points = (elem.data.points || []).map(geo.getCoords);
 
             const strokeWidths = { thin: 3, medium: 6, thick: 9 };
-            const width = strokeWidths[elem.data.strokeWidth] || 6;
+            const width = strokeWidths[elem.data.strokeWidth.toLowerCase()] || 6;
             const color = elem.data.colorHex || "#3388FF";
 
             if (!map.getSource(sourceId)) {
@@ -219,7 +219,7 @@ export const MapElementRenderer = {
 
             const color = elem.data.colorHex || "#3388FF";
             const strokeWidths = { none: 0, thin: 2, medium: 4, thick: 6 };
-            const strokePx = strokeWidths[elem.data.strokeWidth] ?? 4;
+            const strokePx = strokeWidths[elem.data.strokeWidth.toLowerCase()] ?? 4;
 
             if (!map.getSource(sourceId)) {
                 map.addSource(sourceId, {
