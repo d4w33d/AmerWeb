@@ -13,19 +13,21 @@ f_mono = "Lilex", monospace
 
 map_boxes_width = 700px
 
-adapt(size, properties...)
+adapt-helper(size, properties)
   @media screen and (max-width: size)
     for i in range(0, length(properties), 2)
       prop_name = properties[i]
       prop_value = properties[i + 1]
       {prop_name} prop_value
 
+adapt(size, properties...)
+  adapt-helper(size, properties)
 adapt-sm(properties...)
-  @media screen and (max-width: 750px)
-    for i in range(0, length(properties), 2)
-      prop_name = properties[i]
-      prop_value = properties[i + 1]
-      {prop_name} prop_value
+  adapt-helper(750px, properties)
+adapt-md(properties...)
+  adapt-helper(1450px, properties)
+adapt-lg(properties...)
+  adapt-helper(1650px, properties)
 
 ::selection
   background c
@@ -137,26 +139,34 @@ body.layout-landing
   background-size cover
 
   &:has(#section-home)
-    background-image url("../img/bg-home.jpg")
+    background url("../img/bg-home.jpg") no-repeat 75% center
+    background-size cover
 
   #wrap
     display flex
+    position relative
     flex 1
     #wrapper
       display flex
+      position relative
       flex-direction column
       flex 1
       > header
         display flex
         justify-content space-between
+        position relative
+        z-index 2
+        adapt-md(flex-direction, column, justify-content, start, align-items, center, background, alpha(c, .75))
         &:hover
           > ul
             > li
               &:before
               > a
                 opacity .5
+                adapt-md(opacity, 1)
         > ul
           display flex
+          adapt-md(margin, 1.5rem 0 0 0)
           > li
             display flex
             position relative
@@ -172,6 +182,7 @@ body.layout-landing
                 border-radius 0 0 10rem 10rem
                 content ""
                 transition opacity .125s
+                adapt-md(display, none)
             > a
               display block
               padding 40px
@@ -180,7 +191,8 @@ body.layout-landing
               font-size 2.5rem
               font-weight 900
               transition opacity .125s
-              adapt(1650px, font-size, 2rem)
+              adapt-lg(font-size, 2rem)
+              adapt-md(padding, 3px 15px, color, white, font-size, 1.5rem)
               > span
                 position relative
                 &:before
@@ -195,6 +207,7 @@ body.layout-landing
                   content ""
                   opacity 0
                   transition opacity .125s, bottom .125s, height .125s
+                  adapt-md(background, white, height, 2px)
               &:hover
                 opacity 1
                 > span
@@ -205,14 +218,21 @@ body.layout-landing
                     &:before
                       bottom -4px
                       height 8px
+                      adapt-md(background, white, bottom, -2px, height, 4px)
             &.active
               > a
                 > span
                   &:before
                     opacity 1
+          &:last-child
+            adapt-md(align-items, end, margin, .5rem 0 1.25rem 0)
+            > li
+              > a
+                adapt-md(padding, 5px, font-size, .9rem, font-weight, bold)
 
       > main
         display flex
+        position relative
         flex 1
         > section
           display flex
@@ -232,6 +252,7 @@ body.layout-landing
               position relative
               margin 2.5rem auto 100px auto
               max-width 750px
+              adapt-sm(margin, 0)
               &:before
                 position absolute
                 inset 0
@@ -241,11 +262,13 @@ body.layout-landing
                 backdrop-filter blur(10px)
                 content ""
                 z-index 1
+                adapt-sm(border-radius, 0)
               > div
                 position relative
                 padding 4rem
                 line-height 1.35
                 z-index 2
+                adapt-sm(padding, 2rem)
                 h1
                   margin 3rem 0 2rem 0
                   padding 0
@@ -294,20 +317,21 @@ body.layout-landing
               display flex
               flex-direction column
               align-items center
-              mix-blend-mode screen
-              transition transform .5s
               &:before
                 display block
-                margin 0 0 2vw 0
+                margin 0 0 2rem 0
                 aspect-ratio 334.08697 / 141.49519
-                width 15vw
+                width 30rem
                 background url("../img/logo-shape-bw.svg") no-repeat
                 background-size 100%
+                mix-blend-mode screen
                 content ""
+                adapt-sm(width, 15rem)
               > strong
                 display flex
                 flex-direction column
                 align-items center
+                text-shadow .5rem .5rem 2rem alpha(black, .25)
                 > em
                 > span
                   display block
@@ -318,11 +342,11 @@ body.layout-landing
                   font-size 12rem
                   font-weight 900
                   font-style normal
+                  adapt-sm(font-size, 6rem)
                 > span
                   font-size 5rem
                   font-weight 300
-              &:hover
-                transform rotate(-2deg) scale(1.15)
+                  adapt-sm(font-size, 3rem)
 
           &#section-features
             > .scrollable
@@ -339,12 +363,15 @@ body.layout-landing
                     max-width 650px
                     background alpha(white, .75)
                     border-radius 15px
+                    adapt-sm(margin, 2rem, max-width, none)
                     > p
                       margin 0 0 2rem 0
                       padding 0
                       text-align center
                       font-size 2rem
                       font-weight bold
+                      adapt-md(font-size, 1.25rem)
+                      adapt-sm(font-size, 1rem)
                       &:last-child
                         margin-bottom 0
                       strong
@@ -376,6 +403,7 @@ body.layout-landing
                         text-shadow 0 0 .25rem white, 0 0 .25rem white
                         font-size 3rem
                         z-index 5
+                        adapt-sm(padding, 8px 8px 8px 8px, font-size, 1.8rem)
                       > div
                         display flex
                         flex-direction column
@@ -387,12 +415,14 @@ body.layout-landing
                         > span.material-symbols-outlined
                           color c
                           font-size 4rem
+                          adapt-sm(font-size, 3rem)
                         > strong
                           margin 2rem 2rem 0 2rem
                           color c
                           text-align center
                           font-size 1.5rem
                           font-weight 900
+                          adapt-sm(font-size, 1rem)
                       > p
                         display flex
                         justify-content center
@@ -408,6 +438,7 @@ body.layout-landing
                         text-align center
                         font-size 1.35rem
                         font-weight 900
+                        adapt-sm(font-size, .8rem)
                         > span
                           padding 20px
                     &:has(> li:hover)
@@ -451,10 +482,12 @@ body.layout-landing
                       background-size 100%
                       filter: invert(1);
                       content ""
+                      adapt-sm(width, 8rem)
                     > span
                       color white
                       text-align center
                       font-size 3rem
+                      adapt-sm(font-size, 2rem)
                       > strong
                         display block
                         font-weight 900
@@ -469,35 +502,6 @@ body.layout-landing
                       &:active
                         transform rotate(2deg) scale(1.3)
                         background black
-
-          &#section-error
-            color white
-            text-shadow 1rem 1rem 5rem alpha(black, .5)
-            > span.material-symbols-outlined
-              font-size 15rem
-            > strong
-              margin 2rem 0 0 0
-              font-size 7rem
-              font-weight 900
-              transform rotate(-5deg)
-            > a
-              color black
-              transform rotate(2deg)
-              text-decoration none
-              font-weight 900
-              font-size 4rem
-              transition transform .25s
-              &:before
-                display inline-block
-                margin 0 1rem 0 0
-                content "‹"
-                transition margin-right .25s
-              &:hover
-                transform scale(1.2) rotate(2deg)
-                &:before
-                  margin-right 2rem
-                &:active
-                  color white
 
           &#section-contact
             > .scrollable
@@ -527,9 +531,11 @@ body.layout-landing
                     transition transform .25s, background .25s
                     > span.material-symbols-outlined
                       font-size 5rem
+                      adapt-sm(font-size, 3rem)
                     > strong
                       text-align center
                       font-size 3rem
+                      adapt-sm(font-size, 1.25rem)
                       > strong
                         display block
                         font-weight 900
@@ -604,6 +610,39 @@ body.layout-landing
                           background black
                           border-color black
                           color white
+
+          &#section-error
+            color white
+            text-shadow 1rem 1rem 5rem alpha(black, .5)
+            > span.material-symbols-outlined
+              font-size 15rem
+              adapt-md(font-size, 5rem)
+            > strong
+              margin 2rem 0 0 0
+              font-size 7rem
+              font-weight 900
+              transform rotate(-5deg)
+              adapt-md(font-size, 3rem)
+              adapt-sm(font-size, 2.5rem)
+            > a
+              color black
+              transform rotate(2deg)
+              text-decoration none
+              font-weight 900
+              font-size 4rem
+              transition transform .25s
+              adapt-md(font-size, 2rem)
+              &:before
+                display inline-block
+                margin 0 1rem 0 0
+                content "‹"
+                transition margin-right .25s
+              &:hover
+                transform scale(1.2) rotate(2deg)
+                &:before
+                  margin-right 2rem
+                &:active
+                  color white
 
 body.layout-map
   background black
