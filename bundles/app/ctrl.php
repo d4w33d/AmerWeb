@@ -23,4 +23,9 @@ route('/.well-known/assetlinks.json', function(): void
     ]);
 });
 
+route([ '/', '/<path*>' ], function(?string $path = null): void
+{
+    die('Amer');
+});
+
 clear_route_filters();
