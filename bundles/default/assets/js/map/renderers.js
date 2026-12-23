@@ -220,8 +220,7 @@ export const MapElementRenderer = {
             const color = elem.data.colorHex || "#3388FF";
             const strokeWidths = { none: 0, thin: 2, medium: 4, thick: 6 };
             const strokePx = strokeWidths[elem.data.strokeWidth.toLowerCase()] ?? 4;
-console.log(elem.data.strokeWidth.toLowerCase());
-console.log(strokePx);
+
             if (!map.getSource(sourceId)) {
                 map.addSource(sourceId, {
                     type: "geojson",

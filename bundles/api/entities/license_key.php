@@ -66,7 +66,6 @@ class LicenseKey extends Microbe_Entity
     public function isOverUsageLimit(): bool
     {
         if (!($limit = $this->getUsageLimit())) return false;
-        // should allow multiple for the same app local uuid
         return $this->countGrantRequests() >= $limit;
     }
 

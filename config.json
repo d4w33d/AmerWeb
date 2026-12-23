@@ -1,8 +1,7 @@
 {
     "app": {
         "name": "Amer",
-        "version": "1.0.0",
-        "domain_name": "amernav.com"
+        "version": "1.0.0"
     },
     "domains": {
         "landing": "amernav.com",
@@ -10,11 +9,10 @@
         "api": "api.amernav.com",
         "native_app": "app.amernav.com"
     },
-    "api": {
-        "domain_name": "api.amernav.com"
-    },
-    "native_app": {
-        "domain_name": "app.amernav.com"
+    "auth": {
+        "static": {
+            "enabled": true
+        }
     },
     "backup": {
         "target": "data\/backups",

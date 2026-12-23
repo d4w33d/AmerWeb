@@ -4,11 +4,15 @@ register_domain_route_filter(cfg('@domains.console'));
 
 route('/', function(): void
 {
+    assert_static_user_logged_in(':login');
+
     render('@console/default', [ '_view' => 'dashboard' ]);
 });
 
 route('/license-keys', function(): void
 {
+    assert_static_user_logged_in(':login');
+
     render('@console/license-keys/list', [
         '_view'                  => 'license-keys',
         'license_keys'           => get_license_keys(),
@@ -21,6 +25,8 @@ route([
     '/license-keys/<licenseKey>',
 ], function(?string $licenseKey = null): void
 {
+    assert_static_user_logged_in(':login');
+
     if ($licenseKey && !($licenseKey = get_license_key($licenseKey))) throw new Microbe_NotFound_Exception("License Key not found");
 
     ($form = form())
@@ -105,6 +111,8 @@ route([
 
 route('/license-keys/<licenseKey>/simulate-grant', function(string $licenseKey): void
 {
+    assert_static_user_logged_in(':login');
+
     if (!($licenseKey = get_license_key($licenseKey))) throw new Microbe_NotFound_Exception("License Key not found");
 
     call_api(
@@ -121,6 +129,8 @@ route('/license-keys/<licenseKey>/simulate-grant', function(string $licenseKey):
 
 route('/license-keys/<licenseKey>/reset', function(string $licenseKey): void
 {
+    assert_static_user_logged_in(':login');
+
     if (!($licenseKey = get_license_key($licenseKey))) throw new Microbe_NotFound_Exception("License Key not found");
     $licenseKey->deleteGrantRequests();
     redirect('/license-keys/' . $licenseKey->getLicenseKey());
@@ -128,6 +138,8 @@ route('/license-keys/<licenseKey>/reset', function(string $licenseKey): void
 
 route('/license-keys/<licenseKey>/delete', function(string $licenseKey): void
 {
+    assert_static_user_logged_in(':login');
+
     if (!($licenseKey = get_license_key($licenseKey))) throw new Microbe_NotFound_Exception("License Key not found");
     $licenseKey->delete();
     redirect('/license-keys');
@@ -135,6 +147,8 @@ route('/license-keys/<licenseKey>/delete', function(string $licenseKey): void
 
 route('/feedbacks', function(): void
 {
+    assert_static_user_logged_in(':login');
+
     // $topics = [ 'BUG_OR_CRASH', 'MAP_OR_NAV', 'WEATHER_OR_TIDES', 'OFFLINE_CHARTS', 'FEATURE_REQUEST', 'TEXT', 'OTHER' ];
     // $sentences = [ "To be, or not to be: that is the question.", "All the world's a stage, and all the men and women merely players.", "Some are born great, some achieve greatness, and some have greatness thrust upon them.", "Love looks not with the eyes, but with the mind.", "The course of true love never did run smooth.", "Brevity is the soul of wit.", "What's in a name? That which we call a rose by any other name would smell as sweet.", "The lady doth protest too much, methinks.", "There is nothing either good or bad, but thinking makes it so.", "We know what we are, but know not what we may be.", "Cowards die many times before their deaths; the valiant never taste of death but once.", "Hell is empty and all the devils are here.", "Expectation is the root of all heartache.", "The better part of valour is discretion.", "Uneasy lies the head that wears a crown.", "There are more things in heaven and earth, Horatio, than are dreamt of in your philosophy.", "If music be the food of love, play on.", "Give every man thy ear, but few thy voice.", "Our doubts are traitors, and make us lose the good we oft might win, by fearing to attempt.", "The fault, dear Brutus, is not in our stars, but in ourselves, that we are underlings.", "What's done cannot be undone.", "A fool thinks himself to be wise, but a wise man knows himself to be a fool.", "When sorrows come, they come not single spies, but in battalions.", "The miserable have no other medicine but only hope.", "Love all, trust a few, do wrong to none." ];
     // $names = [ "John Mitchell", "Emily Carter", "William Bennett", "Sophie Anderson", "James Parker", "Charlotte Morgan", "Oliver Thompson", "Alice Richardson", "Henry Cooper", "Grace Harrison", "Thomas Walker", "Eleanor Brooks", "Edward Collins", "Lucy Foster", "George Hamilton", "Isabella Reed", "Charles Peterson", "Amelia Hughes", "Daniel Stewart", "Victoria Hayes", "Arthur Phillips", "Clara Simmons", "Benjamin Turner", "Margaret Ellis", "Samuel Wright" ];
@@ -152,13 +166,14 @@ route('/feedbacks', function(): void
     ]);
 });
 
-route('/console/maps', function(): void
+route('/maps', function(): void
 {
-    if (!dev_is_allowed()) throw_403("Not allowed");
+    assert_static_user_logged_in(':login');
 
-    render('@console/default', [
+    die('not_implemented');
+    /*render('@console/default', [
         'app_instances' => get_app_instances()
-    ]);
+    ]);*/
 });
 
 clear_route_filters();
