@@ -23,7 +23,7 @@ route('/.well-known/assetlinks.json', function(): void
     ]);
 });
 
-route([ '/', '/<path*>' ], function(?string $path = null): void
+route([ '/', '/<*path>' ], function(?string $path = null): void
 {
     die('Amer');
 });
