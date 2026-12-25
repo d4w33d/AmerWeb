@@ -35,16 +35,15 @@
             <header>
               <?php foreach ([
                 [
-                  [ url('/'),                                                    t("Home"),     $_view === 'home' ],
-                  [ url('/features'),                                            t("Features"), $_view === 'features' ],
-                  [ url('/get'),                                                 t("Get"),      $_view === 'get' ],
-                  [ url('/m'),                                                   t("Map"),      $_view === 'map' ],
+                  [ url('/'),         t("Home"),     $_view === 'home'     ],
+                  [ url('/features'), t("Features"), $_view === 'features' ],
+                  [ url('/get'),      t("Get"),      $_view === 'get'      ],
+                  [ url('/m'),        t("Map"),      $_view === 'map'      ],
                 ],
                 [
-                  [ url('/privacy'),                                             t("Privacy"),  $_view === 'privacy' ],
-                  [ url('/terms'),                                               t("Terms"),    $_view === 'terms' ],
-                  [ url('https://pointless.barbichette.net/apps/amer/feedback'), t("Feedback"), $_view === 'feedback' ],
-                  [ url('/contact'),                                             t("Contact"),  $_view === 'contact' ],
+                  [ url('/privacy'),  t("Privacy"),  $_view === 'privacy'  ],
+                  [ url('/terms'),    t("Terms"),    $_view === 'terms'    ],
+                  [ url('/contact'),  t("Contact"),  $_view === 'contact'  ],
                 ],
               ] as $nav_items): ?>
                 <ul>
