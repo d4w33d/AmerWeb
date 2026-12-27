@@ -1,8 +1,77 @@
 <?php declare(strict_types=1);
 
+use Michelf\Markdown;
+use Michelf\MarkdownExtra;
+
 function get_public_url(string $url): string
 {
     return rtrim('https://' . cfg('@domains.landing') . '/' . ltrim($url, '/'), '/');
+}
+
+function get_nav_items(): object
+{
+    return (object) [
+        'main' => [
+            (object) [ 'url' => url('/explore'), 'label' => t("Explore Amer"),    'desc' => t("For sailors"),                     'view' => '/explore/' ],
+            (object) [ 'url' => url('/custom'),  'label' => t("Custom projects"), 'desc' => t("For work, science & good causes"), 'view' => '/custom/'  ],
+        ],
+        'sub' => [
+            '/explore/' => [
+                (object) [ 'url' => url('/explore/discover'), 'label' => t("Discover Amer"), 'view' => '/explore/discover/' ],
+                (object) [ 'url' => url('/explore/features'), 'label' => t("Features"),      'view' => '/explore/features/' ],
+                (object) [ 'url' => url('/explore/pricing'),  'label' => t("Pricing"),       'view' => '/explore/pricing/'  ],
+                (object) [ 'url' => url('/explore/get'),      'label' => t("Get Amer"),      'view' => '/explore/get/'      ],
+                (object) [ 'url' => url('/explore/help'),     'label' => t("Help & FAQ"),    'view' => '/explore/help/'     ],
+            ],
+            '/custom/' => [
+                (object) [ 'url' => url('/custom/what'),     'label' => t("What we do"),              'view' => '/custom/what/'     ],
+                (object) [ 'url' => url('/custom/who'),      'label' => t("Who we work with"),        'view' => '/custom/who/'      ],
+                (object) [ 'url' => url('/custom/examples'), 'label' => t("Examples & capabilities"), 'view' => '/custom/examples/' ],
+                (object) [ 'url' => url('/custom/talk'),     'label' => t("Let's talk"),              'view' => '/custom/talk/'     ],
+            ],
+        ],
+        'footer' => [
+            (object) [ 'url' => url('/privacy'), 'label' => t("Privacy"), 'view' => '/privacy/' ],
+            (object) [ 'url' => url('/terms'),   'label' => t("Terms"),   'view' => '/terms/'   ],
+            (object) [ 'url' => url('/contact'), 'label' => t("Contact"), 'view' => '/contact/' ],
+        ],
+        'console' => [
+            (object) [ 'url' => url('/'),              'label' => t("Dashboard"),     'view' => '/console/dashboard/'     ],
+            (object) [ 'url' => url('/feedbacks'),     'label' => t("Feedbacks"),     'view' => '/console/feedbacks/'     ],
+            (object) [ 'url' => url('/contacts'),      'label' => t("Contacts"),      'view' => '/console/contacts/'      ],
+            (object) [ 'url' => url('/license-keys'),  'label' => t("License keys"),  'view' => '/console/license-keys/'  ],
+            (object) [ 'url' => url('/users'),         'label' => t("Users"),         'view' => '/console/users/'         ],
+            (object) [ 'url' => url('/app-instances'), 'label' => t("App instances"), 'view' => '/console/app-instances/' ],
+            (object) [ 'url' => url('/maps'),          'label' => t("Maps"),          'view' => '/console/maps/'          ],
+        ],
+    ];
+}
+
+function get_static_content_path(string $page, string $version = 'last'): ?string
+{
+    if (!is_dir($dir = get_data_dir('pages', $page))) return null;
+    if ($version !== 'last') {
+        return is_file($path = join_path($dir, $version . '.md')) ? $path : null;
+    }
+    if (!($files = get_files($dir, '/\.md$/'))) return null;
+    return $files[array_key_last($files)]->getPath();
+}
+
+function get_static_content_raw(string $page, string $version = 'last'): ?string
+{
+    if (!($path = get_static_content_path($page, $version))) return null;
+    return file_get_contents($path) ?: null;
+}
+
+function get_static_content_html(
+    string $page,
+    string $version = 'last',
+    bool   $extra = true,
+): ?string
+{
+    if (!($raw = get_static_content_raw($page, $version))) return null;
+
+    return $extra ? MarkdownExtra::defaultTransform($raw) : Markdown::defaultTransform($raw);
 }
 
 function get_or_create_app_instance(string $uuid): AppInstance

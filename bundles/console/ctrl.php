@@ -6,7 +6,7 @@ route('/', function(): void
 {
     assert_static_user_logged_in(':login');
 
-    render('@console/default', [ '_view' => 'dashboard' ]);
+    render('@console/default', [ '_view' => '/console/dashboard/' ]);
 });
 
 route('/license-keys', function(): void
@@ -14,7 +14,7 @@ route('/license-keys', function(): void
     assert_static_user_logged_in(':login');
 
     render('@console/license-keys/list', [
-        '_view'                  => 'license-keys',
+        '_view'                  => '/console/license-keys/',
         'license_keys'           => get_license_keys(),
         'invalid_grant_requests' => get_grant_requests(invalidLicenseKey: true),
     ]);
@@ -82,7 +82,7 @@ route([
 
     if (!is_post()) {
         render('@console/license-keys/edit', [
-            '_view'                   => 'license-keys',
+            '_view'                   => '/console/license-keys/',
             'license_key'             => $licenseKey,
             'grant_requests_nb'       => $licenseKey ? $licenseKey->countGrantRequests() : 0,
             'grant_requests_nb_dedup' => $licenseKey ? $licenseKey->countGrantRequests(deduplicateAppInstances: true) : 0,
@@ -161,7 +161,7 @@ route('/feedbacks', function(): void
     // }
 
     render('@console/feedbacks/list', [
-        '_view'     => 'feedbacks',
+        '_view'     => '/console/feedbacks/',
         'feedbacks' => get_feedbacks(),
     ]);
 });

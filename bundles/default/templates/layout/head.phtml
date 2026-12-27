@@ -1,3 +1,37 @@
+<?php
+
+$nav_items = [
+  [ url('/explore'), t("Explore Amer"),    t("For sailors"),                     '/explore/' ],
+  [ url('/custom'),  t("Custom projects"), t("For work, science & good causes"), '/custom/'  ],
+];
+
+$sub_nav_items = [
+  '/explore/' => [
+    [ url('/explore/discover'), t("Discover Amer"), '/explore/discover/' ],
+    [ url('/explore/features'), t("Features"),      '/explore/features/' ],
+    [ url('/explore/pricing'),  t("Pricing"),       '/explore/pricing/'  ],
+    [ url('/explore/get'),      t("Get Amer"),      '/explore/get/'      ],
+    [ url('/explore/help'),     t("Help & FAQ"),    '/explore/help/'     ],
+  ],
+  '/custom/' => [
+    [ url('/custom/what'),     t("What we do"),              '/custom/what/'     ],
+    [ url('/custom/who'),      t("Who we work with"),        '/custom/who/'      ],
+    [ url('/custom/examples'), t("Examples & capabilities"), '/custom/examples/' ],
+    [ url('/custom/talk'),     t("Let's talk"),              '/custom/talk/'     ],
+  ],
+];
+
+$console_nav_items = [
+  [ url('/'),              t("Dashboard"),     '/console/dashboard/'     ],
+  [ url('/feedbacks'),     t("Feedbacks"),     '/console/feedbacks/'     ],
+  [ url('/contacts'),      t("Contacts"),      '/console/contacts/'      ],
+  [ url('/license-keys'),  t("License keys"),  '/console/license-keys/'  ],
+  [ url('/users'),         t("Users"),         '/console/users/'         ],
+  [ url('/app-instances'), t("App instances"), '/console/app-instances/' ],
+  [ url('/maps'),          t("Maps"),          '/console/maps/'          ],
+];
+
+?>
 <!doctype html>
 <html lang="en">
 
@@ -22,6 +56,21 @@
 
     <title> <?php echo cfg('name') . ' &nbsp;&bull;&nbsp; ' . esc($page_title ?? t("Nautical Charts")); ?> </title>
 
+    <?php if (is_env('prod')): ?>
+      <script>
+        var _paq = window._paq = window._paq || [];
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+        (function() {
+          var u="//analytics.amernav.com/";
+          _paq.push(['setTrackerUrl', u+'matomo.php']);
+          _paq.push(['setSiteId', '1']);
+          var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+          g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+        })();
+      </script>
+    <?php endif; ?>
+
   </head>
 
   <body class="layout-<?php _esc($_layout); ?>">
@@ -31,36 +80,59 @@
 
         <?php if ($_layout === 'landing'): ?>
 
-          <?php if ($_nav): ?>
+          <?php if ($_header): ?>
             <header>
-              <?php foreach ([
-                [
-                  [ url('/'),         t("Home"),     $_view === 'home'     ],
-                  [ url('/features'), t("Features"), $_view === 'features' ],
-                  [ url('/get'),      t("Get"),      $_view === 'get'      ],
-                  [ url('/m'),        t("Map"),      $_view === 'map'      ],
-                ],
-                [
-                  [ url('/privacy'),  t("Privacy"),  $_view === 'privacy'  ],
-                  [ url('/terms'),    t("Terms"),    $_view === 'terms'    ],
-                  [ url('/contact'),  t("Contact"),  $_view === 'contact'  ],
-                ],
-              ] as $nav_items): ?>
-                <ul>
-                  <?php foreach ($nav_items as list($nav_item_url, $nav_item_label, $nav_item_active)): ?>
-                    <li
-                      <?php if ($nav_item_active): ?> class="active" <?php endif; ?>
-                      >
-                      <a
-                        href="<?php _esc($nav_item_url); ?>"
-                        <?php if (str_contains($nav_item_url, '://')): ?> target="_blank" <?php endif; ?>
+
+              <div id="head-main">
+                <a href="<?php _url('/'); ?>" id="logo">
+                  <span></span>
+                  <strong>
+                    <em><?php _t("Amer"); ?></em>
+                    <span><?php _t("Nautical charts"); ?></span>
+                  </strong>
+                </a>
+                <nav>
+                  <ul>
+                    <?php foreach ($_nav->main as $item): ?>
+                      <li
+                        <?php if (str_starts_with($_view, $item->view)): ?> class="active" <?php endif; ?>
                         >
-                        <span><?php _esc($nav_item_label); ?></span>
-                      </a>
-                    </li>
-                  <?php endforeach; ?>
-                </ul>
+                        <a
+                          href="<?php _esc($item->url); ?>"
+                          <?php if ($item->blank ?? false): ?> target="_blank" <?php endif; ?>
+                          >
+                          <strong><?php _esc($item->label); ?></strong>
+                          <em><?php _esc($item->desc); ?></em>
+                        </a>
+                      </li>
+                    <?php endforeach; ?>
+                  </ul>
+                </nav>
+              </div>
+
+              <?php foreach ($_nav->sub as $view_prefix => $sub_nav_items): ?>
+                <?php if (!str_starts_with($_view, $view_prefix)) continue; ?>
+                <div id="head-sub">
+                  <nav>
+                    <ul>
+                      <?php foreach ($sub_nav_items as $item): ?>
+                        <li
+                          <?php if (str_starts_with($_view, $item->view)): ?> class="active" <?php endif; ?>
+                          >
+                          <a
+                            href="<?php _esc($item->url); ?>"
+                            <?php if ($item->blank ?? false): ?> target="_blank" <?php endif; ?>
+                            >
+                            <?php _esc($item->label); ?>
+                          </a>
+                        </li>
+                      <?php endforeach; ?>
+                    </ul>
+                  </nav>
+                </div>
+                <?php break; ?>
               <?php endforeach; ?>
+
             </header>
           <?php endif; ?>
 
@@ -70,20 +142,15 @@
 
           <header>
             <ul>
-              <?php foreach ([
-                [ url('/'),              t("Dashboard"),     $_view === 'dashboard'     ],
-                [ url('/feedbacks'),     t("Feedbacks"),     $_view === 'feedbacks'     ],
-                [ url('/contacts'),      t("Contacts"),      $_view === 'contacts'      ],
-                [ url('/license-keys'),  t("License keys"),  $_view === 'license-keys'  ],
-                [ url('/users'),         t("Users"),         $_view === 'users'         ],
-                [ url('/app-instances'), t("App instances"), $_view === 'app-instances' ],
-                [ url('/maps'),          t("Maps"),          $_view === 'maps'          ],
-              ] as list($nav_item_url, $nav_item_label, $nav_item_active)): ?>
+              <?php foreach ($_nav->console as $item): ?>
                 <li
-                  <?php if ($nav_item_active): ?> class="active" <?php endif; ?>
+                  <?php if (str_starts_with($_view, $item->view)): ?> class="active" <?php endif; ?>
                   >
-                  <a href="<?php _esc($nav_item_url); ?>">
-                    <?php _esc($nav_item_label); ?>
+                  <a
+                    href="<?php _esc($item->url); ?>"
+                    <?php if ($item->blank ?? false): ?> target="_blank" <?php endif; ?>
+                    >
+                    <?php _esc($item->label); ?>
                   </a>
                 </li>
               <?php endforeach; ?>

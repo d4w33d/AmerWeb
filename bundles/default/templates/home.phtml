@@ -1,15 +1,33 @@
-<?php layout('layout/head'); ?>
+<?php layout('layout/head', [ '_header' => false ]); ?>
 
-<section id="section-home">
+<section class="home">
 
-  <div id="logo">
+  <div class="home-logo">
     <span></span>
     <strong>
-      <em>Amer</em>
-      <span>Nautical charts</span>
+      <em><?php _t("Amer"); ?></em>
+      <span><?php _t("Nautical charts"); ?></span>
     </strong>
   </div>
 
+  <nav>
+    <ul>
+      <?php foreach ($_nav->main as $item): ?>
+        <li
+          <?php if (str_starts_with($_view, $item->view)): ?> class="active" <?php endif; ?>
+          >
+          <a
+            href="<?php _esc($item->url); ?>"
+            <?php if ($item->blank ?? false): ?> target="_blank" <?php endif; ?>
+            >
+            <strong><?php _esc($item->label); ?></strong>
+            <em><?php _esc($item->desc); ?></em>
+          </a>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+  </nav>
+
 </section>
 
-<?php layout('layout/foot'); ?>
+<?php layout('layout/foot', [ '_header' => false ]); ?>

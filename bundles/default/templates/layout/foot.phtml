@@ -1,9 +1,32 @@
 
-        <?php if ($layout === 'landing'): ?>
+        <?php if ($_layout === 'landing'): ?>
+
           </main>
-        <?php elseif ($layout === 'console'): ?>
+
+          <footer>
+            <nav>
+              <ul>
+                <?php foreach ($_nav->footer as $item): ?>
+                  <li
+                    <?php if (str_starts_with($_view, $item->view)): ?> class="active" <?php endif; ?>
+                    >
+                    <a
+                      href="<?php _esc($item->url); ?>"
+                      <?php if ($item->blank ?? false): ?> target="_blank" <?php endif; ?>
+                      >
+                      <span><?php _esc($item->label); ?></span>
+                    </a>
+                  </li>
+                <?php endforeach; ?>
+              </ul>
+            </nav>
+          </footer>
+
+        <?php elseif ($_layout === 'console'): ?>
+
             </div>
           </main>
+
         <?php endif; ?>
 
       </div>

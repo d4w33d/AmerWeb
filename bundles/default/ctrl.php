@@ -19,6 +19,67 @@ route('/', function(): void
     render('home', [ '_view' => 'home' ]);
 });
 
+
+route('/explore', function(): void { redirect('/explore/discover'); });
+route('/explore/discover', function(): void { render('explore/discover', [ '_view' => '/explore/discover/' ]); });
+route('/explore/features', function(): void { render('explore/discover', [ '_view' => '/explore/features/' ]); });
+route('/explore/pricing', function(): void { render('explore/discover', [ '_view' => '/explore/pricing/' ]); });
+route('/explore/get', function(): void { render('explore/discover', [ '_view' => '/explore/get/' ]); });
+route('/explore/help', function(): void { render('explore/discover', [ '_view' => '/explore/help/' ]); });
+
+route('/custom', function(): void { redirect('/custom/what'); });
+route('/custom/what', function(): void { render('explore/discover', [ '_view' => '/custom/what/' ]); });
+route('/custom/who', function(): void { render('explore/discover', [ '_view' => '/custom/who/' ]); });
+route('/custom/examples', function(): void { render('explore/discover', [ '_view' => '/custom/examples/' ]); });
+route('/custom/talk', function(): void { render('explore/discover', [ '_view' => '/custom/talk/' ]); });
+
+// ---{ Contact }---
+
+route('/contact', function(): void
+{
+    render('contact/default', [ '_view' => '/contact/' ]);
+});
+
+// ---{ Legal pages }---
+
+route([
+    '/<pageName:privacy>',
+    '/<pageName:privacy>/<mode>',
+    '/<pageName:terms>',
+    '/<pageName:terms>/<mode>',
+], function(string $pageName, ?string $mode = null): void
+{
+    if ($mode === 'raw') {
+        if (!($raw = get_static_content_raw($pageName))) throw_404("Invalid page name.");
+        header('Content-Type: text/plain; charset=utf-8');
+        echo $raw;
+        close();
+    }
+
+    render('pages/default', [
+        '_view'     => '/' . $pageName . '/',
+        'page_html' => get_static_content_html($pageName) ?: throw_404("Invalid page name."),
+    ]);
+});
+
+route('/privacy/matomo/opt-out', function(): void
+{
+    render('pages/matomo-opt-out');
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 route('/features', function(): void
 {
     render('pages/features', [ '_view' => 'features' ]);
@@ -29,15 +90,9 @@ route('/get', function(): void
     render('pages/get', [ '_view' => 'get' ]);
 });
 
-route('/privacy', function(): void
-{
-    render('pages/privacy', [ '_view' => 'privacy' ]);
-});
 
-route('/terms', function(): void
-{
-    render('pages/terms', [ '_view' => 'terms' ]);
-});
+
+
 
 route([
     '/account/delete',
@@ -45,11 +100,6 @@ route([
 ], function(): void
 {
     redirect('/contact');
-});
-
-route('/contact', function(): void
-{
-    render('pages/contact', [ '_view' => 'contact' ]);
 });
 
 clear_route_filters();
