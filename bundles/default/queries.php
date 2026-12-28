@@ -274,3 +274,70 @@ function count_feedbacks(
         countOnly:   true,
     );
 }
+
+// ---{ URL Shortener }---
+
+function get_short_url(string $slug): ?ShortUrl { return ShortUrl::fetchOneByPublicSlug($slug); }
+
+function get_short_urls_by_url(string $url, int $limit = null): array
+{
+    return ShortUrl::fetchAll(function(Microbe_Query_Builder $qb) use ($url, $limit): void
+    {
+        $qb
+            ->isEqual('url', $url)
+            ->limit($limit)
+            ->clearOrder()
+            ->order('created_at', 'DESC')
+            ->order('public_slug', 'DESC');
+    });
+}
+
+function get_last_short_urls_by_url(string $url): ?ShortUrl
+{
+    return get_short_urls_by_url($url, limit: 1)[0] ?? null;
+}
+
+function get_short_urls(
+    ?string $q = null,
+    int     $offset    = 0,
+    ?int    $limit     = null,
+    bool    $countOnly = false,
+): array | int
+{
+    $modifier = function(Microbe_Query_Builder $qb) use ($q, $offset, $limit): void
+    {
+        $qb->select('(SELECT COUNT(*) FROM short_urls_access AS sua WHERE sua.public_slug = _t.public_slug) AS nb_access');
+
+        if ($q) {
+            $qb->where($qb->orX([
+                $qb->isLike('public_slug', '%' . $q . '%'),
+                $qb->isLike('url', '%' . $q . '%'),
+            ]));
+        }
+
+        if ($limit) $qb->offset($offset)->limit($limit);
+
+        $qb
+            ->clearOrder()
+            ->order('created_at', 'DESC')
+            ->order('public_slug', 'DESC');
+    };
+
+    return $countOnly ? ShortUrl::countAll($modifier) : ShortUrl::fetchAll($modifier);
+}
+
+function count_short_urls(?string $q = null): int
+{
+    return get_short_urls(q: $q, countOnly: true);
+}
+
+function add_short_url_access(ShortUrl $shortUrl, ?string $trackingCode = null): int
+{
+    return db('short_urls_access')->insert([
+        'public_slug'   => $shortUrl->getPublicSlug(),
+        'created_at'    => db_now(),
+        'ip_address'    => get_remote_ip(),
+        'user_agent'    => get_user_agent(),
+        'tracking_code' => $trackingCode,
+    ]);
+}

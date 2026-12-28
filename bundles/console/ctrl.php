@@ -176,4 +176,38 @@ route('/maps', function(): void
     ]);*/
 });
 
+
+route('/shortener', function(): void
+{
+    assert_static_user_logged_in(':login');
+
+    $pagination = pagination(
+        totalItems:   count_short_urls(),
+        itemsPerPage: 50,
+    );
+
+    render('@console/shortener/default', [
+        '_view'      => '/console/shortener/',
+        'pagination' => $pagination,
+        'short_urls' => get_short_urls(
+            offset: $pagination->getOffset(),
+            limit:  $pagination->getItemsPerPage(),
+        ),
+    ]);
+});
+
+route('/shortener/new', function(): void
+{
+    assert_static_user_logged_in(':login');
+
+    if ($url = get_nullable_str('url')) {
+        create_short_url(
+            url: $url,
+        );
+    }
+
+    redirect('/shortener');
+});
+
+
 clear_route_filters();

@@ -1,0 +1,45 @@
+<?php layout('@console/layout/head'); ?>
+
+<form action="<?php _url('/shortener/new'); ?>" method="post">
+  <div class="field">
+    <div class="field-ctrl"><input type="url" name="url" placeholder="https://&hellip;"></div>
+  </div>
+  <div class="buttons">
+    <button type="submit" class="bt">Create</button>
+  </div>
+</form>
+
+<?php if ($short_urls): ?>
+  <div class="table">
+    <table>
+      <thead>
+        <tr>
+          <th>Slug</th>
+          <th>Short URL</th>
+          <th>Original URL</th>
+          <th>Access count</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach ($short_urls as $short_url): ?>
+          <tr>
+            <td><?php _esc($short_url->getPublicSlug()); ?></td>
+            <td><a href="<?php _esc($shortified_url = $short_url->getShortUrl()); ?>" target="_blank"><?php _esc($shortified_url); ?></a></td>
+            <td><?php _esc($short_url->getUrl()); ?></td>
+            <td><?php _esc($short_url->getExtraData('nb_access')); ?></td>
+            <td><a href="<?php _url('/shortener/' . $short_url->getPublicSlug()); ?>"><?php _t("Info"); ?></a></td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+<?php endif; ?>
+
+<?php $pagination->render(
+  labelPrevious: '<span class="material-symbols-outlined">arrow_back</span> <span>' . t("Previous") . '</span>',
+  labelNext:     '<span>' . t("Next") . '</span> <span class="material-symbols-outlined">arrow_forward<span>',
+); ?>
+
+
+<?php layout('@console/layout/foot'); ?>

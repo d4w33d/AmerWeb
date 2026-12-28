@@ -5,7 +5,7 @@ use Michelf\MarkdownExtra;
 
 function get_public_url(string $url): string
 {
-    return rtrim('https://' . cfg('@domains.landing') . '/' . ltrim($url, '/'), '/');
+    return rtrim(get_http_scheme() . cfg('@domains.landing') . '/' . ltrim($url, '/'), '/');
 }
 
 function get_nav_items(): object
@@ -40,15 +40,6 @@ function get_nav_items(): object
             (object) [ 'url' => url('/privacy'), 'label' => t("Privacy"), 'view' => '/privacy/' ],
             (object) [ 'url' => url('/terms'),   'label' => t("Terms"),   'view' => '/terms/'   ],
             (object) [ 'url' => url('/contact'), 'label' => t("Contact"), 'view' => '/contact/' ],
-        ],
-        'console' => [
-            (object) [ 'url' => url('/'),              'label' => t("Dashboard"),     'view' => '/console/dashboard/'     ],
-            (object) [ 'url' => url('/feedbacks'),     'label' => t("Feedbacks"),     'view' => '/console/feedbacks/'     ],
-            (object) [ 'url' => url('/contacts'),      'label' => t("Contacts"),      'view' => '/console/contacts/'      ],
-            (object) [ 'url' => url('/license-keys'),  'label' => t("License keys"),  'view' => '/console/license-keys/'  ],
-            (object) [ 'url' => url('/users'),         'label' => t("Users"),         'view' => '/console/users/'         ],
-            (object) [ 'url' => url('/app-instances'), 'label' => t("App instances"), 'view' => '/console/app-instances/' ],
-            (object) [ 'url' => url('/maps'),          'label' => t("Maps"),          'view' => '/console/maps/'          ],
         ],
     ];
 }
@@ -399,4 +390,19 @@ function get_marker_symbol(string $symbol): ?object
         'path' => $path,
         'url'  => path_to_url($path),
     ] : null;
+}
+
+function create_short_url(
+    string       $url,
+    ?string      $slug     = null,
+    int | string $length   = 'default',
+    int          $maxTries = 100,
+): ShortUrl
+{
+    return ShortUrl::generate(
+        url:      $url,
+        slug:     $slug,
+        length:   $length,
+        maxTries: $maxTries,
+    );
 }

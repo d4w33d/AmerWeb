@@ -68,8 +68,18 @@ route('/privacy/matomo/opt-out', function(): void
     render('pages/matomo-opt-out');
 });
 
+// ---{ URL Shortener }---
 
-
+route([
+    '/s/<slug>',
+    '/s/<slug>/<trackingCode>'
+], function(string $slug, ?string $trackingCode = null): void
+{
+    if (!($shortUrl = get_short_url($slug))) throw_404("Invalid short URL");
+    if ($shortUrl->isExpired()) throw_404("Short URL is expired");
+    add_short_url_access($shortUrl, trackingCode: $trackingCode);
+    redirect($shortUrl->getUrl());
+});
 
 
 
