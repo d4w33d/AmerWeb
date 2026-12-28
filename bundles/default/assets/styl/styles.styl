@@ -16,18 +16,29 @@ map_boxes_width = 700px
 
 a_t = .25s
 
-small_size = 900px
+small_w = 900px
+small_h = 430px
 logo_shape_aspect_ratio = 333.87132 / 140.0393
 
-adapt-helper(size, properties)
+apply-properties(properties)
+  for i in range(0, length(properties), 2)
+    prop_name = properties[i]
+    prop_value = properties[i + 1]
+    {prop_name} prop_value
+
+adapt-width-helper(size, properties)
   @media screen and (max-width: size)
-    for i in range(0, length(properties), 2)
-      prop_name = properties[i]
-      prop_value = properties[i + 1]
-      {prop_name} prop_value
+    apply-properties(properties)
+
+adapt-height-helper(size, properties)
+  @media screen and (orientation: landscape) and (max-height: size)
+    apply-properties(properties)
 
 adapt(properties...)
-  adapt-helper(small_size, properties)
+  adapt-width-helper(small_w, properties)
+
+adapt-short(properties...)
+  adapt-height-helper(small_h, properties)
 
 ::selection
   background c
@@ -412,7 +423,7 @@ body.layout-landing
             overflow-y auto
             inset 0
 
-            @media screen and (min-width: small_size)
+            @media screen and (min-width: small_w)
               &::-webkit-scrollbar
                 width 10px
                 height 10px
@@ -424,6 +435,7 @@ body.layout-landing
                   background c_dark
 
           &.home
+            adapt-short(flex-direction, row)
             > .home-logo
               display flex
               flex-direction column
@@ -468,6 +480,7 @@ body.layout-landing
                 outline 0 solid transparent
                 transition outline a_t
                 adapt(flex-direction, column, outline, none)
+                adapt-short(margin, 0 0 0 4rem)
                 &:active
                   outline .35rem solid alpha(c_dark, .5)
                   adapt(outline, none)
