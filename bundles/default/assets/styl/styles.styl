@@ -303,6 +303,8 @@ body.layout-landing
             display flex
             overflow-x auto
             margin 0 2rem
+            padding 0 2rem
+            mask-image linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)
             &::-webkit-scrollbar
               width 3px
               height 3px
@@ -310,15 +312,10 @@ body.layout-landing
             &::-webkit-scrollbar-thumb
               background white
               border-radius 10rem 10rem 0 0
-
             > ul
               display flex
               justify-content center
               flex 1
-              &:hover
-                > li
-                  > a
-                    opacity .5
               > li
                 > a
                   display block
@@ -328,16 +325,14 @@ body.layout-landing
                   text-decoration underline 0 solid transparent
                   text-shadow .125rem .125rem .2rem alpha(c_dark, .25)
                   font-weight 800
-                  transition text-decoration a_t, opacity a_t
+                  transition text-decoration a_t
                   adapt(padding, 1rem .65rem)
                   &:hover
-                    opacity 1
                     &:active
                       text-decoration underline .125rem solid white
                 &.active
                   > a
                     text-decoration underline .25rem solid white
-                    opacity 1
 
       > footer
         position absolute
