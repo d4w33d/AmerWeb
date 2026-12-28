@@ -434,6 +434,29 @@ body.layout-landing
                 &:hover
                   background c_dark
 
+          #global-get
+            display flex
+            align-items center
+            position absolute
+            right 0
+            top 0
+            padding 1rem 1.5rem
+            background linear-gradient(45deg, alpha(darken(c, 25%), 1), alpha(c, .75)) !important
+            border-radius 0 0 0 1rem
+            color white
+            box-shadow 1rem 1rem 3rem alpha(c_dark, .25)
+            text-decoration none
+            transition transform .25s, background .25s
+            &:before
+              display block
+              margin 0 .5rem .25rem 0
+              width 1.5rem
+              aspect-ratio 1 / 1
+              background url("../img/google-play.svg") no-repeat center
+              background-size 100%
+              filter: brightness(0) invert(1);
+              content ""
+
           &.home
             adapt-short(flex-direction, row)
             > .home-logo
