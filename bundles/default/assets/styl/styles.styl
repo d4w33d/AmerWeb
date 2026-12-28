@@ -111,6 +111,8 @@ bt-primary()
 
 :root
   font-size 14px
+  adapt-md(font-size, 13px)
+  adapt-xs(font-size, 12px)
 
 html
 body
@@ -170,6 +172,7 @@ body.layout-landing
         box-shadow 0 -2rem 3rem alpha(c_dark, .25) inset, .125rem .25rem .5rem alpha(c_dark, .35)
         border-radius 2.25rem
         z-index 2
+        adapt-sm(margin, 0, max-width, 100vw, width, auto, border-radius, 0)
         > #head-main
           display flex
           justify-content space-between
@@ -225,7 +228,7 @@ body.layout-landing
               outline 0 solid transparent
               transition outline a_t
               adapt-sm(outline, none)
-              adapt-xs(flex-direction, column, border-radius, 2rem)
+              //adapt-xs(flex-direction, column, border-radius, 2rem)
               &:active
                 outline .35rem solid alpha(c_dark, .5)
                 adapt-sm(outline, none)
@@ -247,7 +250,7 @@ body.layout-landing
                   text-shadow .05em .05em .2em alpha(white, .5)
                   font-size 1rem
                   transition color a_t, box-shadow a_t, opacity a_t
-                  adapt-xs(margin, 0 0 .125rem 0, border-radius, 1.5rem)
+                  //adapt-xs(margin, 0 0 .125rem 0, border-radius, 1.5rem)
                   > strong
                     font-weight 800
                     font-size 1em
@@ -265,13 +268,13 @@ body.layout-landing
                     padding-left 1.25rem
                     border-top-left-radius 0
                     border-bottom-left-radius 0
-                    adapt-xs(padding-left, 1.5rem, border-radius, 0 0 1.5rem 1.5rem)
+                    //adapt-xs(padding-left, 1.5rem, border-radius, 0 0 1.5rem 1.5rem)
                 &:not(:last-child)
                   > a
                     padding-right 1.25rem
                     border-top-right-radius 0
                     border-bottom-right-radius 0
-                    adapt-xs(padding-right, 1.5rem, border-radius, 1.5rem 1.5rem 0 0)
+                    //adapt-xs(padding-right, 1.5rem, border-radius, 1.5rem 1.5rem 0 0)
                 &:last-child
                   > a
                     margin-right 0
@@ -342,7 +345,7 @@ body.layout-landing
         box-shadow 0 -.75rem 1.5rem alpha(c_dark, .125) inset, .125rem .25rem .5rem alpha(c_dark, .35)
         outline 0 solid transparent
         transition outline a_t
-        adapt-sm(display, table, position, relative, right, auto, bottom, auto, margin, 1rem auto 1rem auto, outline, none)
+        adapt-sm(display, table, position, relative, right, auto, bottom, auto, margin, 1rem auto 0 auto, border-radius, 1.5rem 1.5rem 0 0, outline, none)
         &:active
           outline .35rem solid alpha(c_dark, .5)
           adapt-sm(outline, none)
