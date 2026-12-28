@@ -162,6 +162,7 @@ body.layout-landing
       flex 1
 
       > header
+        position relative
         margin 1rem auto
         width page_max_width
         max-width calc(100vw - 2rem)
@@ -339,7 +340,8 @@ body.layout-landing
         box-shadow 0 -.75rem 1.5rem alpha(c_dark, .125) inset, .125rem .25rem .5rem alpha(c_dark, .35)
         outline 0 solid transparent
         transition outline a_t
-        adapt(display, table, position, relative, right, auto, bottom, auto, margin, 1rem auto 0 auto, border-radius, 1.5rem 1.5rem 0 0, outline, none)
+        z-index 3
+        adapt(transform, translateX(-50%), left, 50%, right, auto, bottom, 0, border-radius, 1.5rem 1.5rem 0 0, outline, none)
         &:active
           outline .35rem solid alpha(c_dark, .5)
           adapt(outline, none)
@@ -391,6 +393,7 @@ body.layout-landing
         display flex
         position relative
         flex 1
+        z-index 2
         > section
           display flex
           position relative
@@ -578,7 +581,7 @@ body.layout-landing
                 margin 2.5rem auto 100px auto
                 width page_max_width
                 max-width calc(100% - 2rem)
-                adapt(margin, 0, max-width, none, width, auto, flex, 1)
+                adapt(margin, 0 0 5rem 0, max-width, none, width, auto)
                 &:before
                   position absolute
                   inset 0
