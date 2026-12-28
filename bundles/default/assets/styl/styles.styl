@@ -17,6 +17,7 @@ map_boxes_width = 700px
 a_t = .25s
 
 small_size = 900px
+logo_shape_aspect_ratio = 333.87132 / 140.0393
 
 adapt-helper(size, properties)
   @media screen and (max-width: size)
@@ -186,11 +187,10 @@ body.layout-landing
             &:before
               display block
               margin 0 .6rem .2rem 0
-              aspect-ratio 334.08697 / 141.49519
+              aspect-ratio logo_shape_aspect_ratio
               width 6rem
-              background url("../img/logo-shape-bw.svg") no-repeat
+              background url("../img/logo-shape.svg") no-repeat
               background-size 100%
-              mix-blend-mode screen
               content ""
             > strong
               display flex
@@ -431,11 +431,10 @@ body.layout-landing
               &:before
                 display block
                 margin 0 0 2rem 0
-                aspect-ratio 334.08697 / 141.49519
+                aspect-ratio logo_shape_aspect_ratio
                 width 30rem
-                background url("../img/logo-shape-bw.svg") no-repeat
+                background url("../img/logo-shape.svg") no-repeat
                 background-size 100%
-                mix-blend-mode screen
                 content ""
                 adapt(width, 10rem)
               > strong
@@ -530,52 +529,6 @@ body.layout-landing
                       border-top-right-radius 0
                       border-bottom-right-radius 0
                       adapt(padding-right, 2.25rem, border-radius, 2.75rem 2.75rem 0 0)
-          &.get
-            > .scrollable
-              > div
-                display flex
-                justify-content center
-                align-items center
-                flex 1
-                > div
-                  display flex
-                  flex-direction column
-                  align-items center
-                  margin 1rem
-                  padding 2rem
-                  background alpha(white, .75)
-                  border-radius 15px
-                  backdrop-filter blur(10px)
-                  > p
-                    margin 0 0 .5rem 0
-                    padding 0
-                    text-align center
-                    font-weight 900
-                    font-size 1.5rem
-                    adapt(font-size, 1rem)
-                  > a
-                    display flex
-                    flex-direction column
-                    align-items center
-                    margin 2rem 0
-                    padding 3rem
-                    transform rotate(2deg)
-                    background alpha(c, .75)
-                    border-radius 20px
-                    color white
-                    text-decoration none
-                    transition transform .25s, background .25s
-                    adapt(padding, 1rem)
-                    &:before
-                      display block
-                      margin 0 0 1rem 0
-                      width 5rem
-                      aspect-ratio 1 / 1
-                      background url("../img/google-play.svg") no-repeat center
-                      background-size 100%
-                      filter: brightness(0) invert(1);
-                      content ""
-                      adapt(width, 2rem)
 
           &.page
             > .scrollable
@@ -716,6 +669,52 @@ body.layout-landing
                       label[for="trackVisits"]
                         &:before
                           background-image url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' height='24px' width='24px' fill='%23000000'%3E%3Cpath d='M10.6,13.4L8.45,11.25q-0.28-0.28-0.7-0.28q-0.42,0-0.7,0.28q-0.28,0.27-0.28,0.7t0.28,0.7L9.9,15.5q0.3,0.3 0.7,0.3t0.7-0.3l5.65-5.65q0.28-0.28 0.28-0.7q0-0.42-0.28-0.7q-0.27-0.28-0.7-0.28t-0.7,0.28L10.6,13.4ZM5,21q-0.83,0-1.41-0.59T3,19V5Q3,4.17 3.59,3.59T5,3H19q0.83,0 1.41,0.59T21,5V19q0,0.82-0.59,1.41T19,21H5Zm0-2H19V5H5V19ZM5,5V19V5Z'/%3E%3C/svg%3E")
+            &.get
+              > .scrollable
+                > div
+                  display flex
+                  justify-content center
+                  align-items center
+                  flex 1
+                  > div
+                    display flex
+                    flex-direction column
+                    align-items center
+                    > p
+                      margin 0 0 .5rem 0
+                      padding 0
+                      text-align center
+                      font-weight 900
+                      font-size 1.5rem
+                      adapt(font-size, 1rem)
+                    > a
+                      display flex
+                      flex-direction column
+                      align-items center
+                      margin 2rem 0
+                      padding 3rem
+                      transform rotate(-2deg)
+                      background linear-gradient(45deg, alpha(darken(c, 25%), 1), alpha(c, .75)) !important
+                      border-radius 20px
+                      color white
+                      box-shadow 1rem 1rem 3rem alpha(c_dark, .25)
+                      text-decoration none
+                      transition transform .25s, background .25s
+                      adapt(padding, 1rem)
+                      &:before
+                        display block
+                        margin 0 0 1rem 0
+                        width 5rem
+                        aspect-ratio 1 / 1
+                        background url("../img/google-play.svg") no-repeat center
+                        background-size 100%
+                        filter: brightness(0) invert(1);
+                        content ""
+                        adapt(width, 2rem)
+                      &:hover
+                        transform rotate(-3deg) scale(1.1)
+                        &:active
+                          transform rotate(-1.5deg) scale(.95)
 
           &.contact
             > .scrollable
