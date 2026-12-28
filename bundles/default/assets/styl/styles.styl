@@ -16,6 +16,8 @@ map_boxes_width = 700px
 
 a_t = .25s
 
+small_size = 900px
+
 adapt-helper(size, properties)
   @media screen and (max-width: size)
     for i in range(0, length(properties), 2)
@@ -24,13 +26,7 @@ adapt-helper(size, properties)
       {prop_name} prop_value
 
 adapt(properties...)
-  adapt-helper(900px, properties)
-/*adapt(size, properties...)
-  adapt-helper(size, properties)
-adapt-sm(properties...)
-  adapt-helper(900px, properties)
-adapt-xs(properties...)
-  adapt-helper(400px, properties)*/
+  adapt-helper(small_size, properties)
 
 ::selection
   background c
@@ -408,15 +404,16 @@ body.layout-landing
             overflow-y auto
             inset 0
 
-            &::-webkit-scrollbar
-              width 10px
-              height 10px
-              background #ffffff22
-            &::-webkit-scrollbar-thumb
-              background c
-              border-radius 10rem 0 0 10rem
-              &:hover
-                background c_dark
+            @media screen and (min-width: small_size)
+              &::-webkit-scrollbar
+                width 10px
+                height 10px
+                background #ffffff22
+              &::-webkit-scrollbar-thumb
+                background c
+                border-radius 10rem 0 0 10rem
+                &:hover
+                  background c_dark
 
           &.home
             > .home-logo
