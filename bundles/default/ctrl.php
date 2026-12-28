@@ -24,8 +24,9 @@ route('/explore', function(): void { redirect('/explore/discover'); });
 route('/explore/discover', function(): void { render('explore/discover', [ '_view' => '/explore/discover/' ]); });
 route('/explore/features', function(): void { render('explore/discover', [ '_view' => '/explore/features/' ]); });
 route('/explore/pricing', function(): void { render('explore/discover', [ '_view' => '/explore/pricing/' ]); });
-route('/explore/get', function(): void { render('explore/discover', [ '_view' => '/explore/get/' ]); });
 route('/explore/help', function(): void { render('explore/discover', [ '_view' => '/explore/help/' ]); });
+
+route('/get', function(): void { render('get/default', [ '_view' => '/get/' ]); });
 
 route('/custom', function(): void { redirect('/custom/what'); });
 route('/custom/what', function(): void { render('explore/discover', [ '_view' => '/custom/what/' ]); });

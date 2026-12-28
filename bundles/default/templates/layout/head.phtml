@@ -1,37 +1,3 @@
-<?php
-
-$nav_items = [
-  [ url('/explore'), t("Explore Amer"),    t("For sailors"),                     '/explore/' ],
-  [ url('/custom'),  t("Custom projects"), t("For work, science & good causes"), '/custom/'  ],
-];
-
-$sub_nav_items = [
-  '/explore/' => [
-    [ url('/explore/discover'), t("Discover Amer"), '/explore/discover/' ],
-    [ url('/explore/features'), t("Features"),      '/explore/features/' ],
-    [ url('/explore/pricing'),  t("Pricing"),       '/explore/pricing/'  ],
-    [ url('/explore/get'),      t("Get Amer"),      '/explore/get/'      ],
-    [ url('/explore/help'),     t("Help & FAQ"),    '/explore/help/'     ],
-  ],
-  '/custom/' => [
-    [ url('/custom/what'),     t("What we do"),              '/custom/what/'     ],
-    [ url('/custom/who'),      t("Who we work with"),        '/custom/who/'      ],
-    [ url('/custom/examples'), t("Examples & capabilities"), '/custom/examples/' ],
-    [ url('/custom/talk'),     t("Let's talk"),              '/custom/talk/'     ],
-  ],
-];
-
-$console_nav_items = [
-  [ url('/'),              t("Dashboard"),     '/console/dashboard/'     ],
-  [ url('/feedbacks'),     t("Feedbacks"),     '/console/feedbacks/'     ],
-  [ url('/contacts'),      t("Contacts"),      '/console/contacts/'      ],
-  [ url('/license-keys'),  t("License keys"),  '/console/license-keys/'  ],
-  [ url('/users'),         t("Users"),         '/console/users/'         ],
-  [ url('/app-instances'), t("App instances"), '/console/app-instances/' ],
-  [ url('/maps'),          t("Maps"),          '/console/maps/'          ],
-];
-
-?>
 <!doctype html>
 <html lang="en">
 
@@ -95,7 +61,11 @@ $console_nav_items = [
                   <ul>
                     <?php foreach ($_nav->main as $item): ?>
                       <li
-                        <?php if (str_starts_with($_view, $item->view)): ?> class="active" <?php endif; ?>
+                        <?php foreach ($item->view as $v): ?>
+                          <?php if (!str_starts_with($_view, $v)) continue; ?>
+                          class="active"
+                          <?php break; ?>
+                        <?php endforeach; ?>
                         >
                         <a
                           href="<?php _esc($item->url); ?>"
@@ -110,12 +80,18 @@ $console_nav_items = [
                 </nav>
               </div>
 
-              <?php foreach ($_nav->sub as $view_prefix => $sub_nav_items): ?>
-                <?php if (!str_starts_with($_view, $view_prefix)) continue; ?>
+              <?php foreach ($_nav->sub as $sub): ?>
+                <?php $is_active = false; ?>
+                <?php foreach ($sub->view as $v): ?>
+                  <?php if (!str_starts_with($_view, $v)) continue; ?>
+                  <?php $is_active = true; break; ?>
+                <?php endforeach; ?>
+                <?php if (!$is_active) continue; ?>
+
                 <div id="head-sub">
                   <nav>
                     <ul>
-                      <?php foreach ($sub_nav_items as $item): ?>
+                      <?php foreach ($sub->items as $item): ?>
                         <li
                           <?php if (str_starts_with($_view, $item->view)): ?> class="active" <?php endif; ?>
                           >

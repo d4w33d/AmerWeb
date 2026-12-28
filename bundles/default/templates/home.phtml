@@ -13,9 +13,7 @@
   <nav>
     <ul>
       <?php foreach ($_nav->main as $item): ?>
-        <li
-          <?php if (str_starts_with($_view, $item->view)): ?> class="active" <?php endif; ?>
-          >
+        <li>
           <a
             href="<?php _esc($item->url); ?>"
             <?php if ($item->blank ?? false): ?> target="_blank" <?php endif; ?>

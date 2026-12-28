@@ -26,11 +26,9 @@ adapt-helper(size, properties)
 adapt(size, properties...)
   adapt-helper(size, properties)
 adapt-sm(properties...)
-  adapt-helper(750px, properties)
-adapt-md(properties...)
-  adapt-helper(1450px, properties)
-adapt-lg(properties...)
-  adapt-helper(1650px, properties)
+  adapt-helper(900px, properties)
+adapt-xs(properties...)
+  adapt-helper(400px, properties)
 
 ::selection
   background c
@@ -126,7 +124,6 @@ body
 
 body
   color #222
-  user-select none
 
 body, td, th, input, select, textarea, button
   font-family f_main
@@ -164,6 +161,178 @@ body.layout-landing
       position relative
       flex-direction column
       flex 1
+
+      > header
+        margin 1rem auto
+        width page_max_width
+        max-width calc(100vw - 2rem)
+        background c
+        box-shadow 0 -2rem 3rem alpha(c_dark, .25) inset, .125rem .25rem .5rem alpha(c_dark, .35)
+        border-radius 2.25rem
+        z-index 2
+        > #head-main
+          display flex
+          justify-content space-between
+          padding 1rem
+          adapt-sm(flex-direction, column, align-items center)
+          > #logo
+            display flex
+            align-items center
+            justify-content center
+            margin 0 0 0 .25rem
+            text-decoration none
+            adapt-sm(margin, .75rem 1rem 1.5rem 1rem)
+            &:before
+              display block
+              margin 0 .6rem .2rem 0
+              aspect-ratio 334.08697 / 141.49519
+              width 6rem
+              background url("../img/logo-shape-bw.svg") no-repeat
+              background-size 100%
+              mix-blend-mode screen
+              content ""
+            > strong
+              display flex
+              flex-direction column
+              text-shadow .25rem .25rem .75rem alpha(black, .25)
+              transition margin-left a_t, opacity a_t
+              > em
+              > span
+                display block
+                color white
+                //text-align center
+                line-height 1
+              > em
+                font-size 2rem
+                font-weight 900
+                font-style normal
+              > span
+                font-size 1rem
+                font-weight 300
+            &:hover
+              > strong
+                margin-left .5rem
+              &:active
+                > strong
+                  opacity .5
+
+          > nav
+            > ul
+              display flex
+              justify-content center
+              margin 0
+              border-radius 10rem
+              outline 0 solid transparent
+              transition outline a_t
+              adapt-sm(outline, none)
+              adapt-xs(flex-direction, column, border-radius, 2rem)
+              &:active
+                outline .35rem solid alpha(c_dark, .5)
+                adapt-sm(outline, none)
+                > li
+                  > a
+                    opacity .5
+              > li
+                > a
+                  display flex
+                  flex-direction column
+                  align-items center
+                  margin 0 .125rem 0 0
+                  padding .75rem 1.5rem
+                  background white
+                  box-shadow 0 -2rem 3rem alpha(c, .25) inset, .125rem .25rem .5rem alpha(c_dark, .25)
+                  border-radius 10rem
+                  color c
+                  text-decoration none
+                  text-shadow .05em .05em .2em alpha(white, .5)
+                  font-size 1rem
+                  transition color a_t, box-shadow a_t, opacity a_t
+                  adapt-xs(margin, 0 0 .125rem 0, border-radius, 1.5rem)
+                  > strong
+                    font-weight 800
+                    font-size 1em
+                  > em
+                    display none
+                    font-style normal
+                    font-weight normal
+                    font-size .65em
+                  &:hover
+                    color c_dark
+                    box-shadow 0 2rem 3rem alpha(c, .35) inset, .125rem .25rem .75rem alpha(c_dark, .5)
+                    opacity 1
+                &:not(:first-child)
+                  > a
+                    padding-left 1.25rem
+                    border-top-left-radius 0
+                    border-bottom-left-radius 0
+                    adapt-xs(padding-left, 1.5rem, border-radius, 0 0 1.5rem 1.5rem)
+                &:not(:last-child)
+                  > a
+                    padding-right 1.25rem
+                    border-top-right-radius 0
+                    border-bottom-right-radius 0
+                    adapt-xs(padding-right, 1.5rem, border-radius, 1.5rem 1.5rem 0 0)
+                &:last-child
+                  > a
+                    margin-right 0
+                    margin-bottom 0
+                &.active
+                  > a
+                    color c_dark
+                    box-shadow 0 2rem 3rem alpha(c, .35) inset, .125rem .25rem .5rem alpha(c_dark, .25)
+                    text-decoration underline 3px solid c_dark
+        > #head-sub
+          position relative
+          margin 2px 0 0 0
+          &:before
+            display block
+            position absolute
+            left 0
+            right 0
+            bottom 100%
+            height 2px
+            background linear-gradient(to right, transparent, white, transparent)
+            border-radius 10rem
+            content ""
+            opacity .25
+          > p
+            margin 0
+            padding 1rem
+            color white
+            text-shadow .125rem .125rem .2rem alpha(c_dark, .25)
+            text-align center
+            font-weight 800
+          > nav
+            display flex
+            overflow-x auto
+            margin 0 2rem
+            > ul
+              display flex
+              justify-content center
+              flex 1
+              &:hover
+                > li
+                  > a
+                    opacity .5
+              > li
+                > a
+                  display block
+                  padding 1rem
+                  color white
+                  white-space nowrap
+                  text-decoration underline 0 solid transparent
+                  text-shadow .125rem .125rem .2rem alpha(c_dark, .25)
+                  font-weight 800
+                  transition text-decoration a_t, opacity a_t
+                  &:hover
+                    opacity 1
+                    &:active
+                      text-decoration underline .125rem solid white
+                &.active
+                  > a
+                    text-decoration underline .25rem solid white
+                    opacity 1
+
       > footer
         position absolute
         right 2rem
@@ -173,8 +342,10 @@ body.layout-landing
         box-shadow 0 -.75rem 1.5rem alpha(c_dark, .125) inset, .125rem .25rem .5rem alpha(c_dark, .35)
         outline 0 solid transparent
         transition outline a_t
+        adapt-sm(display, table, position, relative, right, auto, bottom, auto, margin, 1rem auto 1rem auto, outline, none)
         &:active
           outline .35rem solid alpha(c_dark, .5)
+          adapt-sm(outline, none)
           > nav
             > ul
               > li
@@ -217,168 +388,6 @@ body.layout-landing
               &:last-child
                 > a
                   padding-right 1.25rem
-
-      > header
-        margin 1rem auto
-        width page_max_width
-        max-width calc(100% - 2rem)
-        background c
-        box-shadow 0 -2rem 3rem alpha(c_dark, .25) inset, .125rem .25rem .5rem alpha(c_dark, .35)
-        border-radius 2.25rem
-        z-index 2
-        &:has(#head-sub)
-          border-bottom-left-radius 1.5rem
-          border-bottom-right-radius 1.5rem
-        > #head-main
-          display flex
-          justify-content space-between
-          padding 1rem
-          > #logo
-            display flex
-            align-items center
-            margin 0 0 0 .25rem
-            text-decoration none
-            &:before
-              display block
-              margin 0 .6rem .2rem 0
-              aspect-ratio 334.08697 / 141.49519
-              width 6rem
-              background url("../img/logo-shape-bw.svg") no-repeat
-              background-size 100%
-              mix-blend-mode screen
-              content ""
-              adapt-sm(width, 15rem)
-            > strong
-              display flex
-              flex-direction column
-              text-shadow .25rem .25rem .75rem alpha(black, .25)
-              transition margin-left a_t, opacity a_t
-              > em
-              > span
-                display block
-                color white
-                //text-align center
-                line-height 1
-              > em
-                font-size 2rem
-                font-weight 900
-                font-style normal
-                adapt-sm(font-size, 6rem)
-              > span
-                font-size 1rem
-                font-weight 300
-                adapt-sm(font-size, 3rem)
-            &:hover
-              > strong
-                margin-left .5rem
-              &:active
-                > strong
-                  opacity .5
-
-          > nav
-            > ul
-              display flex
-              justify-content center
-              margin 0
-              border-radius 10rem
-              outline 0 solid transparent
-              transition outline a_t
-              &:active
-                outline .35rem solid alpha(c_dark, .5)
-                > li
-                  > a
-                    opacity .5
-              > li
-                > a
-                  display flex
-                  flex-direction column
-                  align-items center
-                  margin 0 .125rem 0 0
-                  padding .75rem 1.5rem
-                  background white
-                  box-shadow 0 -2rem 3rem alpha(c, .25) inset, .125rem .25rem .5rem alpha(c_dark, .25)
-                  border-radius 10rem
-                  color c
-                  text-decoration none
-                  text-shadow .05em .05em .2em alpha(white, .5)
-                  font-size 1rem
-                  transition color a_t, box-shadow a_t, opacity a_t
-                  > strong
-                    font-weight 800
-                    font-size 1em
-                  > em
-                    display none
-                    font-style normal
-                    font-weight normal
-                    font-size .65em
-                  &:hover
-                    color c_dark
-                    box-shadow 0 2rem 3rem alpha(c, .35) inset, .125rem .25rem .75rem alpha(c_dark, .5)
-                    opacity 1
-                &:not(:first-child)
-                  > a
-                    padding-left 1.25rem
-                    border-top-left-radius 0
-                    border-bottom-left-radius 0
-                &:not(:last-child)
-                  > a
-                    padding-right 1.25rem
-                    border-top-right-radius 0
-                    border-bottom-right-radius 0
-                &:last-child
-                  > a
-                    margin-right 0
-                &.active
-                  > a
-                    color c_dark
-                    box-shadow 0 2rem 3rem alpha(c, .35) inset, .125rem .25rem .5rem alpha(c_dark, .25)
-                    text-decoration underline 3px solid c_dark
-        > #head-sub
-          position relative
-          margin 2px 0 0 0
-          &:before
-            display block
-            position absolute
-            left 0
-            right 0
-            bottom 100%
-            height 2px
-            background linear-gradient(to right, transparent, white, transparent)
-            border-radius 10rem
-            content ""
-            opacity .25
-          > p
-            margin 0
-            padding 1rem
-            color white
-            text-shadow .125rem .125rem .2rem alpha(c_dark, .25)
-            text-align center
-            font-weight 800
-          > nav
-            > ul
-              display flex
-              justify-content center
-              &:hover
-                > li
-                  > a
-                    opacity .5
-              > li
-                > a
-                  display block
-                  padding 1rem
-                  color white
-                  text-decoration underline 0 solid transparent
-                  text-shadow .125rem .125rem .2rem alpha(c_dark, .25)
-                  font-weight 800
-                  transition text-decoration a_t, opacity a_t
-                  &:hover
-                    opacity 1
-                    &:active
-                      text-decoration underline .125rem solid white
-                &.active
-                  > a
-                    text-decoration underline .25rem solid white
-                    opacity 1
 
       > main
         display flex
@@ -424,6 +433,7 @@ body.layout-landing
                 mix-blend-mode screen
                 content ""
                 adapt-sm(width, 15rem)
+                adapt-xs(width, 10rem)
               > strong
                 display flex
                 flex-direction column
@@ -439,11 +449,13 @@ body.layout-landing
                   font-size 12rem
                   font-weight 900
                   font-style normal
-                  adapt-sm(font-size, 6rem)
+                  adapt-sm(font-size, 7rem)
+                  adapt-xs(font-size, 4rem)
                 > span
                   font-size 5rem
                   font-weight 300
                   adapt-sm(font-size, 3rem)
+                  adapt-xs(font-size, 1.5rem, font-weight, 500)
             > nav
               display flex
               > ul
@@ -454,8 +466,10 @@ body.layout-landing
                 border-radius 10rem
                 outline 0 solid transparent
                 transition outline a_t
+                adapt-sm(flex-direction, column, outline, none)
                 &:active
                   outline .35rem solid alpha(c_dark, .5)
+                  adapt-sm(outline, none)
                   > li
                     > a
                       opacity .75
@@ -477,6 +491,8 @@ body.layout-landing
                     font-size 1.5rem
                     z-index 1
                     transition box-shadow a_t, color a_t, opacity a_t
+                    adapt-sm(margin, .075rem 0, border-radius, 2.75rem)
+                    adapt-xs(font-size, 1.2rem)
                     > strong
                       display flex
                       font-weight 900
@@ -496,19 +512,72 @@ body.layout-landing
                   &:first-child
                     > a
                       align-items end
+                      adapt-sm(align-items, center)
                   &:last-child
                     > a
                       align-items start
+                      adapt-sm(align-items, center)
                   &:not(:first-child)
                     > a
                       padding-left 1.25rem
                       border-top-left-radius 0
                       border-bottom-left-radius 0
+                      adapt-sm(padding-left, 2.25rem, border-radius, 0 0 2.75rem 2.75rem)
                   &:not(:last-child)
                     > a
                       padding-right 1.25rem
                       border-top-right-radius 0
                       border-bottom-right-radius 0
+                      adapt-sm(padding-right, 2.25rem, border-radius, 2.75rem 2.75rem 0 0)
+          &.get
+            > .scrollable
+              > div
+                display flex
+                justify-content center
+                align-items center
+                flex 1
+                > div
+                  display flex
+                  flex-direction column
+                  align-items center
+                  margin 1rem
+                  padding 2rem
+                  background alpha(white, .75)
+                  border-radius 15px
+                  backdrop-filter blur(10px)
+                  > p
+                    margin 0 0 .5rem 0
+                    padding 0
+                    text-align center
+                    font-weight 900
+                    font-size 1.5rem
+                    adapt-sm(font-size, 1.25rem)
+                    adapt-xs(font-size, 1rem)
+                  > a
+                    display flex
+                    flex-direction column
+                    align-items center
+                    margin 2rem 0
+                    padding 3rem
+                    transform rotate(2deg)
+                    background alpha(c, .75)
+                    border-radius 20px
+                    color white
+                    text-decoration none
+                    transition transform .25s, background .25s
+                    adapt-sm(padding, 2rem)
+                    adapt-xs(padding, 1rem)
+                    &:before
+                      display block
+                      margin 0 0 1rem 0
+                      width 5rem
+                      aspect-ratio 1 / 1
+                      background url("../img/google-play.svg") no-repeat center
+                      background-size 100%
+                      filter: brightness(0) invert(1);
+                      content ""
+                      adapt-sm(width, 3.5rem)
+                      adapt-xs(width, 2rem)
 
           &.features
             > .scrollable
@@ -525,15 +594,12 @@ body.layout-landing
                     max-width 650px
                     background alpha(white, .75)
                     border-radius 15px
-                    adapt-sm(margin, 2rem, max-width, none)
                     > p
                       margin 0 0 2rem 0
                       padding 0
                       text-align center
                       font-size 2rem
                       font-weight bold
-                      adapt-md(font-size, 1.25rem)
-                      adapt-sm(font-size, 1rem)
                       &:last-child
                         margin-bottom 0
                       strong
@@ -565,7 +631,6 @@ body.layout-landing
                         text-shadow 0 0 .25rem white, 0 0 .25rem white
                         font-size 3rem
                         z-index 5
-                        adapt-sm(padding, 8px 8px 8px 8px, font-size, 1.8rem)
                       > div
                         display flex
                         flex-direction column
@@ -577,14 +642,12 @@ body.layout-landing
                         > span.material-symbols-outlined
                           color c
                           font-size 4rem
-                          adapt-sm(font-size, 3rem)
                         > strong
                           margin 2rem 2rem 0 2rem
                           color c
                           text-align center
                           font-size 1.5rem
                           font-weight 900
-                          adapt-sm(font-size, 1rem)
                       > p
                         display flex
                         justify-content center
@@ -600,7 +663,6 @@ body.layout-landing
                         text-align center
                         font-size 1.35rem
                         font-weight 900
-                        adapt-sm(font-size, .8rem)
                         > span
                           padding 20px
                     &:has(> li:hover)
@@ -616,7 +678,7 @@ body.layout-landing
                 margin 2.5rem auto 100px auto
                 width page_max_width
                 max-width calc(100% - 2rem)
-                adapt-sm(margin, 0)
+                adapt-sm(margin-top, 0)
                 &:before
                   position absolute
                   inset 0
@@ -626,13 +688,11 @@ body.layout-landing
                   backdrop-filter blur(10px)
                   content ""
                   z-index 1
-                  adapt-sm(border-radius, 0)
                 > div
                   position relative
                   padding 4rem
                   line-height 1.35
                   z-index 2
-                  adapt-sm(padding, 2rem)
                   code
                     padding 0 .25rem
                     background alpha(c, .25)
@@ -775,13 +835,17 @@ body.layout-landing
                     color white
                     text-decoration none
                     transition transform .25s, background .25s
+                    adapt-sm(padding, 2rem)
+                    adapt-xs(padding, 1.5rem)
                     > span.material-symbols-outlined
                       font-size 5rem
                       adapt-sm(font-size, 3rem)
+                      adapt-xs(font-size, 2rem)
                     > strong
                       text-align center
                       font-size 3rem
-                      adapt-sm(font-size, 1.25rem)
+                      adapt-sm(font-size, 2rem)
+                      adapt-xs(font-size, 1rem)
                       > strong
                         display block
                         font-weight 900
@@ -862,14 +926,11 @@ body.layout-landing
             text-shadow 1rem 1rem 5rem alpha(black, .5)
             > span.material-symbols-outlined
               font-size 15rem
-              adapt-md(font-size, 5rem)
             > strong
               margin 2rem 0 0 0
               font-size 7rem
               font-weight 900
               transform rotate(-5deg)
-              adapt-md(font-size, 3rem)
-              adapt-sm(font-size, 2.5rem)
             > a
               color black
               transform rotate(2deg)
@@ -877,7 +938,6 @@ body.layout-landing
               font-weight 900
               font-size 4rem
               transition transform .25s
-              adapt-md(font-size, 2rem)
               &:before
                 display inline-block
                 margin 0 1rem 0 0
@@ -892,6 +952,7 @@ body.layout-landing
 
 body.layout-map
   background black
+  user-select none
 
   #wrap
     position relative
@@ -1096,6 +1157,7 @@ body.layout-map
 body.layout-console
   background url("../img/bg-home.jpg") no-repeat center center
   background-size cover
+  user-select none
 
   ::selection
     background c
