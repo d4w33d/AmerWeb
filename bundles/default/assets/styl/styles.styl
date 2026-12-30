@@ -835,13 +835,17 @@ body.layout-slim
                       > .fun-fact-down
                         display flex
                         justify-content center
-                        margin 0 0 10vh 0
+                        align-items center
+                        margin 0 auto 10vh auto
+                        width 4rem
+                        aspect-ratio 1 / 1
+                        background black
+                        border-radius 10rem
+                        color white
+                        box-shadow .125rem .25rem 1rem alpha(black, .5)
+                        font-size 2rem
                         > span.material-symbols-outlined
-                          color black
-                          shadow = 0 0 3px white
-                          shadow = shadow, shadow, shadow, shadow, shadow, shadow
-                          text-shadow shadow
-                          font-size 4rem
+                          margin 0
 
                   > .get-cta
                     display flex
@@ -866,15 +870,13 @@ body.layout-slim
                         -webkit-mask-image linear-gradient(to bottom, transparent, black)
                         z-index 1
                         pointer-events none
-
                       &:after
                         content ""
                         position absolute
                         inset 0
-                        background linear-gradient(to bottom, transparent, c_dark)
+                        background linear-gradient(to bottom, transparent, c)
                         z-index 2
                         pointer-events none
-
                     > .get-cta-content
                       display flex
                       flex-direction column
@@ -923,7 +925,7 @@ body.layout-slim
                         border-radius 20px
                         color white
                         border 3px solid white
-                        box-shadow .125rem .25rem 1rem alpha(black, .5)
+                        box-shadow .5rem -1rem 4rem alpha(c_dark, .2) inset, .125rem .25rem 1rem alpha(black, .5)
                         text-decoration none
                         font-size 1.25rem
                         transition transform .25s, background .25s
