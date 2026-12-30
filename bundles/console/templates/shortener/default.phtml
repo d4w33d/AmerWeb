@@ -73,8 +73,8 @@
             <td class="mono fit"><a href="<?php _esc($shortified_url = $short_url->getShortUrl()); ?>" target="_blank"><?php _esc($shortified_url); ?></a></td>
             <td class="mono"><a href="<?php _esc($original_url = $short_url->getUrl()); ?>" target="_blank"><?php _esc($original_url); ?></a></td>
             <td class="fit num"><?php _esc($short_url->getExtraData('nb_access')); ?></td>
-            <td class="fit"><a href="<?php _url('/shortener/' . $short_url->getPublicSlug() . '/delete'); ?>"><?php _t("Delete"); ?></a></td>
-            <td class="fit"><a href="<?php _url('/shortener/' . $short_url->getPublicSlug()); ?>"><?php _t("Info"); ?></a></td>
+            <td class="fit"><a href="<?php _url('/shortener/' . $short_url->getPublicSlug() . '/delete'); ?>">Delete</a></td>
+            <td class="fit"><a href="<?php _url('/shortener/' . $short_url->getPublicSlug()); ?>">Info</a></td>
           </tr>
         <?php endforeach; ?>
       </tbody>
@@ -83,8 +83,8 @@
 <?php endif; ?>
 
 <?php $pagination->render(
-  labelPrevious: '<span class="material-symbols-outlined">arrow_back</span> <span>' . t("Previous") . '</span>',
-  labelNext:     '<span>' . t("Next") . '</span> <span class="material-symbols-outlined">arrow_forward<span>',
+  labelPrevious: '<span class="material-symbols-outlined">arrow_back</span> <span>Previous</span>',
+  labelNext:     '<span>Next</span> <span class="material-symbols-outlined">arrow_forward<span>',
 ); ?>
 
 

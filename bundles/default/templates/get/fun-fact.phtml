@@ -14,6 +14,14 @@
     <p class="fun-fact-desc"><?php _esc($fact->description); ?></p>
     <p class="fun-fact-you"><?php _esc($fact->you); ?></p>
     <p class="fun-fact-use"> <?php foreach ($fact->use as $u): ?> <span> <?php _esc($u); ?> </span> <?php endforeach; ?> </p>
+    <p class="fun-fact-disclaimer">
+      <span>
+        <?php _t("The <a href=\"{history_url}\" target=\"_blank\">history</a> might be questionable.", [
+          'history_url' => $fact->urls[$current_app_locale->language->code2] ?: $fact->urls['en'],
+        ]); ?>
+      </span>
+      <span><?php _t("The navigation isn't. That's Amer."); ?></span>
+    </p>
     <span class="fun-fact-down"><span class="material-symbols-outlined">arrow_downward</span></span>
   </div>
 </div>

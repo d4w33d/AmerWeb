@@ -5,9 +5,34 @@
 
         default: {
 
+            langSwitchExpanded: false,
+
             init() {
+                $(".lang-switch button").click((e) => {
+                    e.preventDefault();
+                    const $el = $(e.currentTarget).closest(".lang-switch");
+                    const $doc = $(document);
+                    const dismiss = (e = null) => {
+                        if (e) {
+                            if ($(e.target).closest(".lang-switch").length > 0) return;
+                            e.preventDefault();
+                            e.stopPropagation();
+                        }
+                        $doc.unbind("click", dismiss);
+                        $el.removeClass("active");
+                        this.langSwitchExpanded = false;
+                    };
+
+                    dismiss();
+                    $doc.click(dismiss);
+                    $el.addClass("active");
+                    this.langSwitchExpanded = true;
+                });
 
                 $("[data-scroll]").click((e) => {
+                    if (this.langSwitchExpanded) return;
+                    if ($(e.target).closest("a").length > 0) return;
+
                     e.preventDefault();
                     const $el = $(e.currentTarget);
                     const $scrollable = $el.closest(".scrollable");

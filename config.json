@@ -16,12 +16,12 @@
             "default_locale": "eng-USA"
         },
         "countries": [
-            { "code": "FRA", "default": true },
-            { "code": "USA", "default": false }
+            { "code": "USA", "default": true },
+            { "code": "FRA", "default": false }
         ],
         "languages": [
-            { "code": "fre", "default": true },
-            { "code": "eng", "default": false }
+            { "code": "eng", "default": true },
+            { "code": "fre", "default": false }
         ]
     },
     "auth": {

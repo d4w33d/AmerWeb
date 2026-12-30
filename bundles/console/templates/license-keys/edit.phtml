@@ -4,8 +4,8 @@
 
 <div class="section-title">
   <?php echo $license_key
-      ? t("Editing license key &laquo; {license_key} &raquo;", [ 'license_key' => esc($license_key->getLicenseKeyShortified()) ])
-      : t("New license key"); ?>
+      ? "Editing license key &laquo; " . esc($license_key->getLicenseKeyShortified()) . " &raquo;"
+      : "New license key"; ?>
 </div>
 
 <?php if ($license_key): ?>
@@ -19,24 +19,24 @@
   <div class="buttons">
     <?php if ($grant_requests_nb): ?>
       <a href="<?php _url('/license-keys/' . urlencode($license_key->getLicenseKey()) . '/reset'); ?>" class="bt bt-negative">
-        <?php _t("Clear grant requests"); ?>
+        Clear grant requests
         <em>(<?php _esc($grant_requests_nb); ?>)</em>
       </a>
     <?php endif; ?>
     <a href="<?php _url('/license-keys/' . $license_key->getLicenseKey() . '/simulate-grant'); ?>" class="bt">
-      <?php _t("Simulate grant"); ?>
+      Simulate grant
     </a>
     <div class="spacer"></div>
-    <a href="<?php _url('/license-keys/' . urlencode($license_key->getLicenseKey()) . '/delete'); ?>" class="bt bt-negative"><?php _t("Delete this key"); ?></a>
+    <a href="<?php _url('/license-keys/' . urlencode($license_key->getLicenseKey()) . '/delete'); ?>" class="bt bt-negative">Delete this key</a>
   </div>
 <?php endif; ?>
 
 <?php if ($grant_requests): ?>
-  <div class="section-title"><?php _t("Grant Requests"); ?></div>
+  <div class="section-title">Grant Requests</div>
 
   <div class="stats-cards">
-    <div class="stats-card"><strong><?php _t("Total requests"); ?></strong> <div><?php _esc($grant_requests_nb); ?></div></div>
-    <div class="stats-card"><strong><?php _t("Unique app instances"); ?></strong> <div><?php _esc($grant_requests_nb_dedup); ?></div></div>
+    <div class="stats-card"><strong>Total requests</strong> <div><?php _esc($grant_requests_nb); ?></div></div>
+    <div class="stats-card"><strong>Unique app instances</strong> <div><?php _esc($grant_requests_nb_dedup); ?></div></div>
   </div>
 
   <div class="table">

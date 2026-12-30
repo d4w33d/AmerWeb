@@ -406,11 +406,6 @@ function create_short_url(
     );
 }
 
-function get_fun_fact_signature(): string
-{
-    return t("We weren't there. But we do have an app.");
-}
-
 function get_fun_facts(): array
 {
     return [
@@ -422,6 +417,16 @@ function get_fun_facts(): array
             'you'         => t("You're pretty damn good too."),
             'use'         => [ t("But just to be safe,"), t("use Amer!") ],
             'opts'        => [ 'img_align' => [ 'x' => 'left', 'y' => 'center' ] ],
+            'urls'        => [
+                'en' => 'https://en.wikipedia.org/wiki/Imperial_Trans-Antarctic_Expedition',
+                'fr' => 'https://fr.wikipedia.org/wiki/Exp%C3%A9dition_Endurance',
+                'es' => 'https://es.wikipedia.org/wiki/Expedici%C3%B3n_Imperial_Transant%C3%A1rtica',
+                'de' => 'https://de.wikipedia.org/wiki/Endurance-Expedition',
+                'it' => 'https://it.wikipedia.org/wiki/Spedizione_Endurance',
+                'da' => 'https://da.wikipedia.org/wiki/Endurance-ekspeditionen',
+                'nl' => 'https://nl.wikipedia.org/wiki/Endurance-expeditie',
+                'nb' => 'https://no.wikipedia.org/wiki/%C2%ABEndurance%C2%BB-ekspedisjonen',
+            ],
         ],
         (object) [
             'name'        => 'francois-edouard',
@@ -431,6 +436,16 @@ function get_fun_facts(): array
             'you'         => t("You're pretty damn good too."),
             'use'         => [ t("But just to be safe,"), t("use Amer!") ],
             'opts'        => [ 'img_align' => [ 'x' => 'left', 'y' => 'center' ] ],
+            'urls'        => [
+                'en' => 'https://en.wikipedia.org/wiki/Grafton_(ship)',
+                'fr' => 'https://fr.wikipedia.org/wiki/Grafton_(b%C3%A2timent)',
+                'es' => null,
+                'de' => null,
+                'it' => null,
+                'da' => null,
+                'nl' => null,
+                'nb' => null,
+            ],
         ],
         (object) [
             'name'        => 'hugues',
@@ -440,6 +455,16 @@ function get_fun_facts(): array
             'you'         => t("You're smarter than that."),
             'use'         => [ t("So use Amer"), t("to know what's beneath your boat!") ],
             'opts'        => [ 'img_align' => [ 'x' => 'center', 'y' => 'center' ] ],
+            'urls'        => [
+                'en' => 'https://en.wikipedia.org/wiki/French_frigate_M%C3%A9duse_(1810)',
+                'fr' => 'https://fr.wikipedia.org/wiki/M%C3%A9duse_(navire)',
+                'es' => 'https://es.wikipedia.org/wiki/M%C3%A9duse_(fragata)',
+                'de' => 'https://de.wikipedia.org/wiki/M%C3%A9duse_(Schiff,_1810)',
+                'it' => 'https://it.wikipedia.org/wiki/M%C3%A9duse',
+                'da' => null,
+                'nl' => null,
+                'nb' => null,
+            ],
         ],
         (object) [
             'name'        => 'edward',
@@ -449,6 +474,16 @@ function get_fun_facts(): array
             'you'         => t("You're not necessarily planning on getting up close and personal with any icebergs."),
             'use'         => [ t("But you can still use Amer!") ],
             'opts'        => [ 'img_align' => [ 'x' => 'center', 'y' => 'center' ] ],
+            'urls'        => [
+                'en' => 'https://en.wikipedia.org/wiki/Sinking_of_the_Titanic',
+                'fr' => 'https://fr.wikipedia.org/wiki/Naufrage_du_Titanic',
+                'es' => 'https://es.wikipedia.org/wiki/Hundimiento_del_RMS_Titanic',
+                'de' => 'https://de.wikipedia.org/wiki/Untergang_der_Titanic',
+                'it' => 'https://it.wikipedia.org/wiki/Naufragio_del_RMS_Titanic',
+                'da' => 'https://da.wikipedia.org/wiki/RMS_Titanic',
+                'nl' => 'https://nl.wikipedia.org/wiki/Titanic_(schip,_1912)',
+                'nb' => 'https://no.wikipedia.org/wiki/RMS_%C2%ABTitanic%C2%BBs_forlis',
+            ],
         ],
         (object) [
             'name'        => 'sofring',
@@ -458,6 +493,16 @@ function get_fun_facts(): array
             'you'         => t("You're planning on going a little further than that."),
             'use'         => [ t("So use Amer!") ],
             'opts'        => [ 'img_align' => [ 'x' => 'center', 'y' => 'center' ] ],
+            'urls'        => [
+                'en' => 'https://en.wikipedia.org/wiki/Vasa_(ship)',
+                'fr' => 'https://fr.wikipedia.org/wiki/Vasa',
+                'es' => 'https://es.wikipedia.org/wiki/Vasa',
+                'de' => 'https://de.wikipedia.org/wiki/Vasa',
+                'it' => 'https://it.wikipedia.org/wiki/Vasa_(galeone)',
+                'da' => 'https://da.wikipedia.org/wiki/Regalskeppet_Vasa',
+                'nl' => 'https://nl.wikipedia.org/wiki/Vasa_(schip,_1628)',
+                'nb' => 'https://no.wikipedia.org/wiki/%C2%ABVasa%C2%BB',
+            ],
         ],
         (object) [
             'name'        => 'benjamin',
@@ -467,6 +512,16 @@ function get_fun_facts(): array
             'you'         => t("You, at least, should leave a trace of where you've been."),
             'use'         => [ t("Use Amer!") ],
             'opts'        => [ 'img_align' => [ 'x' => 'center', 'y' => 'center' ] ],
+            'urls'        => [
+                'en' => 'https://en.wikipedia.org/wiki/Mary_Celeste',
+                'fr' => 'https://fr.wikipedia.org/wiki/Mary_Celeste',
+                'es' => 'https://es.wikipedia.org/wiki/Mary_Celeste',
+                'de' => 'https://de.wikipedia.org/wiki/Mary_Celeste',
+                'it' => 'https://it.wikipedia.org/wiki/Mary_Celeste',
+                'da' => null,
+                'nl' => 'https://nl.wikipedia.org/wiki/Mary_Celeste_(schip,_1861)',
+                'nb' => 'https://no.wikipedia.org/wiki/%C2%ABMary_Celeste%C2%BB',
+            ],
         ],
     ];
 }

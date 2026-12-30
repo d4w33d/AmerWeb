@@ -18,6 +18,20 @@
                     </a>
                   </li>
                 <?php endforeach; ?>
+                <li class="lang-switch" tabindex="-1">
+                  <button><span><?php _esc(strtoupper($current_app_locale->language->code2)); ?></span></button>
+                  <ul>
+                    <?php foreach ($app_locales as $locale): ?>
+                      <li
+                        <?php if ($locale->code === $current_app_locale->code): ?> class="active" <?php endif; ?>
+                        >
+                        <a href="<?php _url('/', [ 'lang' => $locale->code, 'after' => url('.') ]); ?>" tabindex="-1">
+                          <?php _esc(strtoupper($locale->language->code2)); ?>
+                        </a>
+                      </li>
+                    <?php endforeach; ?>
+                  </ul>
+                </li>
               </ul>
             </nav>
           </footer>

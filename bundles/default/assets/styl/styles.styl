@@ -211,15 +211,17 @@ body.layout-slim
         width page_max_width
         max-width calc(100vw - 2rem)
         background c
-        box-shadow 0 -2rem 3rem alpha(c_dark, .25) inset, .125rem .25rem .5rem alpha(c_dark, .35)
+        box-shadow 0 -2rem 3rem alpha(c_dark, .25) inset, 0 .25rem .75rem alpha(c_dark, .5)
         border-radius 2.25rem
-        z-index 2
+        z-index 3
         adapt(margin, 0, max-width, 100vw, width, auto, border-radius, 0)
         > #head-main
           display flex
           justify-content space-between
           padding 1rem
-          adapt(flex-direction, column, align-items center)
+          adapt(flex-direction, column, align-items, center)
+          &:has(> #logo:only-child)
+            justify-content center
           > #logo
             display flex
             align-items center
@@ -403,6 +405,7 @@ body.layout-slim
             display flex
             > li
               display flex
+              position relative
               &:before
                 display block
                 margin .5rem 0
@@ -411,8 +414,11 @@ body.layout-slim
                 content ""
                 opacity .5
               > a
+              > button
                 display block
                 padding .75rem 1rem
+                background none
+                border none
                 color c
                 white-space nowrap
                 text-decoration none
@@ -429,14 +435,74 @@ body.layout-slim
                     opacity 1
               &.active
                 > a
+                > button
                   color black
                   text-decoration underline .125em solid black
               &:first-child
                 > a
+                > button
                   padding-left 1.25rem
               &:last-child
                 > a
+                > button
                   padding-right 1.25rem
+              &.lang-switch
+                > button
+                  position relative
+                > ul
+                  display none
+                &.active
+                  > button
+                    color white
+                    text-decoration none
+                    > span
+                      position relative
+                      background c
+                      &:before
+                        position absolute
+                        left -.25rem
+                        right -.25rem
+                        top -.25rem
+                        bottom -.1rem
+                        background c
+                        border-radius .25rem
+                        content ""
+                        z-index -1
+                  > ul
+                    display block
+                    position absolute
+                    left 50%
+                    bottom calc(100% + .5rem)
+                    transform translateX(-50%)
+                    background white
+                    box-shadow 0 .5rem 1rem black
+                    border-radius .5rem
+                    &:before
+                      position absolute
+                      left calc(50% - .5rem)
+                      top calc(100% - .5rem)
+                      width 1rem
+                      aspect-ratio 1 / 1
+                      transform rotate(-45deg)
+                      background white
+                      content ""
+                      z-index 1
+                    > li
+                      position relative
+                      z-index 2
+                      > a
+                        display block
+                        padding .5rem
+                        border-bottom 1px solid c
+                        text-decoration none
+                        font-weight bold
+                      &.active
+                        > a
+                          color black
+                          text-decoration underline .25rem solid
+                      &:last-child
+                        > a
+                          border-bottom none
 
       > main
         display flex
@@ -832,6 +898,36 @@ body.layout-slim
                             text-align center
                             font-weight 900
                             font-size 1.25rem
+                        &.fun-fact-disclaimer
+                          z-index 3
+                          margin .5rem 0 1rem 0
+                          filter: drop-shadow(.125rem .25rem .5rem alpha(black, .35))
+                          > span
+                            display table
+                            position relative
+                            margin -.5rem auto 0 auto
+                            padding .75rem .75rem .5rem .75rem
+                            max-width calc(100vw - 2rem)
+                            transform rotate(1deg)
+                            background white
+                            border-radius 1rem
+                            color black
+                            text-align center
+                            line-height 1
+                            font-weight bold
+                            font-size .9rem
+                            z-index 1
+                            &:has(> a)
+                              z-index 2
+                            > a
+                              color c
+                              text-decoration underline .25rem c
+                              &:hover
+                                color black
+                                text-decoration underline .25rem black
+                                &:active
+                                  background black
+                                  color white
                       > .fun-fact-down
                         display flex
                         justify-content center

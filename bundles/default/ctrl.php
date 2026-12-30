@@ -4,6 +4,11 @@ register_domain_route_filter(cfg('@domains.landing'));
 
 route('/', function(): void
 {
+    if ($localeCode = get('lang')) {
+        set_current_app_locale($localeCode);
+        redirect('?/');
+    }
+
     if ($m = get_nullable_str('m')) redirect('/m/' . $m);
     if ($q = get_nullable_str('q')) redirect('/m', [ 'q' => $q ]);
 

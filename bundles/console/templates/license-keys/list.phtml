@@ -19,7 +19,7 @@
           <tr>
             <td><?php _esc($license_key->getCreatedAt()); ?></td>
             <td><?php _esc($license_key->getLicenseKey()); ?></td>
-            <td><a href="<?php _url('/license-keys/' . $license_key->getLicenseKey()); ?>"><?php _t("View"); ?></a></td>
+            <td><a href="<?php _url('/license-keys/' . $license_key->getLicenseKey()); ?>">View</a></td>
           </tr>
         <?php endforeach; ?>
       </tbody>
@@ -28,7 +28,7 @@
 <?php endif; ?>
 
 <?php if ($invalid_grant_requests): ?>
-  <div class="section-title"><?php _t("Invalid grant requests"); ?></div>
+  <div class="section-title">Invalid grant requests</div>
   <div class="table">
     <table>
       <thead>
