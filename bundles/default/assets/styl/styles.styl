@@ -155,7 +155,39 @@ a
     &:active
       text-decoration underline 3px black
 
+#global-get
+  display flex
+  align-items center
+  position absolute
+  right 0
+  top 0
+  padding .5rem .85rem
+  background linear-gradient(45deg, alpha(darken(c, 25%), 1), alpha(c, .75)) !important
+  border-radius 0 0 0 1rem
+  color white
+  box-shadow 1rem 1rem 3rem alpha(c_dark, .25)
+  text-decoration none
+  transition transform .25s, background .25s
+  z-index 10
+  &:before
+    display block
+    margin 0 .25rem .25rem 0
+    width 1.5rem
+    aspect-ratio 1 / 1
+    background url("../img/google-play.svg") no-repeat center
+    background-size 100%
+    filter: brightness(0) invert(1);
+    content ""
+
+body:has(#head-main) #global-get
+  background white !important
+  box-shadow .5rem -1rem 2rem alpha(c, .5) inset, 1rem 1rem 3rem alpha(c_dark, .25)
+  color black
+  &:before
+    filter: brightness(0);
+
 body.layout-landing
+body.layout-slim
   background url("../img/bg-pages.jpg") no-repeat center center c
   background-size cover
 
@@ -195,6 +227,8 @@ body.layout-landing
             margin 0 0 0 .25rem
             text-decoration none
             adapt(margin, .75rem 1rem 1.5rem 1rem)
+            &:last-child
+              adapt(margin-bottom, .75rem)
             &:before
               display block
               margin 0 .6rem .2rem 0
@@ -433,29 +467,6 @@ body.layout-landing
                 border-radius 10rem 0 0 10rem
                 &:hover
                   background c_dark
-
-          #global-get
-            display flex
-            align-items center
-            position absolute
-            right 0
-            top 0
-            padding 1rem 1.5rem
-            background linear-gradient(45deg, alpha(darken(c, 25%), 1), alpha(c, .75)) !important
-            border-radius 0 0 0 1rem
-            color white
-            box-shadow 1rem 1rem 3rem alpha(c_dark, .25)
-            text-decoration none
-            transition transform .25s, background .25s
-            &:before
-              display block
-              margin 0 .5rem .25rem 0
-              width 1.5rem
-              aspect-ratio 1 / 1
-              background url("../img/google-play.svg") no-repeat center
-              background-size 100%
-              filter: brightness(0) invert(1);
-              content ""
 
           &.home
             adapt-short(flex-direction, row)
@@ -709,48 +720,226 @@ body.layout-landing
               > .scrollable
                 > div
                   display flex
-                  justify-content center
-                  align-items center
+                  position absolute
+                  left 0
+                  right 0
+                  top 0
+                  height 200%
+                  flex-direction column
                   flex 1
-                  > div
+                  user-select none
+                  img
+                    position absolute
+                    inset 0
+                    width 100%
+                    height 100%
+                    object-fit cover
+                    object-position left center
+                    z-index -1
+                    &.fun-fact-img-align-left-top { object-position: left top; }
+                    &.fun-fact-img-align-left-center { object-position: left center; }
+                    &.fun-fact-img-align-left-bottom { object-position: left bottom; }
+                    &.fun-fact-img-align-center-top { object-position: center top; }
+                    &.fun-fact-img-align-center-center { object-position: center center; }
+                    &.fun-fact-img-align-center-bottom { object-position: center bottom; }
+                    &.fun-fact-img-align-right-top { object-position: right top; }
+                    &.fun-fact-img-align-right-center { object-position: right center; }
+                    &.fun-fact-img-align-right-bottom { object-position: right bottom; }
+                  > .fun-fact
                     display flex
                     flex-direction column
                     align-items center
-                    > p
-                      margin 0 0 .5rem 0
-                      padding 0
-                      text-align center
-                      font-weight 900
-                      font-size 1.5rem
-                      adapt(font-size, 1rem)
-                    > a
+                    position relative
+                    flex 1
+                    background yellow
+                    > div
+                      display flex
+                      flex-direction column
+                      position absolute
+                      overflow hidden
+                      inset 0
+                      > p
+                        position relative
+                        &.fun-fact-headline
+                          display flex
+                          flex-direction column
+                          align-items center
+                          line-height 1
+                          margin auto 0 0 0
+                          transform rotate(-3deg)
+                          filter = drop-shadow(0 0 .5px black)
+                          filters = filter filter filter filter filter filter filter filter filter
+                          filter: filters drop-shadow(.125rem .25rem .5rem alpha(black, .35))
+                          z-index 2
+                          > strong
+                            margin 5vh 0 0 0
+                            padding .5rem 1rem
+                            background white
+                            border-radius 1rem
+                            font-size 2.75rem
+                            font-weight 900
+                          > span
+                            display flex
+                            flex-direction column
+                            align-items center
+                            > span
+                              margin -.25rem 0 0 0
+                              padding .5rem 1rem
+                              background white
+                              border-radius 1rem
+                              font-size 1.5rem
+                              font-weight 900
+                        &.fun-fact-desc
+                          margin 0 10vw 0 10vw
+                          padding 1.5rem
+                          transform rotate(2deg)
+                          background white
+                          border-radius 1rem
+                          border 3px solid black
+                          box-shadow .125rem .25rem 1rem alpha(black, .5)
+                          text-align center
+                          font-weight bold
+                          font-size 1.25rem
+                          z-index 1
+                        &.fun-fact-you
+                          display table
+                          margin .5rem auto 0 auto
+                          padding 1rem
+                          max-width calc(100vw - 2rem)
+                          transform rotate(-4deg)
+                          background white
+                          border-radius 1rem
+                          border 3px solid black
+                          box-shadow .125rem .25rem 1rem alpha(black, .5)
+                          text-align center
+                          font-weight 900
+                          font-size 1.5rem
+                          z-index 3
+                        &.fun-fact-use
+                          z-index 3
+                          margin .5rem 0 auto 0
+                          > span
+                            display table
+                            margin -.5rem auto 0 auto
+                            padding .5rem 1rem
+                            max-width calc(100vw - 2rem)
+                            transform rotate(-1deg)
+                            background black
+                            border-radius 1rem
+                            border 3px solid black
+                            box-shadow .125rem .25rem 1rem alpha(black, .5)
+                            color white
+                            text-align center
+                            font-weight 900
+                            font-size 1.25rem
+                      > .fun-fact-down
+                        display flex
+                        justify-content center
+                        margin 0 0 10vh 0
+                        > span.material-symbols-outlined
+                          color black
+                          shadow = 0 0 3px white
+                          shadow = shadow, shadow, shadow, shadow, shadow, shadow
+                          text-shadow shadow
+                          font-size 4rem
+
+                  > .get-cta
+                    display flex
+                    position relative
+                    flex-direction column
+                    align-items center
+                    flex 1
+                    background red
+                    > .get-cta-img
+                      position absolute
+                      inset 0
+                      z-index -1
+                      > img.fun-fact-img
+                        transform scaleY(-100%)
+                      &:before
+                        content ""
+                        position absolute
+                        inset 0
+                        backdrop-filter blur(2rem)
+                        -webkit-backdrop-filter blur(2rem)
+                        mask-image linear-gradient(to bottom, transparent 20%, black)
+                        -webkit-mask-image linear-gradient(to bottom, transparent, black)
+                        z-index 1
+                        pointer-events none
+
+                      &:after
+                        content ""
+                        position absolute
+                        inset 0
+                        background linear-gradient(to bottom, transparent, c_dark)
+                        z-index 2
+                        pointer-events none
+
+                    > .get-cta-content
                       display flex
                       flex-direction column
                       align-items center
-                      margin 2rem 0
-                      padding 3rem
-                      transform rotate(-2deg)
-                      background linear-gradient(45deg, alpha(darken(c, 25%), 1), alpha(c, .75)) !important
-                      border-radius 20px
-                      color white
-                      box-shadow 1rem 1rem 3rem alpha(c_dark, .25)
-                      text-decoration none
-                      transition transform .25s, background .25s
-                      adapt(padding, 2rem)
-                      &:before
-                        display block
-                        margin 0 0 1rem 0
-                        width 5rem
-                        aspect-ratio 1 / 1
-                        background url("../img/google-play.svg") no-repeat center
-                        background-size 100%
-                        filter: brightness(0) invert(1);
-                        content ""
-                        adapt(width, 2rem)
-                      &:hover
-                        transform rotate(-3deg) scale(1.1)
-                        &:active
-                          transform rotate(-1.5deg) scale(.95)
+                      margin auto 0
+                      > p
+                        margin 0 0 .5rem 0
+                        padding 0
+                        color white
+                        text-align center
+                        font-weight 900
+                        &.get-cta-content-lead
+                          margin 0 10vw 0 10vw
+                          padding 1rem
+                          transform rotate(2deg)
+                          background white
+                          border-radius 1rem
+                          border 3px solid black
+                          box-shadow .125rem .25rem 1rem alpha(black, .5)
+                          color black
+                          text-align center
+                          font-weight 900
+                          font-size 1.5rem
+                        &.get-cta-content-availability
+                          display table
+                          margin -.5rem auto 0 auto
+                          padding .5rem 1rem
+                          max-width calc(100vw - 2rem)
+                          transform rotate(-1deg)
+                          background black
+                          border-radius 1rem
+                          border 3px solid black
+                          box-shadow .125rem .25rem 1rem alpha(black, .5)
+                          color white
+                          text-align center
+                          font-weight 900
+                          font-size 1rem
+                      > a
+                        display flex
+                        flex-direction column
+                        align-items center
+                        margin 2rem 0
+                        padding 3rem
+                        transform rotate(-2deg)
+                        background c
+                        border-radius 20px
+                        color white
+                        border 3px solid white
+                        box-shadow .125rem .25rem 1rem alpha(black, .5)
+                        text-decoration none
+                        font-size 1.25rem
+                        transition transform .25s, background .25s
+                        &:before
+                          display block
+                          margin 0 0 1rem 0
+                          width 5rem
+                          aspect-ratio 1 / 1
+                          background url("../img/google-play.svg") no-repeat center
+                          background-size 100%
+                          filter: brightness(0) invert(1);
+                          content ""
+                        &:hover
+                          transform rotate(-3deg) scale(1.1)
+                          &:active
+                            transform rotate(-1.5deg) scale(.95)
 
           &.contact
             > .scrollable
@@ -861,30 +1050,56 @@ body.layout-landing
                           border-color black
                           color white
 
+body.layout-error
+  background url("../img/bg-pages.jpg") no-repeat center center c
+  background-size cover
+  #wrap
+    display flex
+    position relative
+    flex 1
+    #wrapper
+      display flex
+      position relative
+      flex-direction column
+      flex 1
+
+      > main
+        display flex
+        position relative
+        flex 1
+        z-index 2
+        > section
+          display flex
+          position relative
+          flex-direction column
+          align-items center
+          justify-content center
+          flex 1
           &.global-error
             color white
             text-shadow 1rem 1rem 5rem alpha(black, .5)
             > span.material-symbols-outlined
-              font-size 15rem
+              font-size 10rem
+              adapt(font-size, 7rem)
             > strong
               margin 2rem 0 0 0
-              font-size 7rem
+              font-size 5rem
               font-weight 900
-              transform rotate(-5deg)
+              adapt(margin-top, 0, font-size, 3rem)
             > a
               color black
-              transform rotate(2deg)
               text-decoration none
               font-weight 900
-              font-size 4rem
+              font-size 3rem
               transition transform .25s
+              adapt(font-size, 2rem)
               &:before
                 display inline-block
                 margin 0 1rem 0 0
                 content "‹"
                 transition margin-right .25s
               &:hover
-                transform scale(1.2) rotate(2deg)
+                transform scale(1.2)
                 &:before
                   margin-right 2rem
                 &:active

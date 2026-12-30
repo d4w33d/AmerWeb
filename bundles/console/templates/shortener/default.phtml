@@ -1,11 +1,56 @@
 <?php layout('@console/layout/head'); ?>
 
 <form action="<?php _url('/shortener/new'); ?>" method="post">
-  <div class="field">
-    <div class="field-ctrl"><input type="url" name="url" placeholder="https://&hellip;"></div>
-  </div>
-  <div class="buttons">
-    <button type="submit" class="bt">Create</button>
+  <div class="boxes">
+    <div class="box floating" tabindex="-1">
+      <div>
+        <div class="box-head">
+          <div class="box-title"><span class="material-symbols-outlined">add</span> <strong>Create shortened URL</strong></div>
+        </div>
+        <div class="box-body">
+          <div class="field">
+            <div class="field-label">URL</div>
+            <div class="field-ctrl"><input type="url" name="url" placeholder="https://&hellip;" size="64"></div>
+          </div>
+          <div class="field">
+            <div class="field-label">Slug</div>
+            <div class="field-modes">
+              <?php foreach (ShortUrl::SLUG_LENGTHS as $length_name => $length): ?>
+                <div class="field-mode">
+                  <div class="field-mode-check">
+                    <label>
+                      <input
+                        type="radio"
+                        name="mode"
+                        value="<?php _esc('length_' . $length_name); ?>"
+                        <?php if ($length_name === 'default'): ?> checked <?php endif; ?>
+                        >
+                      <span><?php _esc(ucfirst($length_name) . ' (length: ' . $length . ')'); ?></span>
+                    </label>
+                  </div>
+                </div>
+              <?php endforeach; ?>
+              <div class="field-mode">
+                <div class="field-mode-check">
+                  <label>
+                    <input type="radio" name="mode" value="manual">
+                    <span>Manual</span>
+                  </label>
+                </div>
+                <div class="field-mode-fields">
+                  <div class="field-label">Slug</div>
+                  <div class="field-ctrl"><input type="text" name="manual_slug" placeholder="xyz" size="7"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="box-foot">
+          <div class="spacer"></div>
+          <button type="submit" class="bt">Create</button>
+        </div>
+      </div>
+    </div>
   </div>
 </form>
 
@@ -18,17 +63,18 @@
           <th>Short URL</th>
           <th>Original URL</th>
           <th>Access count</th>
-          <th></th>
+          <th colspan="2"></th>
         </tr>
       </thead>
       <tbody>
         <?php foreach ($short_urls as $short_url): ?>
           <tr>
-            <td><?php _esc($short_url->getPublicSlug()); ?></td>
-            <td><a href="<?php _esc($shortified_url = $short_url->getShortUrl()); ?>" target="_blank"><?php _esc($shortified_url); ?></a></td>
-            <td><?php _esc($short_url->getUrl()); ?></td>
-            <td><?php _esc($short_url->getExtraData('nb_access')); ?></td>
-            <td><a href="<?php _url('/shortener/' . $short_url->getPublicSlug()); ?>"><?php _t("Info"); ?></a></td>
+            <td class="mono selectable fit"><?php _esc($short_url->getPublicSlug()); ?></td>
+            <td class="mono fit"><a href="<?php _esc($shortified_url = $short_url->getShortUrl()); ?>" target="_blank"><?php _esc($shortified_url); ?></a></td>
+            <td class="mono"><a href="<?php _esc($original_url = $short_url->getUrl()); ?>" target="_blank"><?php _esc($original_url); ?></a></td>
+            <td class="fit num"><?php _esc($short_url->getExtraData('nb_access')); ?></td>
+            <td class="fit"><a href="<?php _url('/shortener/' . $short_url->getPublicSlug() . '/delete'); ?>"><?php _t("Delete"); ?></a></td>
+            <td class="fit"><a href="<?php _url('/shortener/' . $short_url->getPublicSlug()); ?>"><?php _t("Info"); ?></a></td>
           </tr>
         <?php endforeach; ?>
       </tbody>

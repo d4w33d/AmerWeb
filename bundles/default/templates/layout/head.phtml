@@ -41,10 +41,16 @@
 
   <body class="layout-<?php _esc($_layout); ?>">
 
+    <?php if ($_header && ($_layout === 'landing' || $_layout === 'slim')): ?>
+      <a href="<?php _url('/get'); ?>" id="global-get">
+        <strong><?php _t("Get"); ?></strong>
+      </a>
+    <?php endif; ?>
+
     <div id="wrap">
       <div id="wrapper">
 
-        <?php if ($_layout === 'landing'): ?>
+        <?php if ($_layout === 'landing' || $_layout === 'slim'): ?>
 
           <?php if ($_header): ?>
             <header>
@@ -57,27 +63,29 @@
                     <span><?php _t("Nautical charts"); ?></span>
                   </strong>
                 </a>
-                <nav>
-                  <ul>
-                    <?php foreach ($_nav->main as $item): ?>
-                      <li
-                        <?php foreach ($item->view as $v): ?>
-                          <?php if (!str_starts_with($_view, $v)) continue; ?>
-                          class="active"
-                          <?php break; ?>
-                        <?php endforeach; ?>
-                        >
-                        <a
-                          href="<?php _esc($item->url); ?>"
-                          <?php if ($item->blank ?? false): ?> target="_blank" <?php endif; ?>
+                <?php if ($_layout === 'landing'): ?>
+                  <nav>
+                    <ul>
+                      <?php foreach ($_nav->main as $item): ?>
+                        <li
+                          <?php foreach ($item->view as $v): ?>
+                            <?php if (!str_starts_with($_view, $v)) continue; ?>
+                            class="active"
+                            <?php break; ?>
+                          <?php endforeach; ?>
                           >
-                          <strong><?php _esc($item->label); ?></strong>
-                          <em><?php _esc($item->desc); ?></em>
-                        </a>
-                      </li>
-                    <?php endforeach; ?>
-                  </ul>
-                </nav>
+                          <a
+                            href="<?php _esc($item->url); ?>"
+                            <?php if ($item->blank ?? false): ?> target="_blank" <?php endif; ?>
+                            >
+                            <strong><?php _esc($item->label); ?></strong>
+                            <em><?php _esc($item->desc); ?></em>
+                          </a>
+                        </li>
+                      <?php endforeach; ?>
+                    </ul>
+                  </nav>
+                <?php endif; ?>
               </div>
 
               <?php foreach ($_nav->sub as $sub): ?>
@@ -110,6 +118,7 @@
               <?php endforeach; ?>
 
             </header>
+
           <?php endif; ?>
 
           <main>

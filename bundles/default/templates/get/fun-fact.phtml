@@ -1,0 +1,19 @@
+<div class="fun-fact" data-scroll="bottom">
+  <div>
+    <img
+      src="<?php _url('/assets/default/img/fun-facts/' . $fact->name . '.jpg'); ?>"
+      alt=""
+      class="fun-fact-img fun-fact-img-align-<?php _esc($fact->opts['img_align']['x'] . '-' . $fact->opts['img_align']['y']); ?>"
+      >
+    <p class="fun-fact-headline">
+      <strong><?php _esc($fact->firstname); ?></strong>
+      <span>
+        <?php foreach ($fact->headline as $h): ?> <span> <?php _esc($h); ?> </span> <?php endforeach; ?>
+      </span>
+    </p>
+    <p class="fun-fact-desc"><?php _esc($fact->description); ?></p>
+    <p class="fun-fact-you"><?php _esc($fact->you); ?></p>
+    <p class="fun-fact-use"> <?php foreach ($fact->use as $u): ?> <span> <?php _esc($u); ?> </span> <?php endforeach; ?> </p>
+    <span class="fun-fact-down"><span class="material-symbols-outlined">arrow_downward</span></span>
+  </div>
+</div>

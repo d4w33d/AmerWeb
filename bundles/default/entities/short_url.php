@@ -27,13 +27,14 @@ class ShortUrl extends Microbe_Entity
     // ---{ Class Methods }-----------------------------------------------------
 
     public static function generate(
-        string       $url,
-        ?string      $slug     = null,
-        int | string $length   = 'default',
-        int          $maxTries = 100,
+        string              $url,
+        ?string             $slug     = null,
+        int | string | null $length   = 'default',
+        int                 $maxTries = 100,
     ): static
     {
         if ($slug === null) {
+            if (!$length) $length = 'default';
             if (is_string($length)) $length = static::SLUG_LENGTHS[$length] ?? static::SLUG_LENGTHS['default'];
             $tries = 0;
             while ($slug === null || get_short_url($slug)) {

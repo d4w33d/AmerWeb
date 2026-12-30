@@ -12,16 +12,15 @@ function get_nav_items(): object
 {
     return (object) [
         'main' => [
-            (object) [ 'url' => url('/explore'), 'label' => t("Explore Amer"),    'desc' => t("For sailors"),                     'view' => [ '/explore/', '/get' ] ],
+            (object) [ 'url' => url('/explore'), 'label' => t("Explore Amer"),    'desc' => t("For sailors"),                     'view' => [ '/explore/' ] ],
             (object) [ 'url' => url('/custom'),  'label' => t("Custom projects"), 'desc' => t("For work, science & good causes"), 'view' => [ '/custom/' ]  ],
         ],
         'sub' => [
             (object) [
-                'view'  => [ '/explore/', '/get/' ],
+                'view'  => [ '/explore/' ],
                 'items' => [
                     (object) [ 'url' => url('/explore/discover'), 'label' => t("Discover Amer"), 'view' => '/explore/discover/' ],
                     (object) [ 'url' => url('/explore/features'), 'label' => t("Features"),      'view' => '/explore/features/' ],
-                    (object) [ 'url' => url('/get'),              'label' => t("Get Amer"),      'view' => '/get/'              ],
                     (object) [ 'url' => url('/explore/pricing'),  'label' => t("Pricing"),       'view' => '/explore/pricing/'  ],
                     (object) [ 'url' => url('/explore/help'),     'label' => t("Help & FAQ"),    'view' => '/explore/help/'     ],
                 ],
@@ -393,10 +392,10 @@ function get_marker_symbol(string $symbol): ?object
 }
 
 function create_short_url(
-    string       $url,
-    ?string      $slug     = null,
-    int | string $length   = 'default',
-    int          $maxTries = 100,
+    string              $url,
+    ?string             $slug     = null,
+    int | string | null $length   = 'default',
+    int                 $maxTries = 100,
 ): ShortUrl
 {
     return ShortUrl::generate(
@@ -405,4 +404,75 @@ function create_short_url(
         length:   $length,
         maxTries: $maxTries,
     );
+}
+
+function get_fun_fact_signature(): string
+{
+    return t("We weren't there. But we do have an app.");
+}
+
+function get_fun_facts(): array
+{
+    return [
+        (object) [
+            'name'        => 'ernest',
+            'firstname'   => t("Ernest"),
+            'headline'    => [ t("was one hell of a sailor!") ],
+            'description' => t("He sailed 800 miles through the Furious Fifties, in an open lifeboat, weaving his way between icebergs. And he brought his entire crew back alive."),
+            'you'         => t("You're pretty damn good too."),
+            'use'         => [ t("But just to be safe,"), t("use Amer!") ],
+            'opts'        => [ 'img_align' => [ 'x' => 'left', 'y' => 'center' ] ],
+        ],
+        (object) [
+            'name'        => 'francois-edouard',
+            'firstname'   => t("Francois Édouard"),
+            'headline'    => [ t("was one hell of a handyman!") ],
+            'description' => t("With his magnificent moustache, he brewed beer on a deserted island, built a makeshift boat and brought his crew safely home."),
+            'you'         => t("You're pretty damn good too."),
+            'use'         => [ t("But just to be safe,"), t("use Amer!") ],
+            'opts'        => [ 'img_align' => [ 'x' => 'left', 'y' => 'center' ] ],
+        ],
+        (object) [
+            'name'        => 'hugues',
+            'firstname'   => t("Hugues"),
+            'headline'    => [ t("wasn't the sharpest tool"), t("in the shed.") ],
+            'description' => t("Everyone kept telling him there was a sandbank. But he just went: « Screw it, I'm going through! »"),
+            'you'         => t("You're smarter than that."),
+            'use'         => [ t("So use Amer"), t("to know what's beneath your boat!") ],
+            'opts'        => [ 'img_align' => [ 'x' => 'center', 'y' => 'center' ] ],
+        ],
+        (object) [
+            'name'        => 'edward',
+            'firstname'   => t("Edward"),
+            'headline'    => [ t("seemed like a nice guy,"), t("but he didn't have Amer.") ],
+            'description' => t("Now, we're not here to rewrite history. But with Amer, he would've had weather forecasts, depth charts, tides, and even an MOB button. Which he probably would've had to press quite a few times."),
+            'you'         => t("You're not necessarily planning on getting up close and personal with any icebergs."),
+            'use'         => [ t("But you can still use Amer!") ],
+            'opts'        => [ 'img_align' => [ 'x' => 'center', 'y' => 'center' ] ],
+        ],
+        (object) [
+            'name'        => 'sofring',
+            'firstname'   => t("Sofring"),
+            'headline'    => [ t("didn't need Amer.") ],
+            'description' => t("His lovely ship, covered in sculptures, paintings and absolutely loads of cannons, sank after barely a mile."),
+            'you'         => t("You're planning on going a little further than that."),
+            'use'         => [ t("So use Amer!") ],
+            'opts'        => [ 'img_align' => [ 'x' => 'center', 'y' => 'center' ] ],
+        ],
+        (object) [
+            'name'        => 'benjamin',
+            'firstname'   => t("Benjamin"),
+            'headline'    => [ t("was a bit absent-minded.") ],
+            'description' => t("He had a lovely goatee, but he and his crew forgot to tell anyone where they'd gone."),
+            'you'         => t("You, at least, should leave a trace of where you've been."),
+            'use'         => [ t("Use Amer!") ],
+            'opts'        => [ 'img_align' => [ 'x' => 'center', 'y' => 'center' ] ],
+        ],
+    ];
+}
+
+function get_random_fun_fact(): object
+{
+    $facts = get_fun_facts();
+    return $facts[mt_rand(0, count($facts) - 1)];
 }

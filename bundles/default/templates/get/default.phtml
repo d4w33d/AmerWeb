@@ -1,20 +1,34 @@
-<?php layout('layout/head'); ?>
+<?php layout('layout/head', [ '_layout' => 'slim' ]); ?>
 
 <section class="page get">
   <div class="scrollable">
     <div>
-      <div>
 
-        <p><?php _t("Amer is available on Android."); ?></p>
-        <p><?php _t("Ready to explore? Get the app on Google Play."); ?></p>
+      <?php $fact = get_random_fun_fact(); ?>
 
-        <a href="https://play.google.com/store/apps/details?id=com.pointless.amer">
-          <strong><?php _t("Get it on Google Play"); ?></strong>
-        </a>
+      <?php render('get/fun-fact', [ 'fact' => $fact ]); ?>
+
+      <div class="get-cta">
+
+        <div class="get-cta-img">
+          <img
+            src="<?php _url('/assets/default/img/fun-facts/' . $fact->name . '.jpg'); ?>"
+            alt=""
+            class="fun-fact-img fun-fact-img-align-<?php _esc($fact->opts['img_align']['x'] . '-' . $fact->opts['img_align']['y']); ?>"
+            >
+        </div>
+
+        <div class="get-cta-content">
+          <p class="get-cta-content-lead"><?php _t("Planning on going sailing? Might as well do it right."); ?></p>
+          <p class="get-cta-content-availability"><?php _t("Available on Android."); ?></p>
+          <a href="https://play.google.com/store/apps/details?id=com.pointless.amer">
+            <strong><?php _t("Get Amer on Google Play"); ?></strong>
+          </a>
+        </div>
 
       </div>
     </div>
   </div>
 </section>
 
-<?php layout('layout/foot'); ?>
+<?php layout('layout/foot', [ '_layout' => 'slim' ]); ?>

@@ -200,14 +200,40 @@ route('/shortener/new', function(): void
 {
     assert_static_user_logged_in(':login');
 
-    if ($url = get_nullable_str('url')) {
+    $url = get_nullable_str('url');
+    $mode = get_nullable_str('mode');
+    $manualSlug = get_nullable_str('manual_slug');
+
+    if ($url) {
+        if ($manualSlug) {
+            $manualSlug = substr(preg_replace('/[^a-z0-9]/', '', strtolower($manualSlug)), 0, 64) ?: null;
+        }
+
+        $length = 'default';
+        if ($mode === 'manual' && $manualSlug) {
+            $length = null;
+        } else if (preg_match('/^length_([a-z]+)$/', $mode, $m) && isset(ShortUrl::SLUG_LENGTHS[$m[1]])) {
+            $length = $m[1];
+            $manualSlug = null;
+        } else {
+            $manualSlug = null;
+        }
+
         create_short_url(
-            url: $url,
+            url:    $url,
+            slug:   $manualSlug,
+            length: $length,
         );
     }
 
     redirect('/shortener');
 });
 
+route('/shortener/<slug>/delete', function(string $slug): void
+{
+    assert_static_user_logged_in(':login');
+    if ($shortUrl = get_short_url($slug)) $shortUrl->delete();
+    redirect('/shortener');
+});
 
 clear_route_filters();

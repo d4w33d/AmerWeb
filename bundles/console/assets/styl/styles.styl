@@ -183,6 +183,65 @@ hr
   user-select all
   cursor pointer
 
+form
+  display block
+  margin 0
+  padding 0
+
+.boxes
+  display flex
+  align-items start
+  .box
+    display block
+    overflow hidden
+    margin 0 0 3rem 0
+    background alpha(white, .1)
+    border 2px solid #333
+    border-radius 1rem
+    &.fill
+      flex 1
+    > div
+      display flex
+      flex-direction column
+      .box-head
+        padding 1rem 1.5rem
+        background #333
+        color white
+        .box-title
+          display flex
+          font-weight 800
+          .material-symbols-outlined
+            margin-right .5rem
+      .box-body
+        padding 1.5rem
+      .box-foot
+        display flex
+        padding 1rem 1.5rem
+        background #2a2a2a
+        color white
+        .spacer
+          flex 1
+    &.floating
+      margin-left 1rem
+      border-color #333
+      &:first-child
+        margin-left 0
+      > div
+        .box-head
+          cursor pointer
+        .box-body
+        .box-foot
+          display none
+      &:hover
+        border-color white
+      &.on
+        border-color white
+        > div
+          .box-body
+            display block
+          .box-foot
+            display flex
+
 .form-groups
   > .form-group
     margin 0 0 2rem 0
@@ -203,11 +262,57 @@ hr
 .field
   display flex
   margin 0 0 1rem 0
+  border 2px solid white
+  border-radius 1rem
   &:last-child
     margin-bottom 0
   .field-label
-    flex 0 0 10rem
-    padding calc(.75rem + 2px) 0 0 0
+    flex 0 0 12rem
+    padding .75rem
+    border-right 2px solid white
+  .field-modes
+    margin .75rem
+    > .field-mode
+      display flex
+      margin 0 0 2px 0
+      &:last-child
+        margin-bottom 0
+      > .field-mode-check
+        > label
+          display flex
+          align-items center
+          padding .75rem
+          border 2px solid white
+          border-radius 1rem
+          cursor pointer
+          &:hover
+            background white
+            color black
+          > input[type="radio"]
+            margin 0 .5rem 0 0
+            cursor pointer
+      &:not(:first-child)
+        > .field-mode-check
+          > label
+            border-top-left-radius 0
+      &:not(:last-child)
+        > .field-mode-check
+          > label
+            border-bottom-left-radius 0
+      > .field-mode-fields
+        display none
+        margin 0 0 0 2px
+        border 2px solid white
+        border-radius 1rem
+        .field-label
+          flex 0 0 auto
+      &:has(> .field-mode-check > label > input[type="radio"]:checked)
+        > .field-mode-check
+          > label
+            background white
+            color black
+        > .field-mode-fields
+          display flex
   .field-ctrl
     flex 1
     > input
@@ -217,10 +322,15 @@ hr
       padding .75rem
       width 100%
       background transparent
-      border 2px solid white
-      border-radius 1rem
+      border none
+      border-radius 0 .7rem .7rem 0
       outline none
       color white
+      &[size]
+        width auto
+      &:hover, &:focus
+        background white
+        color black
 
 #wrap
   display flex
@@ -278,13 +388,27 @@ hr
           > table
             width 100%
             border-collapse collapse
+            th
+              white-space nowrap
             td, th
               padding .5rem .6rem
               border 1px solid #444
-              &:has(a:only-child)
-                padding 0
+              &.fit
                 width .01%
                 white-space nowrap
+              &.num
+                text-align right
+                font-family f_mono
+              &.mono
+                font-family f_mono
+              &.selectable
+                text-decoration underline 1px dashed alpha(white, .5)
+                user-select all
+                cursor pointer
+                &:hover
+                  text-decoration underline 1px dashed white
+              &:has(a:only-child)
+                padding 0
                 > a
                   display block
                   padding .5rem .6rem
