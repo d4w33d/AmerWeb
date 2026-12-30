@@ -9,6 +9,21 @@
         "api": "api.amernav.com",
         "native_app": "app.amernav.com"
     },
+    "intl": {
+        "scrap_all_translations": false,
+        "save_default_translation": false,
+        "hardcoded_strings": {
+            "default_locale": "eng-USA"
+        },
+        "countries": [
+            { "code": "FRA", "default": true },
+            { "code": "USA", "default": false }
+        ],
+        "languages": [
+            { "code": "fre", "default": true },
+            { "code": "eng", "default": false }
+        ]
+    },
     "auth": {
         "static": {
             "enabled": true

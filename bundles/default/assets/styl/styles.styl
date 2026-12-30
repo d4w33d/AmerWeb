@@ -414,6 +414,7 @@ body.layout-slim
                 display block
                 padding .75rem 1rem
                 color c
+                white-space nowrap
                 text-decoration none
                 font-weight 900
                 text-decoration underline 0 solid transparent
@@ -925,8 +926,14 @@ body.layout-slim
                         border 3px solid white
                         box-shadow .5rem -1rem 4rem alpha(c_dark, .2) inset, .125rem .25rem 1rem alpha(black, .5)
                         text-decoration none
-                        font-size 1.25rem
+                        font-size 1.5rem
                         transition transform .25s, background .25s
+                        > strong
+                          font-weight 900
+                        > em
+                          font-size .85em
+                          font-style normal
+                          font-weight 600
                         &:before
                           display block
                           margin 0 0 1rem 0
