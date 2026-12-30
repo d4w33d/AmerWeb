@@ -24,7 +24,22 @@ route('/', function(): void
     render('home', [ '_view' => 'home' ]);
 });
 
-route('/get', function(): void { render('get/default', [ '_view' => '/get/' ]); });
+route([
+    '/get',
+    '/get/<lang>',
+], function(?string $lang = null): void
+{
+    if ($lang) {
+        foreach (get_app_locales() as $locale) {
+            if ($locale->language->code2 !== $lang) continue;
+            set_current_app_locale($locale->code);
+            redirect('/get');
+        }
+        redirect('/get');
+    }
+
+    render('get/default', [ '_view' => '/get/' ]);
+});
 
 route('/explore', function(): void { redirect('/explore/discover'); });
 route('/explore/discover', function(): void { render('explore/discover', [ '_view' => '/explore/discover/' ]); });
