@@ -11,15 +11,17 @@
         <tr>
           <th>@</th>
           <th>Key</th>
+          <th>Target</th>
           <th></th>
         </tr>
       </thead>
       <tbody>
         <?php foreach ($license_keys as $license_key): ?>
           <tr>
-            <td><?php _esc($license_key->getCreatedAt()); ?></td>
-            <td><?php _esc($license_key->getLicenseKey()); ?></td>
-            <td><a href="<?php _url('/license-keys/' . $license_key->getLicenseKey()); ?>">View</a></td>
+            <td class="fit mono selectable"><?php _esc($license_key->getCreatedAt()); ?></td>
+            <td class="fit mono selectable"><?php _esc($license_key->getLicenseKey()); ?></td>
+            <td><?php echo esc($license_key->getTarget()) ?: '&mdash;'; ?></td>
+            <td class="fit"><a href="<?php _url('/license-keys/' . $license_key->getLicenseKey()); ?>">View</a></td>
           </tr>
         <?php endforeach; ?>
       </tbody>
