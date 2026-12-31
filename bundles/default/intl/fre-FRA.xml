@@ -39,6 +39,8 @@
   <str><o>He had a lovely goatee, but he and his crew forgot to tell anyone where they'd gone.</o><t>Il avait un joli bouc, mais lui et son équipage ont oublié de dire où ils étaient allés.</t></str>
   <str><o>You, at least, should leave a trace of where you've been.</o><t>Toi, laisse au moins une trace de ton passage.</t></str>
   <str><o>Use Amer!</o><t>Utilise Amer !</t></str>
+  <str><o>The &lt;a href="{history_url}" target="_blank"&gt;history&lt;/a&gt; might be questionable.</o><t>Pour l'&lt;a href="{history_url}" target="_blank"&gt;Histoire&lt;/a&gt;, on vous laisse vérifier.</t></str>
+  <str><o>The navigation isn't. That's Amer.</o><t>Pour naviguer, on a Amer.</t></str>
   <str><o>Planning on going sailing? Might as well do it right.</o><t>Tu comptes naviguer ? Autant le faire correctement.</t></str>
   <str><o>Available on Android.</o><t>Disponible sur Android.</t></str>
   <str><o>Explore Amer</o><t>Explorer Amer</t></str>
@@ -56,7 +58,4 @@
   <str><o>Privacy</o><t>Vie privée</t></str>
   <str><o>Terms</o><t>CGV</t></str>
   <str><o>Contact</o><t>Contact</t></str>
-
-  <str><o>The &lt;a href="{history_url}" target="_blank"&gt;history&lt;/a&gt; might be questionable.</o><t></t></str>
-  <str><o>The navigation isn't. That's Amer.</o><t></t></str>
 </strings>
