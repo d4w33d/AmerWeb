@@ -38,7 +38,13 @@ route([
         redirect('/get');
     }
 
-    render('get/default', [ '_view' => '/get/' ]);
+    $factName = get_nullable_str('fact');
+    $fact = ($factName ? get_fun_fact($factName) : null) ?: get_random_fun_fact();
+
+    render('get/default', [
+        '_view' => '/get/',
+        'fact'  => $fact,
+    ]);
 });
 
 route('/explore', function(): void { redirect('/explore/discover'); });

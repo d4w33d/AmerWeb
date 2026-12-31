@@ -4,30 +4,50 @@
   <div class="scrollable">
     <div>
 
-      <?php $fact = get_random_fun_fact(); ?>
+      <div class="fun-fact" data-scroll="bottom">
+        <div>
 
-      <?php render('get/fun-fact', [ 'fact' => $fact ]); ?>
-
-      <div class="get-cta">
-
-        <div class="get-cta-img">
           <img
             src="<?php _url('/assets/default/img/fun-facts/' . $fact->name . '.jpg'); ?>"
             alt=""
-            class="fun-fact-img fun-fact-img-align-<?php _esc($fact->opts['img_align']['x'] . '-' . $fact->opts['img_align']['y']); ?>"
+            class="fun-fact-img fun-fact-img-align-<?php _esc($fact->opts->img_align->x . '-' . $fact->opts->img_align->y); ?>"
             >
-        </div>
+          <p class="fun-fact-headline">
+            <strong><?php _esc($fact->firstname); ?></strong>
+            <span>
+              <?php foreach (explode("\n", $fact->headline) as $h): ?> <span> <?php _esc($h); ?> </span> <?php endforeach; ?>
+            </span>
+          </p>
+          <p class="fun-fact-desc"><?php _esc($fact->description); ?></p>
+          <p class="fun-fact-you"><?php _esc($fact->you); ?></p>
+          <p class="fun-fact-use">
+            <?php foreach (explode("\n", $fact->use) as $uIdx => $u): ?>
+              <span
+                <?php if ($fact->opts->use_highlighted === $uIdx): ?> class="fun-fact-use-hightlighted" <?php endif; ?>
+                >
+                <?php _esc($u); ?>
+              </span>
+            <?php endforeach; ?>
+          </p>
 
-        <div class="get-cta-content">
-          <p class="get-cta-content-lead"><?php _t("Planning on going sailing? Might as well do it right."); ?></p>
-          <p class="get-cta-content-availability"><?php _t("Available on Android."); ?></p>
-          <a href="https://play.google.com/store/apps/details?id=com.pointless.amer">
+          <a href="https://play.google.com/store/apps/details?id=com.pointless.amer" class="get-cta">
             <strong><?php _t("Get Amer"); ?></strong>
             <em><?php _t("on Google Play"); ?></em>
+            <span><?php _t("Available on Android."); ?></span>
           </a>
-        </div>
 
+          <p class="fun-fact-disclaimer">
+            <span>
+              <?php _t("The <a href=\"{history_url}\" target=\"_blank\">history</a> might be questionable.", [
+                'history_url' => $fact->urls[$current_app_locale->language->code2] ?: $fact->urls['en'],
+              ]); ?>
+            </span>
+            <span><?php _t("The navigation isn't. That's Amer."); ?></span>
+          </p>
+
+        </div>
       </div>
+
     </div>
   </div>
 </section>

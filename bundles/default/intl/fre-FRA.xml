@@ -7,38 +7,6 @@
   <str><o>on Google Play</o><t>sur Google Play</t></str>
   <str><o>404 Not Found</o><t>Erreur 404</t></str>
   <str><o>Back</o><t>Retour</t></str>
-  <str><o>Ernest</o><t>Ernest</t></str>
-  <str><o>was one hell of a sailor!</o><t>il était très très fort !</t></str>
-  <str><o>He sailed 800 miles through the Furious Fifties, in an open lifeboat, weaving his way between icebergs. And he brought his entire crew back alive.</o><t>Il s'est tapé 800 milles dans les Cinquantièmes hurlants, dans un canot sans cabine, à slalomer entre les icebergs. Et il a ramené tout son équipage vivant.</t></str>
-  <str><o>You're pretty damn good too.</o><t>Toi aussi, t'es très fort·e.</t></str>
-  <str><o>But just to be safe,</o><t>Mais dans le doute,</t></str>
-  <str><o>use Amer!</o><t>utilise Amer !</t></str>
-  <str><o>Francois Édouard</o><t>Francois Édouard</t></str>
-  <str><o>was one hell of a handyman!</o><t>c'était pas un tocard !</t></str>
-  <str><o>With his magnificent moustache, he brewed beer on a deserted island, built a makeshift boat and brought his crew safely home.</o><t>Avec sa belle moustache, il a brassé de la bière sur une île déserte, construit un bateau de fortune et ramené son équipage à bon port.</t></str>
-  <str><o>Hugues</o><t>Hugues</t></str>
-  <str><o>wasn't the sharpest tool</o><t>il n'avait pas inventé</t></str>
-  <str><o>in the shed.</o><t>l'eau tiède.</t></str>
-  <str><o>Everyone kept telling him there was a sandbank. But he just went: « Screw it, I'm going through! »</o><t>Tout le monde lui disait qu'il y avait un banc de sable. Mais lui, il a dit : « Rien à péter, je passe. »</t></str>
-  <str><o>You're smarter than that.</o><t>Toi, t'es futé·e.</t></str>
-  <str><o>So use Amer</o><t>Alors utilise Amer,</t></str>
-  <str><o>to know what's beneath your boat!</o><t>pour savoir où tu navigues !</t></str>
-  <str><o>Edward</o><t>Edward</t></str>
-  <str><o>seemed like a nice guy,</o><t>il avait l'air sympa,</t></str>
-  <str><o>but he didn't have Amer.</o><t>mais il n'avait pas Amer.</t></str>
-  <str><o>Now, we're not here to rewrite history. But with Amer, he would've had weather forecasts, depth charts, tides, and even an MOB button. Which he probably would've had to press quite a few times.</o><t>Bon, on ne va pas refaire l'Histoire. Mais avec Amer, il aurait eu les prévisions météo, les profondeurs, les marées, et même un bouton MOB. Qu'il aurait probablement pu utiliser un certain nombre de fois.</t></str>
-  <str><o>You're not necessarily planning on getting up close and personal with any icebergs.</o><t>Toi, tu ne vas pas forcément aller chatouiller les icebergs.</t></str>
-  <str><o>But you can still use Amer!</o><t>Mais tu peux quand même utiliser Amer !</t></str>
-  <str><o>Sofring</o><t>Sofring</t></str>
-  <str><o>didn't need Amer.</o><t>n'avait pas besoin d'Amer.</t></str>
-  <str><o>His lovely ship, covered in sculptures, paintings and absolutely loads of cannons, sank after barely a mile.</o><t>Son joli bateau, avec plein de sculptures, de peintures et tout plein de canons, a coulé au bout d'à peine un mille.</t></str>
-  <str><o>You're planning on going a little further than that.</o><t>Toi, tu comptes aller plus loin que ça.</t></str>
-  <str><o>So use Amer!</o><t>Alors utilise Amer !</t></str>
-  <str><o>Benjamin</o><t>Benjamin</t></str>
-  <str><o>was a bit absent-minded.</o><t>il avait le cerveau en mode avion.</t></str>
-  <str><o>He had a lovely goatee, but he and his crew forgot to tell anyone where they'd gone.</o><t>Il avait un joli bouc, mais lui et son équipage ont oublié de dire où ils étaient allés.</t></str>
-  <str><o>You, at least, should leave a trace of where you've been.</o><t>Toi, laisse au moins une trace de ton passage.</t></str>
-  <str><o>Use Amer!</o><t>Utilise Amer !</t></str>
   <str><o>The &lt;a href="{history_url}" target="_blank"&gt;history&lt;/a&gt; might be questionable.</o><t>Pour l'&lt;a href="{history_url}" target="_blank"&gt;Histoire&lt;/a&gt;, on vous laisse vérifier.</t></str>
   <str><o>The navigation isn't. That's Amer.</o><t>Pour naviguer, on a Amer.</t></str>
   <str><o>Planning on going sailing? Might as well do it right.</o><t>Tu comptes naviguer ? Autant le faire correctement.</t></str>
@@ -58,4 +26,42 @@
   <str><o>Privacy</o><t>Vie privée</t></str>
   <str><o>Terms</o><t>CGV</t></str>
   <str><o>Contact</o><t>Contact</t></str>
+  <str><o>Ernest</o><t>Ernest</t></str>
+  <str><o>was one hell of a sailor!</o><t>il était très très fort !</t></str>
+  <str><o>He sailed 800 miles through the Furious Fifties, in an open lifeboat, weaving his way between icebergs. And he brought his entire crew back alive.</o><t>Il s'est tapé 800 milles dans les Cinquantièmes hurlants, dans un canot sans cabine, à slalomer entre les icebergs. Et il a ramené tout son équipage vivant.</t></str>
+  <str><o>You're pretty damn good too.</o><t>Toi aussi, t'es très fort·e.</t></str>
+  <str><o>But just to be safe,
+use Amer!</o><t>Mais dans le doute,
+utilise Amer !</t></str>
+  <str><o>Francois Édouard</o><t>Francois Édouard</t></str>
+  <str><o>was one hell of a handyman!</o><t>c'était pas un tocard !</t></str>
+  <str><o>With his magnificent moustache, he brewed beer on a deserted island, built a makeshift boat and brought his crew safely home.</o><t>Avec sa belle moustache, il a brassé de la bière sur une île déserte, construit un bateau de fortune et ramené son équipage à bon port.</t></str>
+  <str><o>Hugues</o><t>Hugues</t></str>
+  <str><o>wasn't the sharpest tool
+in the shed.</o><t>il n'avait pas inventé
+l'eau tiède.</t></str>
+  <str><o>Everyone kept telling him there was a sandbank. But he just went: « Screw it, I'm going through! »</o><t>Tout le monde lui disait qu'il y avait un banc de sable. Mais lui, il a dit : « Rien à péter, je passe. »</t></str>
+  <str><o>You're smarter than that.</o><t>Toi, t'es futé·e.</t></str>
+  <str><o>So use Amer
+to know what's beneath your boat!</o><t>Alors utilise Amer,
+pour savoir où tu navigues !</t></str>
+  <str><o>Edward</o><t>Edward</t></str>
+  <str><o>seemed like a nice guy,
+but he didn't have Amer.</o><t>il avait l'air sympa,
+mais il n'avait pas Amer.</t></str>
+  <str><o>Now, we're not here to rewrite history. But with Amer, he would've had a MOB button. Which he probably would've had to press quite a few times.</o><t>On ne va pas refaire l'Histoire. Mais avec Amer, il aurait eu un joli bouton MOB. Qu'il aurait probablement pu utiliser un certain nombre de fois.</t></str>
+  <str><o>You're not necessarily planning on getting up close and personal with any icebergs.</o><t>Toi, tu ne vas pas forcément aller chatouiller les icebergs.</t></str>
+  <str><o>But you can still
+use Amer!</o><t>Mais tu peux quand même
+utiliser Amer !</t></str>
+  <str><o>Sofring</o><t>Sofring</t></str>
+  <str><o>didn't need Amer.</o><t>n'avait pas besoin d'Amer.</t></str>
+  <str><o>His lovely ship, covered in sculptures, paintings and absolutely loads of cannons, sank after barely a mile.</o><t>Son joli bateau, avec plein de sculptures, de peintures et tout plein de canons, a coulé au bout d'à peine un mille.</t></str>
+  <str><o>You're planning on going a little further than that.</o><t>Toi, tu comptes aller plus loin que ça.</t></str>
+  <str><o>So use Amer!</o><t>Alors utilise Amer !</t></str>
+  <str><o>Benjamin</o><t>Benjamin</t></str>
+  <str><o>was a bit absent-minded.</o><t>il avait le cerveau en mode avion.</t></str>
+  <str><o>He had a lovely goatee, but he and his crew forgot to tell anyone where they'd gone.</o><t>Il avait un joli bouc, mais lui et son équipage ont oublié de dire où ils étaient allés.</t></str>
+  <str><o>You, at least, should leave a trace of where you've been.</o><t>Toi, laisse au moins une trace de ton passage.</t></str>
+  <str><o>Use Amer!</o><t>Utilise Amer !</t></str>
 </strings>

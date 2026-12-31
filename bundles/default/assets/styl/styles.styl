@@ -783,47 +783,91 @@ body.layout-slim
                       label[for="trackVisits"]
                         &:before
                           background-image url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' height='24px' width='24px' fill='%23000000'%3E%3Cpath d='M10.6,13.4L8.45,11.25q-0.28-0.28-0.7-0.28q-0.42,0-0.7,0.28q-0.28,0.27-0.28,0.7t0.28,0.7L9.9,15.5q0.3,0.3 0.7,0.3t0.7-0.3l5.65-5.65q0.28-0.28 0.28-0.7q0-0.42-0.28-0.7q-0.27-0.28-0.7-0.28t-0.7,0.28L10.6,13.4ZM5,21q-0.83,0-1.41-0.59T3,19V5Q3,4.17 3.59,3.59T5,3H19q0.83,0 1.41,0.59T21,5V19q0,0.82-0.59,1.41T19,21H5Zm0-2H19V5H5V19ZM5,5V19V5Z'/%3E%3C/svg%3E")
+
             &.get
               > .scrollable
                 > div
                   display flex
-                  position absolute
-                  left 0
-                  right 0
-                  top 0
-                  height 200%
+                  position relative
                   flex-direction column
-                  flex 1
+                  overflow hidden
+                  border-radius 4rem
                   user-select none
-                  img
-                    position absolute
-                    inset 0
-                    width 100%
-                    height 100%
-                    object-fit cover
-                    object-position left center
-                    z-index -1
-                    &.fun-fact-img-align-left-top { object-position: left top; }
-                    &.fun-fact-img-align-left-center { object-position: left center; }
-                    &.fun-fact-img-align-left-bottom { object-position: left bottom; }
-                    &.fun-fact-img-align-center-top { object-position: center top; }
-                    &.fun-fact-img-align-center-center { object-position: center center; }
-                    &.fun-fact-img-align-center-bottom { object-position: center bottom; }
-                    &.fun-fact-img-align-right-top { object-position: right top; }
-                    &.fun-fact-img-align-right-center { object-position: right center; }
-                    &.fun-fact-img-align-right-bottom { object-position: right bottom; }
-                  > .fun-fact
+                  adapt(position, static, overflow, visible, border-radius, 0)
+
+                  a.get-cta
                     display flex
                     flex-direction column
                     align-items center
+                    margin 2rem auto
+                    padding 1.5rem 2rem
+                    background white
+                    border-radius 2rem
+                    color c
+                    border 3px solid c
+                    box-shadow .125rem .125rem .125rem .125rem alpha(white, .65) inset, -.125rem -.125rem .25rem .25rem alpha(c, .5) inset, 0 -1rem 8rem alpha(c, .5) inset, .125rem .25rem 1rem alpha(black, .5)
+                    text-decoration none
+                    font-size 1.5rem
+                    transition transform .25s, background .25s
+                    > strong
+                      color black
+                      font-weight 900
+                    > em
+                      color c
+                      font-size .75em
+                      font-style normal
+                      font-weight 600
+                    > span
+                      margin .5rem 0 0 0
+                      color c
+                      font-size .55em
+                      font-weight bold
+                    &:before
+                      display block
+                      margin 0 0 1rem 0
+                      width 2rem
+                      aspect-ratio 1 / 1
+                      background url("../img/google-play.svg") no-repeat center
+                      background-size 100%
+                      filter: brightness(0)
+                      content ""
+                    &:hover
+                      background white
+                      box-shadow .125rem .125rem .125rem .125rem alpha(white, 1) inset, -.125rem -.125rem .25rem .25rem alpha(c, .75) inset, 0 -1rem 8rem alpha(c, .5) inset, .125rem .25rem 1rem alpha(black, .5)
+                      &:active
+                        background white
+                        box-shadow -.125rem -.125rem .125rem .125rem alpha(white, .65) inset, .125rem .125rem .25rem .25rem alpha(c, .5) inset, 0 -1rem 8rem alpha(c, .5) inset, .125rem .25rem 1rem alpha(black, .5)
+
+                  > .fun-fact
+                    display flex
                     position relative
+                    flex-direction column
+                    align-items center
                     flex 1
+                    adapt(position, static)
                     > div
                       display flex
                       flex-direction column
-                      position absolute
                       overflow hidden
-                      inset 0
+
+                      > img
+                        position absolute
+                        inset 0
+                        width 100%
+                        height 100%
+                        object-fit cover
+                        object-position left center
+                        z-index -1
+                        &.fun-fact-img-align-left-top { object-position: left top; }
+                        &.fun-fact-img-align-left-center { object-position: left center; }
+                        &.fun-fact-img-align-left-bottom { object-position: left bottom; }
+                        &.fun-fact-img-align-center-top { object-position: center top; }
+                        &.fun-fact-img-align-center-center { object-position: center center; }
+                        &.fun-fact-img-align-center-bottom { object-position: center bottom; }
+                        &.fun-fact-img-align-right-top { object-position: right top; }
+                        &.fun-fact-img-align-right-center { object-position: right center; }
+                        &.fun-fact-img-align-right-bottom { object-position: right bottom; }
+
                       > p
                         position relative
                         &.fun-fact-headline
@@ -856,23 +900,23 @@ body.layout-slim
                               font-size 1.5rem
                               font-weight 900
                         &.fun-fact-desc
-                          margin 0 10vw 0 10vw
-                          padding 1.5rem
-                          transform rotate(2deg)
+                          margin 0 auto
+                          padding 1rem
+                          max-width "min(22rem, calc(100vw - 2rem))" % null
                           background white
                           border-radius 1rem
                           border 3px solid black
                           box-shadow .125rem .25rem 1rem alpha(black, .5)
                           text-align center
                           font-weight bold
-                          font-size 1.25rem
+                          font-size 1rem
                           z-index 1
                         &.fun-fact-you
                           display table
-                          margin .5rem auto 0 auto
+                          margin 1rem auto 0 auto
                           padding 1rem
-                          max-width calc(100vw - 2rem)
-                          transform rotate(-4deg)
+                          max-width "min(27rem, calc(100vw - 2rem))" % null
+                          transform rotate(-1deg)
                           background white
                           border-radius 1rem
                           border 3px solid black
@@ -883,13 +927,13 @@ body.layout-slim
                           z-index 3
                         &.fun-fact-use
                           z-index 3
-                          margin .5rem 0 auto 0
+                          margin -.25rem 0 0 0
                           > span
                             display table
                             margin -.5rem auto 0 auto
                             padding .5rem 1rem
                             max-width calc(100vw - 2rem)
-                            transform rotate(-1deg)
+                            transform rotate(1deg)
                             background black
                             border-radius 1rem
                             border 3px solid black
@@ -898,17 +942,19 @@ body.layout-slim
                             text-align center
                             font-weight 900
                             font-size 1.25rem
+                            &.fun-fact-use-hightlighted
+                              font-size 2rem
                         &.fun-fact-disclaimer
                           z-index 3
-                          margin .5rem 0 1rem 0
+                          margin .5rem 0 auto 0
+                          padding 0 0 4rem 0
                           filter: drop-shadow(.125rem .25rem .5rem alpha(black, .35))
                           > span
                             display table
                             position relative
                             margin -.5rem auto 0 auto
-                            padding .75rem .75rem .5rem .75rem
+                            padding .5rem .75rem .5rem .75rem
                             max-width calc(100vw - 2rem)
-                            transform rotate(1deg)
                             background white
                             border-radius 1rem
                             color black
@@ -928,121 +974,6 @@ body.layout-slim
                                 &:active
                                   background black
                                   color white
-                      > .fun-fact-down
-                        display flex
-                        justify-content center
-                        align-items center
-                        margin 0 auto 10vh auto
-                        width 4rem
-                        aspect-ratio 1 / 1
-                        background black
-                        border-radius 10rem
-                        color white
-                        box-shadow .125rem .25rem 1rem alpha(black, .5)
-                        font-size 2rem
-                        > span.material-symbols-outlined
-                          margin 0
-
-                  > .get-cta
-                    display flex
-                    position relative
-                    flex-direction column
-                    align-items center
-                    flex 1
-                    > .get-cta-img
-                      position absolute
-                      inset 0
-                      z-index -1
-                      > img.fun-fact-img
-                        transform scaleY(-100%)
-                      &:before
-                        content ""
-                        position absolute
-                        inset 0
-                        backdrop-filter blur(2rem)
-                        -webkit-backdrop-filter blur(2rem)
-                        mask-image linear-gradient(to bottom, transparent 20%, black)
-                        -webkit-mask-image linear-gradient(to bottom, transparent, black)
-                        z-index 1
-                        pointer-events none
-                      &:after
-                        content ""
-                        position absolute
-                        inset 0
-                        background linear-gradient(to bottom, transparent, c)
-                        z-index 2
-                        pointer-events none
-                    > .get-cta-content
-                      display flex
-                      flex-direction column
-                      align-items center
-                      margin auto 0
-                      > p
-                        margin 0 0 .5rem 0
-                        padding 0
-                        color white
-                        text-align center
-                        font-weight 900
-                        &.get-cta-content-lead
-                          margin 0 10vw 0 10vw
-                          padding 1rem
-                          transform rotate(2deg)
-                          background white
-                          border-radius 1rem
-                          border 3px solid black
-                          box-shadow .125rem .25rem 1rem alpha(black, .5)
-                          color black
-                          text-align center
-                          font-weight 900
-                          font-size 1.5rem
-                        &.get-cta-content-availability
-                          display table
-                          margin -.5rem auto 0 auto
-                          padding .5rem 1rem
-                          max-width calc(100vw - 2rem)
-                          transform rotate(-1deg)
-                          background black
-                          border-radius 1rem
-                          border 3px solid black
-                          box-shadow .125rem .25rem 1rem alpha(black, .5)
-                          color white
-                          text-align center
-                          font-weight 900
-                          font-size 1rem
-                      > a
-                        display flex
-                        flex-direction column
-                        align-items center
-                        margin 2rem 0
-                        padding 3rem
-                        transform rotate(-2deg)
-                        background c
-                        border-radius 20px
-                        color white
-                        border 3px solid white
-                        box-shadow .5rem -1rem 4rem alpha(c_dark, .2) inset, .125rem .25rem 1rem alpha(black, .5)
-                        text-decoration none
-                        font-size 1.5rem
-                        transition transform .25s, background .25s
-                        > strong
-                          font-weight 900
-                        > em
-                          font-size .85em
-                          font-style normal
-                          font-weight 600
-                        &:before
-                          display block
-                          margin 0 0 1rem 0
-                          width 5rem
-                          aspect-ratio 1 / 1
-                          background url("../img/google-play.svg") no-repeat center
-                          background-size 100%
-                          filter: brightness(0) invert(1);
-                          content ""
-                        &:hover
-                          transform rotate(-3deg) scale(1.1)
-                          &:active
-                            transform rotate(-1.5deg) scale(.95)
 
           &.contact
             > .scrollable
