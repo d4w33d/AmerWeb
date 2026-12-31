@@ -160,9 +160,18 @@ route('/feedbacks', function(): void
     //         ->save();
     // }
 
+    $pagination = pagination(
+        totalItems:   count_feedbacks(),
+        itemsPerPage: 50,
+    );
+
     render('@console/feedbacks/list', [
-        '_view'     => '/console/feedbacks/',
-        'feedbacks' => get_feedbacks(),
+        '_view'      => '/console/feedbacks/',
+        'pagination' => $pagination,
+        'feedbacks'  => get_feedbacks(
+            offset: $pagination->getOffset(),
+            limit:  $pagination->getItemsPerPage(),
+        ),
     ]);
 });
 

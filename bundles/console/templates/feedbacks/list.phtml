@@ -1,26 +1,31 @@
 <?php layout('@console/layout/head'); ?>
 
-<div class="table">
-  <table>
-    <thead>
-      <tr>
-        <th>#</th>
-        <th>@</th>
-        <th>Text</th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody>
-      <?php foreach ($feedbacks as $feedback): ?>
+<div class="section-title">Feedbacks</div>
+<?php if ($feedbacks): ?>
+  <div class="table">
+    <table>
+      <thead>
         <tr>
-          <td><?php _esc($feedback->getShortUid()); ?></td>
-          <td><?php _esc($feedback->getCreatedAt()); ?></td>
-          <td><?php _esc(truncate_text($feedback->getDescription(), maxLength: 50, ellipsis: true )); ?></td>
-          <td><a href="">View</a></td>
+          <th>#</th>
+          <th>@</th>
+          <th>Text</th>
+          <th></th>
         </tr>
-      <?php endforeach; ?>
-    </tbody>
-  </table>
-</div>
+      </thead>
+      <tbody>
+        <?php foreach ($feedbacks as $feedback): ?>
+          <tr>
+            <td><?php _esc($feedback->getShortUid()); ?></td>
+            <td><?php _esc($feedback->getCreatedAt()); ?></td>
+            <td><?php _esc(truncate_text($feedback->getDescription(), maxLength: 50, ellipsis: true )); ?></td>
+            <td class="fit"><a href="">View</a></td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+<?php endif; ?>
+
+<?php $pagination->render(); ?>
 
 <?php layout('@console/layout/foot'); ?>
