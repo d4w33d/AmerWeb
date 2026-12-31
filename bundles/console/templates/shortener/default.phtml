@@ -63,7 +63,7 @@
           <th>Short URL</th>
           <th>Original URL</th>
           <th>Access count</th>
-          <th colspan="2"></th>
+          <th></th>
         </tr>
       </thead>
       <tbody>
@@ -73,7 +73,6 @@
             <td class="mono fit"><a href="<?php _esc($shortified_url = $short_url->getShortUrl()); ?>" target="_blank"><?php _esc($shortified_url); ?></a></td>
             <td class="mono"><a href="<?php _esc($original_url = $short_url->getUrl()); ?>" target="_blank"><?php _esc($original_url); ?></a></td>
             <td class="fit num"><?php _esc($short_url->getExtraData('nb_access')); ?></td>
-            <td class="fit"><a href="<?php _url('/shortener/' . $short_url->getPublicSlug() . '/delete'); ?>">Delete</a></td>
             <td class="fit"><a href="<?php _url('/shortener/' . $short_url->getPublicSlug()); ?>">Info</a></td>
           </tr>
         <?php endforeach; ?>
@@ -82,10 +81,6 @@
   </div>
 <?php endif; ?>
 
-<?php $pagination->render(
-  labelPrevious: '<span class="material-symbols-outlined">arrow_back</span> <span>Previous</span>',
-  labelNext:     '<span>Next</span> <span class="material-symbols-outlined">arrow_forward<span>',
-); ?>
-
+<?php $pagination->render(); ?>
 
 <?php layout('@console/layout/foot'); ?>

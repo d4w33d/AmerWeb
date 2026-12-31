@@ -1,0 +1,50 @@
+<?php layout('@console/layout/head'); ?>
+
+<div class="buttons"><a href="<?php _url('/shortener'); ?>" class="bt">Back</a></div>
+
+<div class="section-title">
+  Shortened URL &laquo; <?php _esc($short_url->getPublicSlug()); ?> &raquo;
+</div>
+
+<div class="buttons">
+  <a href="<?php _url('/shortener/' . urlencode($short_url->getPublicSlug()) . '/clear-access-log'); ?>" class="bt bt-negative">
+    Clear access log
+    <em>(<?php _esc($access_log_pagination->getTotalItems()); ?>)</em>
+  </a>
+  <a href="<?php _url('/shortener/' . urlencode($short_url->getPublicSlug()) . '/delete'); ?>" class="bt bt-negative">Delete this shortened URL</a>
+</div>
+
+<?php if ($access_log_items): ?>
+  <div class="section-title">Access log</div>
+
+  <div class="table">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>@</th>
+          <th>IP Address</th>
+          <th>User Agent</th>
+          <th>Tracking Code</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach ($access_log_items as $access_log): ?>
+          <tr>
+            <td class="mono selectable fit"><?php _esc($access_log->id); ?></td>
+            <td class="mono selectable fit"><?php _esc($access_log->created_at); ?></td>
+            <td class="mono selectable fit"><?php _esc($access_log->ip_address); ?></td>
+            <td class="mono selectable"><?php echo esc($access_log->user_agent) ?: '&mdash;'; ?></td>
+            <td class="mono selectable"><?php echo esc($access_log->trackingCode) ?: '&mdash;'; ?></td>
+            <td class="fit"><a href="<?php _url('/shortener/' . $short_url->getPublicSlug() . '/access-log/' . $access_log->id . '/delete'); ?>">Delete</a></td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+<?php endif; ?>
+
+<?php $access_log_pagination->render(); ?>
+
+<?php layout('@console/layout/foot'); ?>

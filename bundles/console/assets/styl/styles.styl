@@ -66,6 +66,7 @@ bt-console()
     font-size .85em
     opacity .5
   &:hover
+    background white
     border-color white
     &:active
       background white
@@ -422,3 +423,43 @@ form
                     &:active
                       background white
                       color black
+
+.pagination
+  display flex
+  justify-content end
+  margin 3rem 0 0 0
+  > div
+    display flex
+    padding 1rem
+    border 3px solid alpha(white, .2)
+    border-radius 1rem
+    > span
+      &.pagination-prev
+      &.pagination-next
+        > span
+        > a
+          display block
+          padding .25rem .5rem
+          border-bottom 3px solid transparent
+        > span
+          opacity .5
+        > a
+          color white
+          text-decoration none
+          &:hover
+            border-color alpha(white, .5)
+    > ul
+      display flex
+      margin 0 1rem
+      > li
+        > a
+          display block
+          padding .25rem .5rem
+          color white
+          border-bottom 3px solid transparent
+          text-decoration none
+          &:hover
+            border-color alpha(white, .5)
+        &.active
+          > a
+            border-color white

@@ -229,11 +229,48 @@ route('/shortener/new', function(): void
     redirect('/shortener');
 });
 
+route('/shortener/<slug>', function(string $slug): void
+{
+    assert_static_user_logged_in(':login');
+    if (!($shortUrl = get_short_url($slug))) throw_404("Invalid slug");
+
+    $pagination = pagination(
+        totalItems:   $shortUrl->countAccessLog(),
+        itemsPerPage: 50,
+    );
+
+    render('@console/shortener/info', [
+        '_view'                 => '/console/shortener/',
+        'short_url'             => $shortUrl,
+        'access_log_pagination' => $pagination,
+        'access_log_items'      => $shortUrl->getAccessLog(
+            offset: $pagination->getOffset(),
+            limit:  $pagination->getItemsPerPage(),
+        ),
+    ]);
+});
+
 route('/shortener/<slug>/delete', function(string $slug): void
 {
     assert_static_user_logged_in(':login');
     if ($shortUrl = get_short_url($slug)) $shortUrl->delete();
     redirect('/shortener');
+});
+
+route('/shortener/<slug>/clear-access-log', function(string $slug): void
+{
+    assert_static_user_logged_in(':login');
+    if ($shortUrl = get_short_url($slug)) $shortUrl->clearAccessLog();
+    redirect('/shortener/' . $shortUrl->getPublicSlug());
+});
+
+route('/shortener/<slug>/access-log/<accessLogId>/delete', function(string $slug, string $accessLogId): void
+{
+    assert_static_user_logged_in(':login');
+    if (($shortUrl = get_short_url($slug)) && is_int_val($accessLogId)) {
+        $shortUrl->deleteAccessLog((int) $accessLogId);
+    }
+    redirect('/shortener/' . $shortUrl->getPublicSlug());
 });
 
 clear_route_filters();

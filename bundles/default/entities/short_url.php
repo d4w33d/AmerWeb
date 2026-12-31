@@ -64,4 +64,35 @@ class ShortUrl extends Microbe_Entity
         return get_public_url('/s/' . $this->getPublicSlug());
     }
 
+    public function addAccessLog(?string $trackingCode = null): int
+    {
+        return add_short_url_access($shortUrl, $trackingCode);
+    }
+
+    public function getAccessLog(int $offset = 0, ?int $limit = null): array
+    {
+        return get_short_url_access_log(
+            shortUrl: $this,
+            offset:   $offset,
+            limit:    $limit,
+        );
+    }
+
+    public function countAccessLog(): int
+    {
+        return count_short_url_access_log($this);
+    }
+
+    public function clearAccessLog(): static
+    {
+        clear_short_url_access_log($this);
+        return $this;
+    }
+
+    public function deleteAccessLog(int $id): static
+    {
+        delete_short_url_access_log($id, $this);
+        return $this;
+    }
+
 }

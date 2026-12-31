@@ -331,6 +331,39 @@ function count_short_urls(?string $q = null): int
     return get_short_urls(q: $q, countOnly: true);
 }
 
+function get_short_url_access_log(
+    ShortUrl $shortUrl,
+    int      $offset    = 0,
+    ?int     $limit     = null,
+    bool     $countOnly = false,
+): array | int
+{
+    ($qb = db('short_urls_access', 'sua'))
+        ->where($qb->isEqual('public_slug', $shortUrl->getPublicSlug()))
+        ->order('created_at', 'DESC')
+        ->order('id', 'DESC');
+
+    if ($limit) $qb->offset($offset)->limit($limit);
+
+    return $countOnly
+        ? (int) $qb->select('COUNT(*)')->value()
+        : $qb->select([
+            'sua.id',
+            'sua.created_at',
+            'sua.ip_address',
+            'sua.user_agent',
+            'sua.tracking_code',
+        ])->all();
+}
+
+function count_short_url_access_log(ShortUrl $shortUrl): int
+{
+    return get_short_url_access_log(
+        shortUrl:  $shortUrl,
+        countOnly: true,
+    );
+}
+
 function add_short_url_access(ShortUrl $shortUrl, ?string $trackingCode = null): int
 {
     return db('short_urls_access')->insert([
@@ -340,4 +373,19 @@ function add_short_url_access(ShortUrl $shortUrl, ?string $trackingCode = null):
         'user_agent'    => get_user_agent(),
         'tracking_code' => $trackingCode,
     ]);
+}
+
+function clear_short_url_access_log(ShortUrl $shortUrl): void
+{
+    ($qb = db('short_urls_access'))
+        ->where($qb->isEqual('public_slug', $shortUrl->getPublicSlug()))
+        ->delete();
+}
+
+function delete_short_url_access_log(int $id, ?ShortUrl $shortUrl = null): void
+{
+    ($qb = db('short_urls_access'))
+        ->where($qb->isEqual('id', $id));
+    if ($shortUrl) $qb->where($qb->isEqual('public_slug', $shortUrl->getPublicSlug()));
+    $qb->delete();
 }

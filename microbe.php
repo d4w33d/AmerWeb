@@ -28,10 +28,10 @@
 // |                                                                           |
 // | ------------------------------------------------------------------------- |
 // |                                                                           |
-// |                         -{# a1b40070eaa36053 #}-                          |
-// | -{# b5bfc5537880ea753d7ebd4b7d2f09d0d2111e7cd030975abad414b41cfbb539 #}-  |
-// |                               -{# 2749 #}-                                |
-// |                     -{# 2026-12-28T18:02:07+00:00 #}-                     |
+// |                         -{# 5eb164d06f528566 #}-                          |
+// | -{# d77f48ab3ea2b2abf0904d3f82a023009f4245b75028b6b0312e4f233aaf4545 #}-  |
+// |                               -{# 2751 #}-                                |
+// |                     -{# 2026-12-31T22:46:52+00:00 #}-                     |
 // |                                                                           |
 // +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //     +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -13709,7 +13709,7 @@ class Microbe_Pagination
     public function render(?string $labelPrevious = null, ?string $labelNext = null, array  $attrs = []): static
     {
         if ($labelPrevious === null) $labelPrevious = icon('arrow-left') . ' <span>' . t("Previous Page") . '</span>';
-        if ($labelNext === null) $labelNext = '<span>' . t("Previous Page") . '</span> ' . icon('arrow-right');
+        if ($labelNext === null) $labelNext = '<span>' . t("Next Page") . '</span> ' . icon('arrow-right');
         echo $this->html(labelPrevious: $labelPrevious, labelNext: $labelNext, attrs: $attrs);
         return $this;
     }
@@ -21725,6 +21725,8 @@ function preprocess_assets(bool $force = false): void
         if (!in_array($preprocessor['name'], $enabledPreprocessors)) continue;
         foreach ($dirs as $dir) $preprocessor['func']($dir);
     }
+
+    increment_assets_version();
 }
 
 /**
