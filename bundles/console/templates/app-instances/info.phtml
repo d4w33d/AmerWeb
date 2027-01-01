@@ -1,0 +1,68 @@
+<?php layout('@console/layout/head'); ?>
+
+<div class="buttons"><a href="<?php _url('/app-instances'); ?>" class="bt">Back</a></div>
+
+<div class="section-title">
+  App instance &laquo; <kbd><?php _esc($app_instance->getUid()); ?></kbd> &raquo;
+</div>
+
+<div class="buttons">
+  <a href="<?php _url('/app-instances/' . $app_instance->getUid() . '/delete'); ?>" class="bt bt-negative">Delete this app instance</a>
+</div>
+
+<div class="section-title">
+  Internal notes
+</div>
+
+<div class="form">
+  <form action="<?php _url('./'); ?>" method="post">
+    <div class="field">
+      <div class="field-ctrl">
+        <textarea name="internal_notes" cols="" rows=""><?php _esc($app_instance->getInternalNotes()); ?></textarea>
+      </div>
+    </div>
+    <div class="buttons">
+      <div class="spacer"></div>
+      <button type="submit" class="bt">Save changes</button>
+    </div>
+  </form>
+</div>
+
+<div class="section-title">
+  Maps
+</div>
+
+<?php if ($maps): ?>
+  <div class="table">
+    <table>
+      <thead>
+        <tr>
+          <th colspan="2">#</th>
+          <th colspan="2">@</th>
+          <th>Local UUID</th>
+          <th>Public Slug</th>
+          <th>Name</th>
+          <th>Is Public</th>
+          <th>Is Default</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach ($maps as $map): ?>
+          <tr>
+            <td class="mono selectable fit"><?php _esc($map->getId()); ?></td>
+            <td class="mono selectable fit"><?php _esc($map->getShortUid()); ?></td>
+            <td class="mono selectable fit"><?php _esc($map->getCreatedAt()); ?></td>
+            <td class="mono selectable fit"><?php _esc($map->getUpdatedAt()); ?></td>
+            <td class="mono selectable fit"><?php _esc($map->getLocalUuid()); ?></td>
+            <td class="mono selectable fit"><?php _esc($map->getPublicSlug()); ?></td>
+            <td class="selectable"><?php echo esc($map->getName()) ?: '&mdash;'; ?></td>
+            <td class="fit"><?php _esc($map->isPublic() ? "Public" : "Private"); ?></td>
+            <td class="fit"><?php _esc($map->isDefault() ? "Default" : "Additional"); ?></td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+<?php endif; ?>
+
+<?php layout('@console/layout/foot'); ?>

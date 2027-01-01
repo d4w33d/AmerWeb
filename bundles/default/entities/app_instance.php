@@ -19,6 +19,7 @@ class AppInstance extends Microbe_Entity
         [ 'name' => 'secret_token',       'type' => Microbe_Entity::T_STRING   ],
         [ 'name' => 'initial_ip_address', 'type' => Microbe_Entity::T_STRING   ],
         [ 'name' => 'last_ip_address',    'type' => Microbe_Entity::T_STRING   ],
+        [ 'name' => 'internal_notes',     'type' => Microbe_Entity::T_STRING   ],
     ];
 
     // ---{ Entity Methods }----------------------------------------------------

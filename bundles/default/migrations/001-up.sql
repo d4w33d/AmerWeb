@@ -12,6 +12,7 @@ CREATE TABLE app_instances (
     secret_token VARCHAR(128),
     initial_ip_address VARCHAR(45),
     last_ip_address VARCHAR(45),
+    internal_notes TEXT,
 
     INDEX app_instances_u_idx (uid),
     INDEX app_instances_lu_idx (local_uuid),

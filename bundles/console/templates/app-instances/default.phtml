@@ -1,0 +1,52 @@
+<?php layout('@console/layout/head'); ?>
+
+<div class="section-title">App instances</div>
+<?php if ($app_instances): ?>
+  <div class="table">
+    <table>
+      <thead>
+        <tr>
+          <th colspan="2">#</th>
+          <th>Created</th>
+          <th>Ping</th>
+          <th>User</th>
+          <th>Local UUID</th>
+          <th>Secret</th>
+          <th>Initial IP</th>
+          <th>Last IP</th>
+          <th>Internal Notes</th>
+          <th>Maps</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach ($app_instances as $app_instance): ?>
+          <tr>
+            <td class="fit mono selectable"><?php _esc($app_instance->getId()); ?></td>
+            <td class="fit mono selectable"><?php _esc($app_instance->getShortUid()); ?></td>
+            <td class="fit mono selectable"><?php _esc($app_instance->getCreatedAt()); ?></td>
+            <td class="fit mono selectable"><?php _esc($app_instance->getPingAt()); ?></td>
+            <td class="fit mono">
+              <?php if ($id_user = $app_instance->getIdUser()): ?>
+                <a href="#"><?php _esc($id_user); ?></a>
+              <?php else: ?>
+                &mdash;
+              <?php endif; ?>
+            </td>
+            <td class="fit mono selectable"><?php _esc($app_instance->getLocalUuid()); ?></td>
+            <td class="fit mono"><?php _esc(substr($app_instance->getSecretToken(), 0, 3)); ?>&hellip;</td>
+            <td class="fit mono selectable"><?php echo esc($app_instance->getInitialIpAddress()) ?: '&mdash;'; ?></td>
+            <td class="fit mono selectable"><?php echo esc($app_instance->getLastIpAddress()) ?: '&mdash;'; ?></td>
+            <td><?php echo esc($app_instance->getInternalNotes()) ?: '&mdash;'; ?></td>
+            <td class="fit mono selectable">0</td>
+            <td class="fit"><a href="<?php _url('/app-instances/' . $app_instance->getUid()); ?>">Info</a></td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+<?php endif; ?>
+
+<?php $pagination->render(); ?>
+
+<?php layout('@console/layout/foot'); ?>

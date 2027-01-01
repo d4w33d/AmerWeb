@@ -178,13 +178,44 @@ route('/feedbacks', function(): void
 route('/maps', function(): void
 {
     assert_static_user_logged_in(':login');
-
     die('not_implemented');
-    /*render('@console/default', [
-        'app_instances' => get_app_instances()
-    ]);*/
 });
 
+route('/app-instances', function(): void
+{
+    assert_static_user_logged_in(':login');
+
+    $pagination = pagination(
+        totalItems:   count_app_instances(),
+        itemsPerPage: 50,
+    );
+
+    render('@console/app-instances/default', [
+        '_view'         => '/console/app-instances/',
+        'pagination'    => $pagination,
+        'app_instances' => get_app_instances(
+            offset: $pagination->getOffset(),
+            limit:  $pagination->getItemsPerPage(),
+        ),
+    ]);
+});
+
+route('/app-instances/<instanceUid>', function(string $instanceUid): void
+{
+    assert_static_user_logged_in(':login');
+    if (!($appInstance = get_app_instance($instanceUid))) throw_404("Invalid app instance UID");
+
+    if (is_post()) {
+        $appInstance->setInternalNotes(get_nullable_str('internal_notes'))->save();
+        redirect('./');
+    }
+
+    render('@console/app-instances/info', [
+        '_view'        => '/console/app-instances/',
+        'app_instance' => $appInstance,
+        'maps'         => $appInstance->getMaps(),
+    ]);
+});
 
 route('/shortener', function(): void
 {

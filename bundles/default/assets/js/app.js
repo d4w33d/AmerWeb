@@ -49,7 +49,57 @@
 
             },
 
-        }
+        },
+
+        images: {
+
+            init() {
+                $("p:has(> img:nth-child(2)):not(:has(:not(img)))").each((idx, el) => {
+                    const $p = $(el);
+                    const $slider = $("<div/>").addClass("slider");
+                    const $container = $("<div/>").appendTo($("<div/>").appendTo($slider));
+                    $p.find("img").each((idx, el) => $("<div/>").append($(el)).appendTo($container));
+                    const nb = $container.find("> div").length;
+                    $container.css({ width: (nb * 100) + "%" });
+
+                    let current = 0;
+
+                    const go = (idx) => {
+                        if ($container.is(":animated")) return;
+
+                             if (idx === "first") idx = 0;
+                        else if (idx === "last")  idx = nb - 1;
+                        else if (idx === "prev")  idx = current - 1;
+                        else if (idx === "next")  idx = current + 1;
+
+                        if (idx < 0 || idx > nb - 1) return;
+
+                        current = idx;
+
+                        $container.animate({ left: (idx * -100) + "%" }, { duration: 500 });
+
+                        $prev.toggleClass("disabled", idx <= 0);
+                        $next.toggleClass("disabled", idx >= nb - 1);
+                    };
+
+                    const $prev = $("<button/>")
+                        .attr({ type: "button" })
+                        .addClass("slider-nav slider-nav-prev disabled")
+                        .append($("<span/>").addClass("material-symbols-outlined").text("arrow_back"))
+                        .appendTo($slider)
+                        .click((e) => go("prev"));
+                    const $next = $("<button/>")
+                        .attr({ type: "button" })
+                        .addClass("slider-nav slider-nav-next")
+                        .append($("<span/>").addClass("material-symbols-outlined").text("arrow_forward"))
+                        .appendTo($slider)
+                        .click((e) => go("next"));
+
+                    $p.replaceWith($slider);
+                });
+            },
+
+        },
 
     };
 
