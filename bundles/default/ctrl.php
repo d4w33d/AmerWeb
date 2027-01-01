@@ -47,17 +47,30 @@ route([
     ]);
 });
 
+function page_route(string $group, string $name, ?string $url = null): void
+{
+    route($url ?: "/$group/$name", function() use ($group, $name): void
+    {
+        render('pages/default', [
+            '_view'      => "/$group/$name/",
+            'page_group' => $group,
+            'page_name'  => $name,
+            'page_html'  => get_static_content_html($group . '/' . $name) ?: '',
+        ]);
+    });
+}
+
 route('/explore', function(): void { redirect('/explore/discover'); });
-route('/explore/discover', function(): void { render('explore/discover', [ '_view' => '/explore/discover/' ]); });
-route('/explore/features', function(): void { render('explore/discover', [ '_view' => '/explore/features/' ]); });
-route('/explore/pricing', function(): void { render('explore/discover', [ '_view' => '/explore/pricing/' ]); });
-route('/explore/help', function(): void { render('explore/discover', [ '_view' => '/explore/help/' ]); });
+page_route('explore', 'discover');
+page_route('explore', 'features');
+page_route('explore', 'pricing');
+page_route('explore', 'help');
 
 route('/custom', function(): void { redirect('/custom/what'); });
-route('/custom/what', function(): void { render('explore/discover', [ '_view' => '/custom/what/' ]); });
-route('/custom/who', function(): void { render('explore/discover', [ '_view' => '/custom/who/' ]); });
-route('/custom/examples', function(): void { render('explore/discover', [ '_view' => '/custom/examples/' ]); });
-route('/custom/talk', function(): void { render('explore/discover', [ '_view' => '/custom/talk/' ]); });
+page_route('custom', 'what');
+page_route('custom', 'who');
+page_route('custom', 'examples');
+page_route('custom', 'talk');
 
 // ---{ Contact }---
 
@@ -75,6 +88,8 @@ route([
     '/<pageName:terms>/<mode>',
 ], function(string $pageName, ?string $mode = null): void
 {
+    $pageName = 'legal/' . $pageName;
+
     if ($mode === 'raw') {
         if (!($raw = get_static_content_raw($pageName))) throw_404("Invalid page name.");
         header('Content-Type: text/plain; charset=utf-8');
@@ -82,7 +97,7 @@ route([
         close();
     }
 
-    render('pages/default', [
+    render('pages/legal', [
         '_view'     => '/' . $pageName . '/',
         'page_html' => get_static_content_html($pageName) ?: throw_404("Invalid page name."),
     ]);

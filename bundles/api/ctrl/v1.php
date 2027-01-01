@@ -77,7 +77,7 @@ api_route(
         if (!($uuid = get_app_instance_uuid_from_api_request())) json_error('missing_app_id', "Missing App ID");
         if (!is_uuid($uuid)) json_error('invalid_app_id_format', "Invalid App ID Format");
 
-        $appInstance = get_or_create_app_instance($uuid);
+        $appInstance = get_or_create_app_instance($uuid, ping: true);
 
         api_success([ 'secret_token' => $appInstance->getSecretToken() ]);
     }

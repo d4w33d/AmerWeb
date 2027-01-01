@@ -13,9 +13,10 @@ register_custom_error_handler(500, function(?object $error): void
 listen('before_first_render', function(): void
 {
     set_template_vars([
-        '_nav'    => get_nav_items(),
-        '_view'   => '',
-        '_header' => true,
-        '_layout' => 'landing'
+        '_nav'        => get_nav_items(),
+        '_view'       => '',
+        '_body_class' => '',
+        '_header'     => true,
+        '_layout'     => 'landing'
     ]);
 });

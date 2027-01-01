@@ -10,6 +10,8 @@ CREATE TABLE app_instances (
     ping_at DATETIME,
     local_uuid VARCHAR(255) NOT NULL,
     secret_token VARCHAR(128),
+    initial_ip_address VARCHAR(45),
+    last_ip_address VARCHAR(45),
 
     INDEX app_instances_u_idx (uid),
     INDEX app_instances_lu_idx (local_uuid),

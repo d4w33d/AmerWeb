@@ -39,7 +39,10 @@
 
   </head>
 
-  <body class="layout-<?php _esc($_layout); ?>">
+  <?php $body_class = [ 'layout-' . $_layout ]; ?>
+  <?php if ($_body_class) $body_class[] = $_body_class; ?>
+
+  <body class="<?php _esc(implode(' ', $body_class)); ?>">
 
     <?php if ($_header && ($_layout === 'landing' || $_layout === 'slim')): ?>
       <a href="<?php _url('/get'); ?>" id="global-get">

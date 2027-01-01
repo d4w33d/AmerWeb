@@ -4,6 +4,7 @@
   <section class="global-error">
     <span class="material-symbols-outlined">not_listed_location</span>
     <strong><?php _t("404 Not Found"); ?></strong>
+    <small><?php _esc($msg); ?></small>
     <a href="<?php _esc(get_http_scheme() . cfg('@domains.landing')); ?>"><?php _t("Back"); ?></a>
   </section>
 </main>
