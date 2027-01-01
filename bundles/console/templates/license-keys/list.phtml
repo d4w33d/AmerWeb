@@ -13,6 +13,7 @@
           <th>@</th>
           <th>Key</th>
           <th>Target</th>
+          <th>Grant requests</th>
           <th></th>
         </tr>
       </thead>
@@ -22,6 +23,7 @@
             <td class="fit mono selectable"><?php _esc($license_key->getCreatedAt()); ?></td>
             <td class="fit mono selectable"><?php _esc($license_key->getLicenseKey()); ?></td>
             <td><?php echo esc($license_key->getTarget()) ?: '&mdash;'; ?></td>
+            <td class="fit num selectable"><?php _esc($license_key->getCountedGrantRequests()); ?></td>
             <td class="fit"><a href="<?php _url('/license-keys/' . $license_key->getLicenseKey()); ?>">View</a></td>
           </tr>
         <?php endforeach; ?>

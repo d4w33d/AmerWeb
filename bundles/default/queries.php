@@ -24,6 +24,7 @@ function get_license_keys(): array
     return LicenseKey::fetchAll(function(Microbe_Query_Builder $qb): void
     {
         $qb
+            ->select('(SELECT COUNT(*) FROM grant_requests AS gr WHERE gr.license_key = _t.license_key) AS nb_grant_requests')
             ->clearOrder()
             ->order('created_at', 'DESC')
             ->order('expires_at', 'DESC')

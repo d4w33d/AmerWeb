@@ -89,6 +89,11 @@ class LicenseKey extends Microbe_Entity
         );
     }
 
+    public function getCountedGrantRequests(): ?int
+    {
+        return ($nb = $this->getExtraData('nb_grant_requests')) !== null ? (int) $nb : null;
+    }
+
     public function getLastGrantRequest(): ?GrantRequest
     {
         return get_grant_requests(licenseKey: $this->getLicenseKey(), resultCode: $resultCode, limit: 1)[0] ?? null;
