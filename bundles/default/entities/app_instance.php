@@ -39,4 +39,14 @@ class AppInstance extends Microbe_Entity
         return count_maps(appInstance: $this);
     }
 
+    public function getCountedPublicMaps(): ?int
+    {
+        return ($v = $this->getExtraData('nb_public_maps')) !== null ? (int) $v : null;
+    }
+
+    public function getCountedPrivateMaps(): ?int
+    {
+        return ($v = $this->getExtraData('nb_private_maps')) !== null ? (int) $v : null;
+    }
+
 }

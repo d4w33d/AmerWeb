@@ -15,7 +15,9 @@
           <th>Initial IP</th>
           <th>Last IP</th>
           <th>Internal Notes</th>
-          <th>Maps</th>
+          <th>Public Maps</th>
+          <th>Private Maps</th>
+          <th>Maps Total</th>
           <th></th>
         </tr>
       </thead>
@@ -38,7 +40,9 @@
             <td class="fit mono selectable"><?php echo esc($app_instance->getInitialIpAddress()) ?: '&mdash;'; ?></td>
             <td class="fit mono selectable"><?php echo esc($app_instance->getLastIpAddress()) ?: '&mdash;'; ?></td>
             <td><?php echo esc($app_instance->getInternalNotes()) ?: '&mdash;'; ?></td>
-            <td class="fit mono selectable">0</td>
+            <td class="fit num selectable"><?php _esc($app_instance->getCountedPublicMaps()); ?></td>
+            <td class="fit num selectable"><?php _esc($app_instance->getCountedPrivateMaps()); ?></td>
+            <td class="fit num selectable">0</td>
             <td class="fit"><a href="<?php _url('/app-instances/' . $app_instance->getUid()); ?>">Info</a></td>
           </tr>
         <?php endforeach; ?>

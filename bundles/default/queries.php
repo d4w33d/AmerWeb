@@ -121,10 +121,19 @@ function add_ping(
 function get_app_instance(object | int | string $appInstance): ?AppInstance { return AppInstance::fetchOneMixed($appInstance); }
 function get_app_instance_by_uuid(string $uuid): ?AppInstance { return AppInstance::fetchOneByLocalUuid($uuid); }
 
-function get_app_instances(int $offset = 0, ?int $limit = null): array
+function get_app_instances(
+    bool $withMapCount = false,
+    int  $offset       = 0,
+    ?int $limit        = null
+): array
 {
-    return AppInstance::fetchAll(function(Microbe_Query_Builder $qb) use ($offset, $limit): void
+    return AppInstance::fetchAll(function(Microbe_Query_Builder $qb) use ($withMapCount, $offset, $limit): void
     {
+        if ($withMapCount) {
+            $qb->select('(SELECT COUNT(*) FROM maps AS mp WHERE mp.id_app_instance = _t.id AND mp.is_public) AS nb_public_maps');
+            $qb->select('(SELECT COUNT(*) FROM maps AS mp WHERE mp.id_app_instance = _t.id AND NOT mp.is_public) AS nb_private_maps');
+        }
+
         if ($limit) $qb->offset($offset)->limit($limit);
         $qb
             ->clearOrder()
@@ -153,10 +162,10 @@ function get_map_by_app_instance_and_uuid(AppInstance $appInstance, string $uuid
 }
 
 function get_maps(
-    ?AppInstance $appInstance = null,
-    int $offset = 0,
-    ?int $limit = null,
-    bool $countOnly = false,
+    ?AppInstance $appInstance  = null,
+    int          $offset       = 0,
+    ?int         $limit        = null,
+    bool         $countOnly    = false,
 ): array | int
 {
     $modifier = function(Microbe_Query_Builder $qb) use ($appInstance, $offset, $limit): void

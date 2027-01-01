@@ -194,8 +194,9 @@ route('/app-instances', function(): void
         '_view'         => '/console/app-instances/',
         'pagination'    => $pagination,
         'app_instances' => get_app_instances(
-            offset: $pagination->getOffset(),
-            limit:  $pagination->getItemsPerPage(),
+            withMapCount: true,
+            offset:       $pagination->getOffset(),
+            limit:        $pagination->getItemsPerPage(),
         ),
     ]);
 });
