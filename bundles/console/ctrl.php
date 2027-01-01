@@ -13,7 +13,7 @@ route('/license-keys', function(): void
 {
     assert_static_user_logged_in(':login');
 
-    render('@console/license-keys/list', [
+    render('@console/license-keys/default', [
         '_view'                  => '/console/license-keys/',
         'license_keys'           => get_license_keys(),
         'invalid_grant_requests' => get_grant_requests(invalidLicenseKey: true),
@@ -149,23 +149,12 @@ route('/feedbacks', function(): void
 {
     assert_static_user_logged_in(':login');
 
-    // $topics = [ 'BUG_OR_CRASH', 'MAP_OR_NAV', 'WEATHER_OR_TIDES', 'OFFLINE_CHARTS', 'FEATURE_REQUEST', 'TEXT', 'OTHER' ];
-    // $sentences = [ "To be, or not to be: that is the question.", "All the world's a stage, and all the men and women merely players.", "Some are born great, some achieve greatness, and some have greatness thrust upon them.", "Love looks not with the eyes, but with the mind.", "The course of true love never did run smooth.", "Brevity is the soul of wit.", "What's in a name? That which we call a rose by any other name would smell as sweet.", "The lady doth protest too much, methinks.", "There is nothing either good or bad, but thinking makes it so.", "We know what we are, but know not what we may be.", "Cowards die many times before their deaths; the valiant never taste of death but once.", "Hell is empty and all the devils are here.", "Expectation is the root of all heartache.", "The better part of valour is discretion.", "Uneasy lies the head that wears a crown.", "There are more things in heaven and earth, Horatio, than are dreamt of in your philosophy.", "If music be the food of love, play on.", "Give every man thy ear, but few thy voice.", "Our doubts are traitors, and make us lose the good we oft might win, by fearing to attempt.", "The fault, dear Brutus, is not in our stars, but in ourselves, that we are underlings.", "What's done cannot be undone.", "A fool thinks himself to be wise, but a wise man knows himself to be a fool.", "When sorrows come, they come not single spies, but in battalions.", "The miserable have no other medicine but only hope.", "Love all, trust a few, do wrong to none." ];
-    // $names = [ "John Mitchell", "Emily Carter", "William Bennett", "Sophie Anderson", "James Parker", "Charlotte Morgan", "Oliver Thompson", "Alice Richardson", "Henry Cooper", "Grace Harrison", "Thomas Walker", "Eleanor Brooks", "Edward Collins", "Lucy Foster", "George Hamilton", "Isabella Reed", "Charles Peterson", "Amelia Hughes", "Daniel Stewart", "Victoria Hayes", "Arthur Phillips", "Clara Simmons", "Benjamin Turner", "Margaret Ellis", "Samuel Wright" ];
-    // for ($i=0;$i<25;$i++) {
-    //     (new Feedback())
-    //         ->setTopic($topics[mt_rand(0, count($topics) - 1)])
-    //         ->setDescription($sentences[mt_rand(0, count($sentences) - 1)])
-    //         ->setContact($names[mt_rand(0, count($names) - 1)])
-    //         ->save();
-    // }
-
     $pagination = pagination(
         totalItems:   count_feedbacks(),
         itemsPerPage: 50,
     );
 
-    render('@console/feedbacks/list', [
+    render('@console/feedbacks/default', [
         '_view'      => '/console/feedbacks/',
         'pagination' => $pagination,
         'feedbacks'  => get_feedbacks(
@@ -312,6 +301,61 @@ route('/shortener/<slug>/access-log/<accessLogId>/delete', function(string $slug
         $shortUrl->deleteAccessLog((int) $accessLogId);
     }
     redirect('/shortener/' . $shortUrl->getPublicSlug());
+});
+
+route('/pages', function(): void
+{
+    assert_static_user_logged_in(':login');
+
+    render('@console/pages/default', [
+        '_view' => '/console/pages/',
+        'pages' => get_static_content_names(),
+    ]);
+});
+
+route('/pages/new', function(): void
+{
+    assert_static_user_logged_in(':login');
+
+    if (!($name = get_nullable_str('name')) || !($lang = get_nullable_str('lang'))) throw_404("Invalid name or lang");
+    redirect('/pages/' . $name . '/' . $lang);
+});
+
+route('/pages/<pageName>/delete', function(string $pageName): void
+{
+    assert_static_user_logged_in(':login');
+
+    delete_static_content($pageName);
+    redirect('/pages');
+});
+
+route('/pages/<pageName>/<lang>', function(string $pageName, string $lang): void
+{
+    assert_static_user_logged_in(':login');
+
+    if (!preg_match('/^[a-z0-9_-]+$/', $pageName)) throw_404("Invalid page name format");
+
+    $localeIsValid = false;
+    foreach (get_app_locales() as $locale) {
+        if ($locale->language->code2 === $lang) {
+            $localeIsValid = true;
+            break;
+        }
+    }
+
+    if (!$localeIsValid) throw_404("Invalid locale");
+
+    if (is_post()) {
+        set_static_content_raw($pageName, $lang, get_nullable_str('raw') ?: '');
+        redirect('./');
+    }
+
+    render('@console/pages/edit', [
+        '_view'     => '/console/pages/',
+        'page_name' => $pageName,
+        'page_lang' => $lang,
+        'page_raw'  => get_static_content_raw($pageName, $lang, fallback: null),
+    ]);
 });
 
 clear_route_filters();

@@ -1,0 +1,23 @@
+<?php layout('@console/layout/head'); ?>
+
+<div class="buttons"><a href="<?php _url('/pages'); ?>" class="bt">Back</a></div>
+
+<div class="section-title">
+  Page &laquo; <kbd><?php _esc($page_name); ?></kbd> &raquo; / <kbd><?php _esc($page_lang); ?></kbd>
+</div>
+
+<div class="form">
+  <form action="<?php _url('./'); ?>" method="post">
+    <div class="field">
+      <div class="field-ctrl">
+        <textarea name="raw" cols="" rows="" class="code-editor" spellcheck="false"><?php _esc($page_raw); ?></textarea>
+      </div>
+    </div>
+    <div class="buttons">
+      <div class="spacer"></div>
+      <button type="submit" class="bt">Save changes</button>
+    </div>
+  </form>
+</div>
+
+<?php layout('@console/layout/foot'); ?>

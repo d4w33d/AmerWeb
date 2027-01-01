@@ -2,6 +2,8 @@
 
 register_domain_route_filter(cfg('@domains.landing'));
 
+// ---{ Home }---
+
 route('/', function(): void
 {
     if ($localeCode = get('lang')) {
@@ -23,6 +25,8 @@ route('/', function(): void
 
     render('home', [ '_view' => 'home' ]);
 });
+
+// ---{ Get }---
 
 route([
     '/get',
@@ -47,60 +51,28 @@ route([
     ]);
 });
 
-function page_route(string $group, string $name, ?string $url = null): void
-{
-    route($url ?: "/$group/$name", function() use ($group, $name): void
-    {
-        render('pages/default', [
-            '_view'      => "/$group/$name/",
-            'page_group' => $group,
-            'page_name'  => $name,
-            'page_html'  => get_static_content_html($group . '/' . $name) ?: '',
-        ]);
-    });
-}
+// ---{ Content }---
 
 route('/explore', function(): void { redirect('/explore/discover'); });
-page_route('explore', 'discover');
-page_route('explore', 'features');
-page_route('explore', 'pricing');
-page_route('explore', 'help');
+static_page_route(url: '/explore/discover', name: 'explore-discover');
+static_page_route(url: '/explore/features', name: 'explore-features');
+static_page_route(url: '/explore/pricing',  name: 'explore-pricing');
+static_page_route(url: '/explore/help',     name: 'explore-help');
 
 route('/custom', function(): void { redirect('/custom/what'); });
-page_route('custom', 'what');
-page_route('custom', 'who');
-page_route('custom', 'examples');
-page_route('custom', 'talk');
+static_page_route(url: '/custom/what',     name: 'custom-what');
+static_page_route(url: '/custom/who',      name: 'custom-who');
+static_page_route(url: '/custom/examples', name: 'custom-examples');
+static_page_route(url: '/custom/talk',     name: 'custom-talk');
+
+static_page_route(url: '/privacy', view: '/legal/privacy/', name: 'legal-privacy');
+static_page_route(url: '/terms',   view: '/legal/terms/',   name: 'legal-terms');
 
 // ---{ Contact }---
 
 route('/contact', function(): void
 {
     render('contact/default', [ '_view' => '/contact/' ]);
-});
-
-// ---{ Legal pages }---
-
-route([
-    '/<pageName:privacy>',
-    '/<pageName:privacy>/<mode>',
-    '/<pageName:terms>',
-    '/<pageName:terms>/<mode>',
-], function(string $pageName, ?string $mode = null): void
-{
-    $pageName = 'legal/' . $pageName;
-
-    if ($mode === 'raw') {
-        if (!($raw = get_static_content_raw($pageName))) throw_404("Invalid page name.");
-        header('Content-Type: text/plain; charset=utf-8');
-        echo $raw;
-        close();
-    }
-
-    render('pages/legal', [
-        '_view'     => '/' . $pageName . '/',
-        'page_html' => get_static_content_html($pageName) ?: throw_404("Invalid page name."),
-    ]);
 });
 
 route('/privacy/matomo/opt-out', function(): void
@@ -120,30 +92,6 @@ route([
     add_short_url_access($shortUrl, trackingCode: $trackingCode);
     redirect($shortUrl->getUrl());
 });
-
-
-
-
-
-
-
-
-
-
-
-route('/features', function(): void
-{
-    render('pages/features', [ '_view' => 'features' ]);
-});
-
-route('/get', function(): void
-{
-    render('pages/get', [ '_view' => 'get' ]);
-});
-
-
-
-
 
 route([
     '/account/delete',

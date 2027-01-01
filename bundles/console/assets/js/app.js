@@ -9,4 +9,12 @@
         }
     });
 
+    $("[data-confirm]").click((e) => {
+        e.preventDefault();
+        const $el = $(e.currentTarget);
+        if (confirm($el.data("confirm") || "Sure?") === true) {
+            window.location = $el.data("href") || $el.attr("href");
+        }
+    });
+
 }); })();
